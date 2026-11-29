@@ -30,6 +30,16 @@
     ]
   },
   {
+    "objectID": "index.html#notation",
+    "href": "index.html#notation",
+    "title": "Gravitation and Cosmology",
+    "section": "Notation",
+    "text": "Notation\n\n\n\n\n\n\n\nSymbol\nMeaning\n\n\n\n\n\\(\\xi^\\alpha\\)\nLocally inertial (freely falling) coordinates\n\n\n\\(x^\\mu\\)\nGeneral coordinates\n\n\n\\(\\Lambda^\\alpha{}_\\beta\\)\nLorentz transformation, \\(\\xi'^\\alpha = \\Lambda^\\alpha{}_\\beta\\, \\xi^\\beta + a^\\alpha\\)\n\n\n\\(\\tau\\)\nProper time\n\n\n\\(U^\\alpha = d\\xi^\\alpha/d\\tau\\)\nFour-velocity\n\n\n\\(J^\\alpha\\), \\(\\ F^{\\alpha\\beta}\\)\nCurrent four-vector and electromagnetic field tensor\n\n\n\\(\\epsilon^{\\alpha\\beta\\gamma\\delta}\\), \\(\\ \\epsilon_{ijk}\\)\nLevi-Civita symbols\n\n\n\\(\\Box = \\eta^{\\alpha\\beta}\\partial_\\alpha\\partial_\\beta\\)\nd’Alembertian\n\n\n\\(g_{\\mu\\nu}\\), \\(\\ g^{\\mu\\nu}\\)\nMetric tensor and its inverse, \\(g^{\\mu\\nu}g_{\\nu\\rho} = \\delta^\\mu_\\rho\\)\n\n\n\\(\\Gamma^\\lambda_{\\mu\\nu}\\)\nAffine connection (Christoffel symbols)\n\n\n\\(\\phi\\)\nNewtonian gravitational potential\n\n\n\\(h_{\\mu\\nu}\\)\nWeak-field perturbation, \\(g_{\\mu\\nu} = \\eta_{\\mu\\nu} + h_{\\mu\\nu}\\)\n\n\n\\(V^\\mu{}_{;\\nu}\\)\nCovariant derivative\n\n\n\\(DA^\\mu/D\\tau\\)\nCovariant derivative along a curve\n\n\n\\(R_{\\mu\\nu}\\), \\(\\ R\\), \\(\\ G_{\\mu\\nu}\\)\nRicci tensor, Ricci scalar and Einstein tensor \\(R_{\\mu\\nu} - \\frac12 g_{\\mu\\nu} R\\)\n\n\n\\(T^{\\mu\\nu}\\)\nEnergy-momentum tensor\n\n\n\\(R^{(1)}_{\\mu\\nu}\\), \\(\\ t_{\\mu\\nu}\\), \\(\\ \\tau^{\\mu\\nu}\\)\nLinearised Ricci tensor, energy-momentum pseudotensor of gravitation, total energy-momentum\n\n\n\\(B(r)\\), \\(\\ A(r)\\)\nMetric functions in the standard form \\(d\\tau^2 = B\\, dt^2 - A\\, dr^2 - r^2 d\\Omega^2\\)\n\n\n\\(d\\Omega^2 = d\\theta^2 + \\sin^2\\theta\\, d\\varphi^2\\)\nLine element of the unit sphere\n\n\n\\(r_s = 2GM\\)\nSchwarzschild radius\n\n\n\\(e_{\\mu\\nu}\\)\nPolarization tensor of a gravitational wave\n\n\n\\(\\xi_\\mu\\)\nKilling vector\n\n\n\\(R(t)\\)\nCosmic scale factor\n\n\n\\(H = \\dot R/R\\), \\(\\ H_0\\)\nHubble parameter and Hubble constant\n\n\n\\(\\Omega_M\\), \\(\\ \\Omega_R\\), \\(\\ \\Omega_k\\)\nDensity parameters of matter, radiation and curvature\n\n\n\\(k\\)\nSpatial curvature constant",
+    "crumbs": [
+      "Preface"
+    ]
+  },
+  {
     "objectID": "lecture-01.html",
     "href": "lecture-01.html",
     "title": "1  The Principle of Relativity and the Equivalence Principle",

@@ -6,7 +6,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="dcterms.date" content="2026-11-26">
+<meta name="dcterms.date" content="2026-11-29">
 
 <title>Functional Analysis</title>
 <style>
@@ -222,10 +222,15 @@ ul.task-list li input[type="checkbox"] {
       if (!s) { s = sysBy[e.book] = { info: (G.books || {})[e.book] || { title: e.book, color: "#777777" }, items: [] }; systems.push(s); }
       s.items.push(e);
     });
-    var shrink = systems.length ? 0.64 : 1;
+    var shrink = systems.length ? 0.78 : 1;
+    // other books sit at fixed spots in the corners, clear of the central system
+    var SLOTS = [[0.12, 0.12, "left"], [0.88, 0.12, "right"], [0.12, 0.9, "left"], [0.88, 0.9, "right"],
+                 [0.5, 0.07, "center"], [0.5, 0.95, "center"]];
+    var SHORT = { "integration-theory": "Integration Theory", "functional-analysis": "Functional Analysis",
+                  "noethers-wonderful-theorem": "Noether\u2019s Theorem", "gravitation-and-cosmology": "Gravitation & Cosmology" };
     var extBodies = [];
     systems.forEach(function (s, k) {
-      s.node = Math.PI / 2 - YAW0 + (k - (systems.length - 1) / 2) * 0.95; s.inc = 0;   // far side, top of the view
+      s.slot = SLOTS[k % SLOTS.length]; s.book = s.items[0].book;
       s.items.forEach(function (e, j) {
         extBodies.push({ ext: e, s: s, a0: j * 2.399963 + k, r: 4.2, off: { x: 0, y: 0, vx: 0, vy: 0 } });
       });
@@ -273,28 +278,33 @@ ul.task-list li input[type="checkbox"] {
       return "rgb(" + Math.round(r + (255 - r) * w) + "," + Math.round(g + (255 - g) * w) + "," + Math.round(b + (255 - b) * w) + ")";
     }
     function placeSystems() {
-      systems.forEach(function (s) { s.q = project(R * zoom * 1.2, s.inc, s.node, t * 0.01); });
+      systems.forEach(function (s) { s.q = { x: W * s.slot[0], y: H * s.slot[1], d: -1, k: 1 }; });
       extBodies.forEach(function (b) {
-        var c = b.s.q, rs = R * zoom * 0.2 * c.k, a = b.a0 + t * 0.32;
+        var c = b.s.q, rs = Math.min(W, H) * 0.075, a = b.a0 + t * 0.32;
         b.q = { x: c.x + rs * Math.cos(a) + b.off.x, y: c.y + rs * 0.42 * Math.sin(a) + b.off.y, d: c.d + rs * Math.sin(a), k: c.k };
       });
     }
     function drawSystem(s, c) {
-      var q = s.q, col = s.info.color, rs = R * zoom * 0.2 * q.k, dim = hover && !(hover.s === s);
+      var q = s.q, col = s.info.color, rs = Math.min(W, H) * 0.075, dim = hover && !(hover.s === s);
       ctx.globalAlpha = dim ? 0.4 : 1;
       ctx.beginPath(); ctx.ellipse(q.x, q.y, rs, rs * 0.42, 0, 0, 6.2832);
       ctx.strokeStyle = c.a(0.1); ctx.lineWidth = 0.7; ctx.stroke();
-      var r = 6.5 * Math.sqrt(zoom) * q.k;
+      var r = 5.5;
       var g = ctx.createRadialGradient(q.x, q.y, 1, q.x, q.y, r * 2.6);
       g.addColorStop(0, mix(col, 0.55).replace("rgb", "rgba").replace(")", ",0.35)")); g.addColorStop(1, "rgba(255,255,255,0)");
       ctx.fillStyle = g; ctx.beginPath(); ctx.arc(q.x, q.y, r * 2.6, 0, 6.2832); ctx.fill();
       var b = ctx.createRadialGradient(q.x - r * 0.3, q.y - r * 0.35, 0.5, q.x, q.y, r);
       b.addColorStop(0, mix(col, 0.8)); b.addColorStop(1, mix(col, 0.25));
       ctx.fillStyle = b; ctx.beginPath(); ctx.arc(q.x, q.y, r, 0, 6.2832); ctx.fill();
-      ctx.font = font(9.5, true); ctx.textAlign = "center"; ctx.textBaseline = "top"; ctx.fillStyle = c.text;
+      ctx.font = font(9.5, true); ctx.fillStyle = c.text;
       ctx.globalAlpha = dim ? 0.25 : 0.62;
-      var label = s.info.title, w = ctx.measureText(label).width;
-      ctx.fillText(label, Math.max(w / 2 + 3, Math.min(W - w / 2 - 3, q.x)), q.y - rs * 0.42 - 16);
+      var label = SHORT[s.book] || s.info.title, top = s.slot[1] < 0.5;
+      ctx.textBaseline = top ? "bottom" : "top";
+      var ly = top ? q.y - rs * 0.42 - 6 : q.y + rs * 0.42 + 6;
+      if (ly < 11) { ctx.textBaseline = "top"; ly = q.y + rs * 0.42 + 6; }
+      if (s.slot[2] === "left") { ctx.textAlign = "left"; ctx.fillText(label, 4, ly); }
+      else if (s.slot[2] === "right") { ctx.textAlign = "right"; ctx.fillText(label, W - 4, ly); }
+      else { ctx.textAlign = "center"; ctx.fillText(label, q.x, ly); }
       ctx.globalAlpha = 1;
     }
     function drawBridge(b, c) {                         // dashed line from this lecture to the other book's lecture
@@ -305,7 +315,7 @@ ul.task-list li input[type="checkbox"] {
       ctx.restore();
     }
     function drawExt(b, c) {
-      var q = b.q, col = b.s.info.color, r = b.r * Math.sqrt(zoom) * q.k * (hover === b || grab === b ? 1.4 : 1);
+      var q = b.q, col = b.s.info.color, r = b.r * 0.85 * (hover === b || grab === b ? 1.4 : 1);
       var dim = hover && hover !== b;
       var g = ctx.createRadialGradient(q.x - r * 0.35, q.y - r * 0.4, r * 0.1, q.x, q.y, r);
       g.addColorStop(0, mix(col, 0.7)); g.addColorStop(1, mix(col, 0.2));
@@ -1486,6 +1496,36 @@ window.Quarto = {
  <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Norms</span></span></a>
   </div>
 </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./lecture-02.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Banach Spaces</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./lecture-03.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">The Space of Continuous Functions and Arzelà–Ascoli</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./lecture-04.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Bounded Linear Maps and Dual Spaces</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./lecture-05.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Inner Product Spaces and Hilbert Spaces</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./lecture-06.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Unitaries, Uniform Convexity and Orthogonal Projections</span></span></a>
+  </div>
+</li>
     </ul>
     </div>
 </nav>
@@ -1523,7 +1563,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Last edited</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">November 26, 2026</p>
+      <p class="date">November 29, 2026</p>
     </div>
   </div>
   
@@ -1551,7 +1591,27 @@ window.Quarto = {
 <dl>
 <dt><strong>Lecture 1 — Norms</strong></dt>
 <dd>
-Norms and normed vector spaces · The induced metric and topology · Continuous maps · Equivalence of norms · Semi-norms and Hausdorff spaces · The quotient norm · Strict sub-additivity
+Norms and normed vector spaces · The induced metric and topology · Continuous maps · Equivalence of norms · Semi-norms and Hausdorff spaces · The quotient norm · <span class="math inline">\(L^p\)</span> spaces · Strict sub-additivity
+</dd>
+<dt><strong>Lecture 2 — Banach Spaces</strong></dt>
+<dd>
+Cauchy sequences and completeness · Closed subspaces and quotients · Hamel and Schauder bases · Completion · Heine–Borel in infinite dimensions
+</dd>
+<dt><strong>Lecture 3 — The Space of Continuous Functions and Arzelà–Ascoli</strong></dt>
+<dd>
+Compact metric spaces and separability · The Arzelà–Ascoli theorem · Algebras and the Stone–Weierstrass theorem
+</dd>
+<dt><strong>Lecture 4 — Bounded Linear Maps and Dual Spaces</strong></dt>
+<dd>
+The operator norm · Continuity and boundedness · Dual spaces and the dual of <span class="math inline">\(L^p\)</span> · <span class="math inline">\(B(V, W)\)</span> is Banach
+</dd>
+<dt><strong>Lecture 5 — Inner Product Spaces and Hilbert Spaces</strong></dt>
+<dd>
+Inner products and sesquilinear forms · Cauchy–Schwarz · The parallelogram identity · Hilbert spaces · <span class="math inline">\(L^2\)</span> in quantum mechanics · Polarization
+</dd>
+<dt><strong>Lecture 6 — Unitaries, Uniform Convexity and Orthogonal Projections</strong></dt>
+<dd>
+Unitary operators and the Fourier transform · Riesz–Fischer · Geometric characterisation of Hilbert spaces · Uniform convexity · Best approximation · Orthogonal decomposition and projection · Fréchet–Riesz representation
 </dd>
 </dl>
 <p>More lectures will be added as the course goes on.</p>
@@ -1601,6 +1661,78 @@ Norms and normed vector spaces · The induced metric and topology · Continuous 
 <tr class="even">
 <td><span class="math inline">\(V/W\)</span>, <span class="math inline">\(\ v + W\)</span></td>
 <td>Quotient space and cosets</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(\mathbb F\)</span></td>
+<td>The field <span class="math inline">\(\mathbb R\)</span> or <span class="math inline">\(\mathbb C\)</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(\overline B_1\)</span></td>
+<td>Closed unit ball <span class="math inline">\(\{v : \lVert v\rVert \leq 1\}\)</span></td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(L^p_\mu(X)\)</span>, <span class="math inline">\(\ \lVert f\rVert_p\)</span></td>
+<td><span class="math inline">\(L^p\)</span> space of a measure space <span class="math inline">\((X, \mathcal B, \mu)\)</span> and its norm</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(\ell^2(\mathbb N)\)</span></td>
+<td>Square-summable sequences</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(C(X)\)</span>, <span class="math inline">\(\ C(X, \mathbb R)\)</span></td>
+<td>Continuous functions on a compact space <span class="math inline">\(X\)</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(C_c(\mathbb R)\)</span>, <span class="math inline">\(\ C_0(\mathbb R)\)</span></td>
+<td>Continuous functions with compact support, and vanishing at infinity</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(\mathcal A\)</span></td>
+<td>Subalgebra of <span class="math inline">\(C(X)\)</span> (Stone–Weierstrass)</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(B(V, W)\)</span></td>
+<td>Bounded linear maps <span class="math inline">\(V \to W\)</span></td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(\lVert T\rVert_{\mathrm{op}}\)</span></td>
+<td>Operator norm of <span class="math inline">\(T \in B(V, W)\)</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(V^* = B(V, \mathbb F)\)</span></td>
+<td>Dual space of <span class="math inline">\(V\)</span></td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(\langle \cdot, \cdot \rangle\)</span></td>
+<td>Inner product, linear in the first argument</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(\mathcal H\)</span></td>
+<td>Hilbert space</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(\varphi_w = \langle \cdot, w \rangle\)</span></td>
+<td>Bounded functional induced by <span class="math inline">\(w\)</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(\mathcal F f = \hat f\)</span></td>
+<td>Fourier transform</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(A^\perp\)</span></td>
+<td>Orthogonal complement of <span class="math inline">\(A\)</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(Y \oplus Y^\perp\)</span></td>
+<td>Orthogonal decomposition</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(P_Y\)</span></td>
+<td>Orthogonal projection onto a closed subspace <span class="math inline">\(Y\)</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(\operatorname{dist}(x, K)\)</span></td>
+<td>Distance <span class="math inline">\(\inf_{k \in K} \lVert x - k\rVert\)</span></td>
 </tr>
 </tbody>
 </table>

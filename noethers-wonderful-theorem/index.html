@@ -6,7 +6,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="dcterms.date" content="2026-11-26">
+<meta name="dcterms.date" content="2026-11-29">
 
 <title>Notes from Emmy Noether’s Wonderful Theorem</title>
 <style>
@@ -222,10 +222,15 @@ ul.task-list li input[type="checkbox"] {
       if (!s) { s = sysBy[e.book] = { info: (G.books || {})[e.book] || { title: e.book, color: "#777777" }, items: [] }; systems.push(s); }
       s.items.push(e);
     });
-    var shrink = systems.length ? 0.64 : 1;
+    var shrink = systems.length ? 0.78 : 1;
+    // other books sit at fixed spots in the corners, clear of the central system
+    var SLOTS = [[0.12, 0.12, "left"], [0.88, 0.12, "right"], [0.12, 0.9, "left"], [0.88, 0.9, "right"],
+                 [0.5, 0.07, "center"], [0.5, 0.95, "center"]];
+    var SHORT = { "integration-theory": "Integration Theory", "functional-analysis": "Functional Analysis",
+                  "noethers-wonderful-theorem": "Noether\u2019s Theorem", "gravitation-and-cosmology": "Gravitation & Cosmology" };
     var extBodies = [];
     systems.forEach(function (s, k) {
-      s.node = Math.PI / 2 - YAW0 + (k - (systems.length - 1) / 2) * 0.95; s.inc = 0;   // far side, top of the view
+      s.slot = SLOTS[k % SLOTS.length]; s.book = s.items[0].book;
       s.items.forEach(function (e, j) {
         extBodies.push({ ext: e, s: s, a0: j * 2.399963 + k, r: 4.2, off: { x: 0, y: 0, vx: 0, vy: 0 } });
       });
@@ -273,28 +278,33 @@ ul.task-list li input[type="checkbox"] {
       return "rgb(" + Math.round(r + (255 - r) * w) + "," + Math.round(g + (255 - g) * w) + "," + Math.round(b + (255 - b) * w) + ")";
     }
     function placeSystems() {
-      systems.forEach(function (s) { s.q = project(R * zoom * 1.2, s.inc, s.node, t * 0.01); });
+      systems.forEach(function (s) { s.q = { x: W * s.slot[0], y: H * s.slot[1], d: -1, k: 1 }; });
       extBodies.forEach(function (b) {
-        var c = b.s.q, rs = R * zoom * 0.2 * c.k, a = b.a0 + t * 0.32;
+        var c = b.s.q, rs = Math.min(W, H) * 0.075, a = b.a0 + t * 0.32;
         b.q = { x: c.x + rs * Math.cos(a) + b.off.x, y: c.y + rs * 0.42 * Math.sin(a) + b.off.y, d: c.d + rs * Math.sin(a), k: c.k };
       });
     }
     function drawSystem(s, c) {
-      var q = s.q, col = s.info.color, rs = R * zoom * 0.2 * q.k, dim = hover && !(hover.s === s);
+      var q = s.q, col = s.info.color, rs = Math.min(W, H) * 0.075, dim = hover && !(hover.s === s);
       ctx.globalAlpha = dim ? 0.4 : 1;
       ctx.beginPath(); ctx.ellipse(q.x, q.y, rs, rs * 0.42, 0, 0, 6.2832);
       ctx.strokeStyle = c.a(0.1); ctx.lineWidth = 0.7; ctx.stroke();
-      var r = 6.5 * Math.sqrt(zoom) * q.k;
+      var r = 5.5;
       var g = ctx.createRadialGradient(q.x, q.y, 1, q.x, q.y, r * 2.6);
       g.addColorStop(0, mix(col, 0.55).replace("rgb", "rgba").replace(")", ",0.35)")); g.addColorStop(1, "rgba(255,255,255,0)");
       ctx.fillStyle = g; ctx.beginPath(); ctx.arc(q.x, q.y, r * 2.6, 0, 6.2832); ctx.fill();
       var b = ctx.createRadialGradient(q.x - r * 0.3, q.y - r * 0.35, 0.5, q.x, q.y, r);
       b.addColorStop(0, mix(col, 0.8)); b.addColorStop(1, mix(col, 0.25));
       ctx.fillStyle = b; ctx.beginPath(); ctx.arc(q.x, q.y, r, 0, 6.2832); ctx.fill();
-      ctx.font = font(9.5, true); ctx.textAlign = "center"; ctx.textBaseline = "top"; ctx.fillStyle = c.text;
+      ctx.font = font(9.5, true); ctx.fillStyle = c.text;
       ctx.globalAlpha = dim ? 0.25 : 0.62;
-      var label = s.info.title, w = ctx.measureText(label).width;
-      ctx.fillText(label, Math.max(w / 2 + 3, Math.min(W - w / 2 - 3, q.x)), q.y - rs * 0.42 - 16);
+      var label = SHORT[s.book] || s.info.title, top = s.slot[1] < 0.5;
+      ctx.textBaseline = top ? "bottom" : "top";
+      var ly = top ? q.y - rs * 0.42 - 6 : q.y + rs * 0.42 + 6;
+      if (ly < 11) { ctx.textBaseline = "top"; ly = q.y + rs * 0.42 + 6; }
+      if (s.slot[2] === "left") { ctx.textAlign = "left"; ctx.fillText(label, 4, ly); }
+      else if (s.slot[2] === "right") { ctx.textAlign = "right"; ctx.fillText(label, W - 4, ly); }
+      else { ctx.textAlign = "center"; ctx.fillText(label, q.x, ly); }
       ctx.globalAlpha = 1;
     }
     function drawBridge(b, c) {                         // dashed line from this lecture to the other book's lecture
@@ -305,7 +315,7 @@ ul.task-list li input[type="checkbox"] {
       ctx.restore();
     }
     function drawExt(b, c) {
-      var q = b.q, col = b.s.info.color, r = b.r * Math.sqrt(zoom) * q.k * (hover === b || grab === b ? 1.4 : 1);
+      var q = b.q, col = b.s.info.color, r = b.r * 0.85 * (hover === b || grab === b ? 1.4 : 1);
       var dim = hover && hover !== b;
       var g = ctx.createRadialGradient(q.x - r * 0.35, q.y - r * 0.4, r * 0.1, q.x, q.y, r);
       g.addColorStop(0, mix(col, 0.7)); g.addColorStop(1, mix(col, 0.2));
@@ -1541,7 +1551,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Last edited</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">November 26, 2026</p>
+      <p class="date">November 29, 2026</p>
     </div>
   </div>
   
@@ -1616,6 +1626,38 @@ A one-dimensional example · The Hamiltonian as a Legendre transform · When the
 <tr class="even">
 <td><span class="math inline">\(C^2([a,b], \mathbb R^N)\)</span></td>
 <td>Twice continuously differentiable paths <span class="math inline">\([a,b] \to \mathbb R^N\)</span></td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(\mathbf F = -\nabla V\)</span></td>
+<td>Conservative force with potential <span class="math inline">\(V\)</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(K,\ U\)</span></td>
+<td>Kinetic and potential energy</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(\Gamma = \int (K - U)\, dt\)</span></td>
+<td>Action in Hamilton’s principle (Neuenschwander’s notation)</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(p_\mu = \partial L / \partial \dot q^\mu\)</span></td>
+<td>Canonical (generalized) momentum</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(H(q^\mu, p_\mu, t)\)</span></td>
+<td>Hamiltonian, the Legendre transform of <span class="math inline">\(L\)</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(q^\mu + \epsilon\zeta^\mu\)</span></td>
+<td>Variation of a path <span class="math inline">\(q^\mu\)</span> in the direction <span class="math inline">\(\zeta^\mu\)</span></td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(\mathcal O(\epsilon^2)\)</span></td>
+<td>Terms of second order and higher in <span class="math inline">\(\epsilon\)</span></td>
+</tr>
+<tr class="even">
+<td>Summation convention</td>
+<td>Repeated indices <span class="math inline">\(\mu\)</span> are summed over <span class="math inline">\(1, \ldots, N\)</span></td>
 </tr>
 </tbody>
 </table>
