@@ -1,0 +1,549 @@
+---
+title: "The Baire Category Theorem"
+---
+
+Before we discuss the Baire category theorem, which is concerned with classifying sets as topologically small or large, we first remind the reader of what the interior and closure mean (in a topological sense).
+
+## Interior, closure and boundary
+
+::: {#r-7-1 .callout-note .definition-box}
+
+#### **Definition 7.1** (Interior, closure, exterior and boundary).
+
+Let $(X, \mathcal O)$ be a topological space and $A \subseteq X$.
+
+- *Interior:* $A^\circ = \operatorname{int}(A) = \bigcup \{U \in \mathcal O \mid U \subseteq A\}$, the largest open set contained in $A$.
+- *Closure:* $\overline A = \bigcap \{F \supseteq A \mid F \text{ closed}\}$, the smallest closed set containing $A$.
+- *Exterior:* $\operatorname{ext}(A) = \operatorname{int}(A^c) = (\overline A)^c$, the interior of the complement.
+- *Boundary:* $\partial A = \overline A \setminus A^\circ$, the points in the closure but not in the interior.
+
+*Complement relations:*
+$$\operatorname{int}(A^c) = (\overline A)^c, \qquad \overline{A^c} = (A^\circ)^c.$$
+Notice that if $A$ is open in $X$ then $A^\circ = A$, and similarly if $A$ is closed in $X$ then $\overline A = A$.
+:::
+
+::: {#fig-l07-interior}
+```{=html}
+<div class="themed-figure" style="max-width: 440px; margin: 0 auto;"><img src="images/l07-interior-light.svg" class="light-content figure-img" alt="A set A in X with its boundary drawn as an outline; a small ball around an interior point lies in A, a ball around a boundary point meets both A and its complement, and a ball around an exterior point misses A."><img src="images/l07-interior-dark.svg" class="dark-content figure-img" alt="A set A in X with its boundary drawn as an outline; a small ball around an interior point lies in A, a ball around a boundary point meets both A and its complement, and a ball around an exterior point misses A."></div>
+```
+
+Interior, boundary and exterior of a set $A \subseteq X$. An interior point has a ball inside $A$, an exterior point has a ball inside $A^c$, and every ball around a boundary point meets both. The closure is $\overline A = A^\circ \cup \partial A$, and $X = A^\circ \sqcup \partial A \sqcup \operatorname{ext}(A)$.
+:::
+
+The complement relations can be checked by following the two sides step by step ([@fig-viz-complement-1]).
+
+::: {#fig-viz-complement-1}
+```{=html}
+<div id="viz-complement-1" class="viz"></div>
+<script>
+(function() {
+  if (typeof React === 'undefined') return;
+  const { useState } = React;
+  function ComplementRelations() {
+    const ACCENT = "#b08a1e";
+    const BORDER = "rgba(128,128,128,0.35)";
+    const TEXT = "var(--bs-body-color, #222)";
+    const MUTED = "var(--bs-secondary-color, #777)";
+    const BG = "var(--bs-body-bg, #fff)";
+    const BLUE = "#4a7ab5";
+    const W = 560, H = 270, PW = 250, PH = 190, GAP = 60;
+    const el = React.createElement;
+
+    // A set is described by: region ("in" = inside the ellipse, "out" = outside), which parts of
+    // the ellipse boundary it contains (top / bottom), and whether it contains the puncture p
+    // (a point inside the ellipse) and the isolated point q (outside the ellipse).
+    const A      = { region: "in",  top: true,  bottom: false, p: false, q: true  };
+    const CL_A   = { region: "in",  top: true,  bottom: true,  p: true,  q: true  };
+    const C_CL_A = { region: "out", top: false, bottom: false, p: false, q: false };
+    const AC     = { region: "out", top: false, bottom: true,  p: true,  q: false };
+    const INT_AC = { region: "out", top: false, bottom: false, p: false, q: false };
+    const INT_A  = { region: "in",  top: false, bottom: false, p: false, q: false };
+    const C_INT_A= { region: "out", top: true,  bottom: true,  p: true,  q: true  };
+    const CL_AC  = { region: "out", top: true,  bottom: true,  p: true,  q: true  };
+
+    const RELS = [
+      { name: "int(Aᶜ) = (Ā)ᶜ",
+        left:  [["A", A], ["Ā", CL_A], ["(Ā)ᶜ", C_CL_A]],
+        right: [["A", A], ["Aᶜ", AC], ["int(Aᶜ)", INT_AC]],
+        notes: ["Start from the same set A. The top edge and the point q belong to A; the bottom edge (dashed) and the puncture p do not.",
+                "Left: take the closure, adding the whole edge and p. Right: take the complement.",
+                "Left: complement of the closure. Right: interior of the complement, which drops the bottom edge and p, since every ball around them meets A.",
+                "The two results are the same set: int(Aᶜ) = (Ā)ᶜ."] },
+      { name: "closure(Aᶜ) = (A°)ᶜ",
+        left:  [["A", A], ["A°", INT_A], ["(A°)ᶜ", C_INT_A]],
+        right: [["A", A], ["Aᶜ", AC], ["closure(Aᶜ)", CL_AC]],
+        notes: ["Start from the same set A. The top edge and the point q belong to A; the bottom edge (dashed) and the puncture p do not.",
+                "Left: take the interior, dropping the top edge and q. Right: take the complement.",
+                "Left: complement of the interior. Right: closure of the complement, which adds the top edge and q, since every ball around them meets Aᶜ.",
+                "The two results are the same set: closure(Aᶜ) = (A°)ᶜ."] },
+    ];
+
+    const [rel, setRel] = useState(0);
+    const [step, setStep] = useState(0);
+    const R = RELS[rel];
+    const k = Math.min(step, 2);
+    const equal = step === 3;
+
+    function panel(ox, label, S, key, hl) {
+      const cx = ox + PW / 2, cy = 30 + PH / 2, rx = 78, ry = 52;
+      const px = cx - 18, py = cy + 6;           // puncture p
+      const qx = ox + PW - 34, qy = 30 + 30;     // isolated point q
+      const col = hl ? ACCENT : BLUE;
+      const ell = "M " + (cx - rx) + " " + cy + " A " + rx + " " + ry + " 0 1 0 " + (cx + rx) + " " + cy + " A " + rx + " " + ry + " 0 1 0 " + (cx - rx) + " " + cy + " Z";
+      const rect = "M " + ox + " 30 h " + PW + " v " + PH + " h " + (-PW) + " Z";
+      const topArc = "M " + (cx - rx) + " " + cy + " A " + rx + " " + ry + " 0 0 1 " + (cx + rx) + " " + cy;
+      const botArc = "M " + (cx + rx) + " " + cy + " A " + rx + " " + ry + " 0 0 1 " + (cx - rx) + " " + cy;
+      const edge = (d, on, kk) => el("path", { key: kk, d, fill: "none", stroke: on ? col : MUTED,
+        strokeWidth: on ? 3 : 1.2, strokeDasharray: on ? "none" : "5 4", opacity: on ? 1 : 0.8 });
+      const dot = (x, y, on, name, kk) => [
+        el("circle", { key: kk, cx: x, cy: y, r: 4.5, fill: on ? col : BG, stroke: on ? col : MUTED, strokeWidth: 1.5 }),
+        el("text", { key: kk + "t", x: x + 8, y: y - 6, fontSize: 14, fontStyle: "italic", fontFamily: "inherit", fill: MUTED }, name)
+      ];
+      return el("g", { key },
+        el("path", { d: rect, fill: "none", stroke: BORDER }),
+        el("path", { d: S.region === "in" ? ell : rect + " " + ell, fill: col, fillOpacity: 0.2, fillRule: "evenodd", stroke: "none" }),
+        edge(topArc, S.top, "top"), edge(botArc, S.bottom, "bot"),
+        dot(px, py, S.p, "p", "p"), dot(qx, qy, S.q, "q", "q"),
+        el("text", { x: cx, y: 30 + PH + 26, textAnchor: "middle", fontSize: 17, fontStyle: "italic", fontFamily: "inherit",
+          fill: hl ? ACCENT : TEXT, fontWeight: hl ? 700 : 400 }, label)
+      );
+    }
+
+    const btn = (primary, active) => ({
+      fontFamily: "inherit", fontSize: 15, padding: "3px 12px", borderRadius: 4, cursor: "pointer", background: "transparent",
+      border: "1px solid " + (primary || active ? ACCENT : BORDER), color: primary || active ? ACCENT : TEXT,
+      fontWeight: primary ? 700 : 400, opacity: primary && equal ? 0.45 : 1,
+    });
+
+    const L = R.left[k], Rr = R.right[k];
+    return el("div", { style: { fontFamily: "inherit", color: TEXT } },
+      el("div", { style: { display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center", marginBottom: 6 } },
+        el("button", { onClick: () => setStep(Math.min(3, step + 1)), disabled: equal, style: btn(true) }, "Next step"),
+        el("button", { onClick: () => setStep(0), style: btn(false) }, "Reset"),
+        RELS.map((r, i) => el("button", { key: i, onClick: () => { setRel(i); setStep(0); }, style: btn(false, rel === i) }, r.name))
+      ),
+      el("div", { style: { fontSize: 14, fontStyle: "italic", color: MUTED, minHeight: 44 } }, R.notes[step]),
+      el("svg", { width: "100%", viewBox: "0 0 " + W + " " + H, style: { display: "block", background: "transparent" } },
+        panel(0, L[0], L[1], "L", equal),
+        el("text", { x: W / 2, y: 30 + PH / 2 + 8, textAnchor: "middle", fontSize: 26, fontFamily: "inherit",
+          fill: equal ? ACCENT : MUTED }, equal ? "=" : "·"),
+        panel(PW + GAP, Rr[0], Rr[1], "R", equal)
+      )
+    );
+  }
+  var el = document.getElementById('viz-complement-1');
+  if (el) ReactDOM.createRoot(el).render(React.createElement(ComplementRelations));
+})();
+</script>
+```
+
+Interactive: the complement relations. The set $A$ contains its top edge (solid) but not its bottom edge (dashed), has a missing point $p$ and an isolated point $q$. Taking the closure and then the complement (left) gives the same set as taking the complement and then the interior (right), and similarly for the second relation.
+:::
+
+::: {#r-7-2 .callout-note .definition-box}
+
+#### **Definition 7.2** (Empty interior).
+
+A set $A \subseteq X$ is said to have *empty interior* if $A^\circ = \emptyset$.
+:::
+
+Examples of sets in $\mathbb R$ with empty interior are the rationals $\mathbb Q$, since any open interval $(a, b)$ contains irrationals, so no open interval sits in $\mathbb Q$. The same holds for the set $\{0\}$, whereas $[0, 1]$ does not have empty interior, since $(0, 1) \subseteq [0, 1]$ is open.
+
+::: {#r-7-3 .callout-caution .example-box}
+
+#### **Example 7.3** (Boundary of an interval).
+
+What is the boundary of $A = (0, 1)$ in $X = \mathbb R$? Clearly $A^\circ = (0, 1)$ with closure $[0, 1]$, and thus $\partial A = [0, 1] \setminus (0, 1) = \{0\} \cup \{1\}$.
+:::
+
+This is expected and lines up with our intuition. However, for some subsets the boundary can actually be larger than the subset itself!
+
+::: {#r-7-4 .callout-caution .example-box}
+
+#### **Example 7.4** (Boundary of $\mathbb Q$).
+
+Take $X = \mathbb R$ with $A = \mathbb Q$, which has empty interior. Its boundary is
+$$\partial \mathbb Q = \overline{\mathbb Q} \cap (\mathbb Q^\circ)^c = \overline{\mathbb Q} \cap \emptyset^c = \overline{\mathbb Q} \cap \mathbb R = \overline{\mathbb Q} = \mathbb R.$$
+:::
+
+## Baire spaces
+
+::: {#r-7-5 .callout-note .definition-box}
+
+#### **Definition 7.5** (Baire space).
+
+A metric (or topological) space $X$ is a *Baire space* if, given any countable collection of closed sets with empty interior $C_1, C_2, C_3, \ldots \subseteq X$, the union $\bigcup_{n=1}^\infty C_n$ has empty interior.
+:::
+
+In other words, in a Baire space, countable unions of "thin" sets (those with empty interior) produce new "thin" sets. This can be motivated by thinking of straight lines in $\mathbb R^2$ as our sets $C_n$. They are closed, and their interior is empty since no open ball fits around any point of a straight line ([@fig-l07-lines]).
+
+::: {#fig-l07-lines}
+```{=html}
+<div class="themed-figure" style="max-width: 520px; margin: 0 auto;"><img src="images/l07-lines-light.svg" class="light-content figure-img" alt="Four straight lines in the plane; small balls around a point on one line and around an intersection point both stick out of the lines."><img src="images/l07-lines-dark.svg" class="dark-content figure-img" alt="Four straight lines in the plane; small balls around a point on one line and around an intersection point both stick out of the lines."></div>
+```
+
+Straight lines $C_1, \ldots, C_4$ in $\mathbb R^2$. Every ball around a point $p$ on a line, or even around an intersection point $q$ of two lines, contains points outside all the lines. Adding countably many more lines does not change this, as $\mathbb R^2$ is a Baire space ([Theorem 7.8](#r-7-8)).
+:::
+
+::: {#r-7-6 .callout-caution .example-box}
+
+#### **Example 7.6** ($\mathbb Q$ is not a Baire space).
+
+Show that $\mathbb Q$, with the metric $d(x, y) = |x - y|$, is not a Baire space.
+
+::: {.callout-note .proof-box collapse="true"}
+
+#### Solution
+
+We start by enumerating the rationals $\mathbb Q = \{a_1, a_2, \ldots\}$ and let $C_n = \{a_n\}$.
+
+- $C_n$ is closed ($\overline{C_n} = C_n$), and $C_n^\circ = \emptyset$ in $\mathbb Q$: every ball $(a_n - \varepsilon, a_n + \varepsilon) \cap \mathbb Q$ contains other rationals, such as $a_n + \frac1k$ for $\frac1k < \varepsilon$, so no ball fits inside $\{a_n\}$.
+- But $\bigcup_{n=1}^\infty C_n = \mathbb Q$, and $\mathbb Q^\circ = \mathbb Q \neq \emptyset$, since the whole space is always open in itself ([Proposition 7.7](#r-7-7) below).
+:::
+:::
+
+::: {#r-7-7 .callout-important .proposition-box}
+
+#### **Proposition 7.7** (Interior of the full space).
+
+For any topological space $(X, \mathcal O)$, the interior of $X$ is $X$ itself:
+$$X^\circ = X.$$
+
+::: {.callout-note .proof-box collapse="true"}
+
+#### Proof
+
+The interior is the largest open set contained in $X$. Since $X \in \mathcal O$ (the whole space is always open by the axioms of a topology) and $X \subseteq X$, we have $X^\circ = X$. $\square$
+:::
+:::
+
+## The Baire category theorem
+
+We are now ready to state the Baire category theorem, which allows us to decide when a metric space is also a Baire space (it turns out completeness plays an important role!). This theorem is useful in functional analysis, as many infinite-dimensional spaces are complete metric spaces, and as we will see soon, it provides the foundation for a plethora of theorems.
+
+::: {#r-7-8 .callout-important .theorem-box}
+
+#### **Theorem 7.8** (Baire category theorem). [[1, Thm. 4.12]](#ref-1)
+
+Every complete metric space is a Baire space: if $C_1, C_2, \ldots \subseteq X$ are closed with $C_n^\circ = \emptyset$, then
+$$\Bigl(\bigcup_{n=1}^\infty C_n\Bigr)^\circ = \emptyset.$$
+
+::: {.callout-note .proof-box collapse="true"}
+
+#### Proof
+
+Let $X$ be a complete metric space, and let $C_1, C_2, \ldots \subseteq X$ be closed subsets with empty interior. We need to show that $\bigcup_n C_n$ has empty interior.
+
+Let $x_0 \in X$ and $\varepsilon > 0$. We will find $x \in B_\varepsilon(x_0)$ with $x \notin C_n$ for all $n$. Then $x \in B_\varepsilon(x_0) \setminus \bigcup_n C_n$, and so $B_\varepsilon(x_0) \not\subseteq \bigcup_n C_n$. Since $x_0$ and $\varepsilon$ are arbitrary, no open ball is contained in $\bigcup_n C_n$, meaning it has empty interior.
+
+*Step 1.* Since $C_1^\circ = \emptyset$, we have $B_\varepsilon(x_0) \not\subseteq C_1$, which allows us to pick $x_1 \in B_\varepsilon(x_0) \setminus C_1$. Since $B_\varepsilon(x_0) \setminus C_1 = B_\varepsilon(x_0) \cap C_1^c$ is open (an intersection of two open sets, as $C_1$ is closed), by the definition of open sets ([Definition 1.7](lecture-01.qmd#r-1-7)) we can choose $r_1 > 0$ with $r_1 < 1$ and
+$$\overline{B_{r_1}}(x_1) \subseteq B_\varepsilon(x_0) \quad \text{and} \quad \overline{B_{r_1}}(x_1) \cap C_1 = \emptyset.$$
+
+*Step 2.* Since $C_2^\circ = \emptyset$, we have $B_{r_1}(x_1) \not\subseteq C_2$, which allows us to pick $x_2 \in B_{r_1}(x_1) \setminus C_2$. Choose $r_2 > 0$ with $r_2 < \frac12$ and
+$$\overline{B_{r_2}}(x_2) \subseteq B_{r_1}(x_1) \quad \text{and} \quad \overline{B_{r_2}}(x_2) \cap C_2 = \emptyset.$$
+
+*Inductively*, pick $x_n \in X$ and $r_n > 0$ with $r_n < \frac{1}{2^{n-1}}$ and
+$$B_\varepsilon(x_0) \supseteq \overline{B_{r_1}}(x_1) \supseteq \overline{B_{r_2}}(x_2) \supseteq \cdots \supseteq \overline{B_{r_n}}(x_n) \supseteq \cdots$$
+and $\overline{B_{r_n}}(x_n) \cap C_n = \emptyset$ for all $n$.
+
+For $m \geq n$ the balls are nested, so $x_m \in \overline{B_{r_n}}(x_n)$ and $d(x_m, x_n) \leq r_n$. Since $r_n \to 0$, the sequence $(x_n)_n$ is Cauchy. Since $X$ is complete, the limit $x := \lim_{n \to \infty} x_n$ exists. For each $n$, the closed ball $\overline{B_{r_n}}(x_n)$ contains all $x_m$ with $m \geq n$, and hence their limit: $x \in \overline{B_{r_n}}(x_n)$, so $x \notin C_n$.
+
+Thus $x \notin \bigcup_{n=1}^\infty C_n$, while $x \in \overline{B_{r_1}}(x_1) \subseteq B_\varepsilon(x_0)$. $\square$
+:::
+:::
+
+The interactive figure below walks through the proof, with straight lines as the closed sets $C_n$. Each new line is chosen to cut through the current ball, which is the hardest case for the construction.
+
+::: {#fig-viz-baire-1}
+```{=html}
+<div id="viz-baire-1" class="viz"></div>
+<script>
+(function() {
+  if (typeof React === 'undefined') return;
+  const { useState, useEffect, useRef } = React;
+  function BaireProof() {
+    const ACCENT = "#b08a1e";
+    const BORDER = "rgba(128,128,128,0.35)";
+    const TEXT = "var(--bs-body-color, #222)";
+    const MUTED = "var(--bs-secondary-color, #777)";
+    const BLUE = "#4a7ab5";
+    const PLUM = "#8e4f86";
+    const W = 560, H = 400, NMAX = 8;
+    const SUB = "₀₁₂₃₄₅₆₇₈₉";
+    const sub = (n) => String(n).split("").map((d) => SUB[+d]).join("");
+    const SUP = "⁰¹²³⁴⁵⁶⁷⁸⁹";
+    const sup = (n) => String(n).split("").map((d) => SUP[+d]).join("");
+
+    function rng(seed) { let s = seed >>> 0; return () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; }
+
+    // Build the whole construction for a seed: x_0, eps, then for each n a line C_n through the
+    // current ball, a point x_n in the current open ball off C_n, and a radius r_n.
+    function build(seed) {
+      const R = rng(seed);
+      const balls = [{ x: 0, y: 0, r: 1 }];       // B_eps(x_0) with eps = 1
+      const lines = [];
+      for (let n = 1; n <= NMAX; n++) {
+        const prev = balls[n - 1];
+        // line C_n through a point near the centre of the current ball
+        const a = R() * Math.PI, ux = Math.cos(a), uy = Math.sin(a);
+        const t = (R() - 0.5) * 0.5 * prev.r, s = (R() - 0.5) * 0.5 * prev.r;
+        const p = { x: prev.x + t * -uy + s * ux, y: prev.y + t * ux + s * uy };
+        const line = { p, ux, uy };
+        const dist = (q) => Math.abs((q.x - p.x) * -uy + (q.y - p.y) * ux);
+        // pick x_n in the open ball, away from the line
+        let q = null;
+        for (let k = 0; k < 400; k++) {
+          const rr = prev.r * 0.7 * Math.sqrt(R()), th = 2 * Math.PI * R();
+          const c = { x: prev.x + rr * Math.cos(th), y: prev.y + rr * Math.sin(th) };
+          if (dist(c) > 0.22 * prev.r) { q = c; break; }
+        }
+        if (!q) q = { x: prev.x + 0.5 * prev.r * -uy, y: prev.y + 0.5 * prev.r * ux };
+        const room = prev.r - Math.hypot(q.x - prev.x, q.y - prev.y);
+        const r = 0.85 * Math.min(dist(q), room, Math.pow(2, -(n - 1)) * 0.999);
+        lines.push(line);
+        balls.push({ x: q.x, y: q.y, r });
+      }
+      return { balls, lines };
+    }
+
+    const [seed, setSeed] = useState(7);
+    const [phase, setPhase] = useState(0);   // 0: B_eps(x_0); then 3 phases per n
+    const [zoom, setZoom] = useState(true);
+    const data = React.useMemo(() => build(seed), [seed]);
+    const PMAX = 3 * NMAX + 1;
+    const n = Math.min(NMAX, Math.ceil(phase / 3));
+    const sub3 = phase === 0 ? 0 : ((phase - 1) % 3) + 1;   // 1: line, 2: point, 3: ball
+    const final = phase === PMAX;
+    const doneBalls = phase === 0 ? 0 : (sub3 === 3 || final ? n : n - 1);
+
+    // target view: centre and half-width in world units
+    const focus = data.balls[zoom ? doneBalls : 0];
+    const target = { cx: focus.x, cy: focus.y, hw: zoom ? Math.max(focus.r * 2.6, 1e-9) : 1.6 };
+    const [view, setView] = useState(target);
+    const viewRef = useRef(view);
+    useEffect(() => {
+      const from = viewRef.current, to = target, t0 = performance.now(), T = 600;
+      let raf;
+      const tick = (now) => {
+        const k = Math.min(1, (now - t0) / T), e = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+        const lw = Math.log(from.hw) + (Math.log(to.hw) - Math.log(from.hw)) * e;
+        const v = { cx: from.cx + (to.cx - from.cx) * e, cy: from.cy + (to.cy - from.cy) * e, hw: Math.exp(lw) };
+        viewRef.current = v; setView(v);
+        if (k < 1) raf = requestAnimationFrame(tick);
+      };
+      raf = requestAnimationFrame(tick);
+      return () => cancelAnimationFrame(raf);
+    }, [target.cx, target.cy, target.hw]);
+
+    const S = (H / 2) / view.hw;
+    const px = (x) => W / 2 + (x - view.cx) * S, py = (y) => H / 2 - (y - view.cy) * S;
+    // Clip a pixel segment to a box around the view (Liang–Barsky), so nothing huge is ever drawn.
+    const M = 40;
+    function clipSeg(x1, y1, x2, y2) {
+      let t0 = 0, t1 = 1; const dx = x2 - x1, dy = y2 - y1;
+      const ps = [-dx, dx, -dy, dy], qs = [x1 + M, W + M - x1, y1 + M, H + M - y1];
+      for (let i = 0; i < 4; i++) {
+        if (ps[i] === 0) { if (qs[i] < 0) return null; continue; }
+        const r = qs[i] / ps[i];
+        if (ps[i] < 0) { if (r > t1) return null; if (r > t0) t0 = r; } else { if (r < t0) return null; if (r < t1) t1 = r; }
+      }
+      return [x1 + t0 * dx, y1 + t0 * dy, x1 + t1 * dx, y1 + t1 * dy];
+    }
+    // How a circle of pixel radius r at (cx, cy) meets the view: "out", "covers" or "draw".
+    function circleCase(cx, cy, r) {
+      const nx = Math.max(0, Math.min(W, cx)), ny = Math.max(0, Math.min(H, cy));
+      if (Math.hypot(cx - nx, cy - ny) > r + 4) return "out";
+      const far = Math.max(Math.hypot(cx, cy), Math.hypot(cx - W, cy), Math.hypot(cx, cy - H), Math.hypot(cx - W, cy - H));
+      if (far < r - 4) return "covers";
+      return "draw";
+    }
+    const el = React.createElement;
+
+    const linesShown = data.lines.slice(0, phase === 0 ? 0 : n);
+    const ballsShown = data.balls.slice(0, doneBalls + 1);
+    const pointShown = phase > 0 && (sub3 >= 2 || final);
+
+    let status;
+    if (phase === 0) status = "Start with an arbitrary open ball B(x₀, ε). We look for a point in it that lies in no Cₙ.";
+    else if (final) status = "The radii go to 0, so (xₙ) is Cauchy. By completeness it has a limit x, which lies in every closed ball, hence in no Cₙ, and inside B(x₀, ε).";
+    else if (sub3 === 1) status = "Step " + n + ": the line C" + sub(n) + " has empty interior, so it cannot fill the current ball B(x" + sub(n - 1) + ", r" + sub(n - 1) + ").";
+    else if (sub3 === 2) status = "Step " + n + ": pick x" + sub(n) + " in the current ball but off C" + sub(n) + ".";
+    else status = "Step " + n + ": since C" + sub(n) + " is closed, a closed ball around x" + sub(n) + " of radius r" + sub(n) + " < 1/2" + sup(n - 1) + " misses C" + sub(n) + " and sits inside the previous ball.";
+
+    const btn = (primary, active) => ({
+      fontFamily: "inherit", fontSize: 15, padding: "3px 12px", borderRadius: 4, cursor: "pointer", background: "transparent",
+      border: "1px solid " + (primary || active ? ACCENT : BORDER), color: primary || active ? ACCENT : TEXT,
+      fontWeight: primary ? 700 : 400, opacity: primary && final ? 0.45 : 1,
+    });
+
+    const lineSeg = (L) => {
+      const big = view.hw * 6;
+      return [L.p.x - L.ux * big, L.p.y - L.uy * big, L.p.x + L.ux * big, L.p.y + L.uy * big];
+    };
+
+    const limit = data.balls[NMAX];
+    return el("div", { style: { fontFamily: "inherit", color: TEXT } },
+      el("div", { style: { display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center", marginBottom: 6 } },
+        el("button", { onClick: () => setPhase(Math.min(PMAX, phase + 1)), disabled: final, style: btn(true) }, "Next step"),
+        el("button", { onClick: () => setPhase(0), style: btn(false) }, "Reset"),
+        el("button", { onClick: () => { setSeed(1 + Math.floor(Math.random() * 1e6)); setPhase(0); }, style: btn(false) }, "New sets"),
+        el("button", { onClick: () => setZoom(!zoom), style: btn(false, zoom) }, zoom ? "Zoom: follow ball" : "Zoom: whole picture")
+      ),
+      el("div", { style: { fontSize: 14, fontStyle: "italic", color: MUTED, minHeight: 44 } }, status),
+      el("svg", { width: "100%", viewBox: "0 0 " + W + " " + H, style: { display: "block", background: "transparent", overflow: "hidden" } },
+        el("defs", null, el("clipPath", { id: "baire-clip" }, el("rect", { x: 0, y: 0, width: W, height: H }))),
+        el("g", { clipPath: "url(#baire-clip)" },
+          // lines C_1, ..., C_n
+          linesShown.map((L, i) => {
+            const [x1, y1, x2, y2] = lineSeg(L), cur = i === n - 1 && !final;
+            const s = clipSeg(px(x1), py(y1), px(x2), py(y2));
+            return s ? el("line", { key: "l" + i, x1: s[0], y1: s[1], x2: s[2], y2: s[3],
+              stroke: PLUM, strokeWidth: cur ? 2.2 : 1.2, opacity: cur ? 1 : 0.45 }) : null;
+          }),
+          // balls: B(x_0, eps) open (dashed, blue); closed balls (gold)
+          ballsShown.map((b, i) => {
+            const cx = px(b.x), cy = py(b.y), r = Math.max(0, b.r * S);
+            const fill = i === 0 ? BLUE + "18" : i === doneBalls ? ACCENT + "30" : "none";
+            const c = circleCase(cx, cy, r);
+            if (c === "out") return null;
+            if (c === "covers") return fill === "none" ? null : el("rect", { key: "b" + i, x: 0, y: 0, width: W, height: H, fill });
+            const huge = r > 4 * W;
+            return el("circle", { key: "b" + i, cx, cy, r, fill,
+              stroke: i === 0 ? BLUE : ACCENT, strokeWidth: i === doneBalls ? 2.2 : 1.2,
+              strokeDasharray: i === 0 && !huge ? "6 4" : "none" });
+          }),
+          // the sequence x_0, x_1, ...
+          data.balls.slice(1, (pointShown ? n : doneBalls) + 1).map((b, i) => {
+            const a = data.balls[i], s = clipSeg(px(a.x), py(a.y), px(b.x), py(b.y));
+            return s ? el("line", { key: "s" + i, x1: s[0], y1: s[1], x2: s[2], y2: s[3],
+              stroke: MUTED, strokeWidth: 1, strokeDasharray: "2 3" }) : null;
+          }),
+          data.balls.slice(0, (pointShown ? n : doneBalls) + 1).map((b, i) => {
+            const x = px(b.x), y = py(b.y);
+            if (x < -M || x > W + M || y < -M || y > H + M) return null;
+            return el("circle", { key: "p" + i, cx: x, cy: y, r: i === (pointShown ? n : doneBalls) ? 4 : 2.6, fill: TEXT });
+          }),
+          data.balls.slice(0, (pointShown ? n : doneBalls) + 1).map((b, i) => {
+            const lab = i === (pointShown ? n : doneBalls) || !zoom;
+            return lab ? el("text", { key: "t" + i, x: px(b.x) + 7, y: py(b.y) - 7, fontSize: 16, fontStyle: "italic",
+              fontFamily: "inherit", fill: TEXT }, "x" + sub(i)) : null;
+          }),
+          final ? el("text", { x: px(limit.x) + 10, y: py(limit.y) + 20, fontSize: 16, fontStyle: "italic",
+            fontFamily: "inherit", fill: ACCENT, fontWeight: 700 }, "x = lim xₙ") : null
+        ),
+        el("text", { x: W - 8, y: H - 10, textAnchor: "end", fontSize: 12, fontFamily: "inherit", fill: MUTED },
+          "scale ×" + (1.6 / view.hw).toPrecision(3))
+      )
+    );
+  }
+  var el = document.getElementById('viz-baire-1');
+  if (el) ReactDOM.createRoot(el).render(React.createElement(BaireProof));
+})();
+</script>
+```
+
+Interactive: the proof of the Baire category theorem, step by step. The lines $C_n$ (plum) are closed with empty interior. The nested closed balls (gold) each miss one more line, and their centres $x_n$ converge to a point that lies on none of them.
+:::
+
+
+Note that the Baire category theorem is only an implication, so there exist Baire spaces which are not complete metric spaces. For example, any open subset of $\mathbb R^n$, e.g. $(0, 1)$, is a Baire space but not complete under the Euclidean metric: the sequence $(x_n) = (\frac1n)$ is Cauchy but converges to $0 \notin (0, 1)$.
+
+The theorem also explains why the example with $\mathbb Q$ failed earlier under the metric $|\cdot|$ ([Example 7.6](#r-7-6)): $\mathbb Q$ is not complete ([Example 2.2](lecture-02.qmd#r-2-2)). However, its completion $\mathbb R$ is complete under the same metric, and thus it is a Baire space. We can also make sense of our example with the lines in $\mathbb R^2$ ([@fig-l07-lines]): since $\mathbb R^2$ is complete, one would need an *uncountable* union of lines, such as all horizontal lines, to get a nonempty interior. We can now combine some results to state the following corollary.
+
+::: {#r-7-9 .callout-important .theorem-box}
+
+#### **Corollary 7.9** (Every finite-dimensional normed space is Baire).
+
+Every finite-dimensional normed space is a Baire space.
+
+::: {.callout-note .proof-box collapse="true"}
+
+#### Proof
+
+Every finite-dimensional normed vector space is complete, since all norms on it are equivalent ([Proposition 1.11](lecture-01.qmd#r-1-11)) and it is isomorphic to $\mathbb R^n$ or $\mathbb C^n$ ([Theorem 1.12](lecture-01.qmd#r-1-12)), which is complete. So it is a Banach space. Every normed vector space is a metric space with $d(x, y) = \|x - y\|$, and completeness of the normed space is completeness of this metric space. By the Baire category theorem ([Theorem 7.8](#r-7-8)), it is a Baire space. $\square$
+:::
+:::
+
+We have seen that we can assign cardinalities to sets, and measures (see my [integration theory notes](../integration-theory/index.html)). However, it turns out there is an additional way of assigning sizes to sets which is purely topological. These are referred to as *meagre* (topologically small) and *comeagre* (topologically large) sets.
+
+
+::: {#r-7-10 .callout-note .definition-box}
+
+#### **Definition 7.10** (Nowhere dense, meagre, co-meagre, $G_\delta$, $F_\sigma$). [[1, Defs. 4.11, 4.14]](#ref-1)
+
+Let $X$ be a metric (or topological) space. A subset $Y \subseteq X$ is called
+
+- *dense* if $\overline Y = X$;
+- of *dense interior* if $\overline{Y^\circ} = X$;
+- *nowhere dense* if $(\overline Y)^\circ = \emptyset$;
+- *meagre* if $Y = \bigcup_{n=1}^\infty Y_n$ for nowhere dense sets $Y_n \subseteq Y$;
+- *co-meagre* if $Y^c$ is meagre;
+- a *$G_\delta$-set* if $Y = \bigcap_{n=1}^\infty U_n$ for open sets $U_1, U_2, \ldots \subseteq X$;
+- an *$F_\sigma$-set* if $Y = \bigcup_{n=1}^\infty C_n$ for closed sets $C_1, C_2, \ldots \subseteq X$.
+:::
+
+::: {#r-7-11 .callout-caution .example-box}
+
+#### **Example 7.11** (Complements).
+
+A set $Y \subseteq X$ has a property in the left column if and only if its complement $Y^c$ has the property in the right column.
+
+| $Y$ | $Y^c$ | Follows from |
+|:---:|:---:|:---|
+| open | closed | Definition: a set is closed if its complement is open |
+| dense | empty interior | $\operatorname{int}(Y^c) = (\overline Y)^c$, so $\overline Y = X \iff \operatorname{int}(Y^c) = \emptyset$ |
+| co-meagre | meagre | Definition of co-meagre ([Definition 7.10](#r-7-10)) |
+| dense interior | nowhere dense | $\operatorname{int}(\overline{Y^c}) = \operatorname{int}\bigl((Y^\circ)^c\bigr) = (\overline{Y^\circ})^c$, using both complement relations |
+| $G_\delta$ | $F_\sigma$ | De Morgan: $\bigl(\bigcap_n U_n\bigr)^c = \bigcup_n U_n^c$, and $U_n^c$ is closed when $U_n$ is open |
+:::
+
+
+::: {#r-7-12 .callout-important .proposition-box}
+
+#### **Proposition 7.12** (Characterizations of Baire spaces).
+
+Let $X$ be a metric (or topological) space. The following are equivalent:
+
+1. $X$ is a Baire space: if $C_1, C_2, \ldots \subseteq X$ are closed with empty interior, then $\bigl(\bigcup_n C_n\bigr)^\circ = \emptyset$.
+2. Every meagre set in $X$ has empty interior.
+3. Every co-meagre set in $X$ is dense.
+4. If $U_1, U_2, \ldots \subseteq X$ are dense and open, then $\bigcap_n U_n$ is dense.
+
+::: {.callout-note .proof-box collapse="true"}
+
+#### Proof
+
+(1) $\Leftrightarrow$ (4) and (2) $\Leftrightarrow$ (3) follow via complements using de Morgan's laws, $\bigl(\bigcup_n Y_n\bigr)^c = \bigcap_n Y_n^c$, etc. Taking complements swaps open/closed, dense/empty interior, and meagre/co-meagre ([Example 7.11](#r-7-11)).
+
+(1) $\Rightarrow$ (2): Let $Y \subseteq X$ be meagre, so $Y = \bigcup_{n=1}^\infty Y_n$ with each $Y_n$ nowhere dense. Set $C_n := \overline{Y_n}$. Then each $C_n$ is closed, and
+$$C_n^\circ = \bigl(\overline{Y_n}\bigr)^\circ = \emptyset,$$
+since $Y_n$ is nowhere dense. By (1), $\bigl(\bigcup_n C_n\bigr)^\circ = \emptyset$. Since $Y_n \subseteq C_n$,
+$$\Bigl(\bigcup_n Y_n\Bigr)^\circ \subseteq \Bigl(\bigcup_n C_n\Bigr)^\circ = \emptyset.$$
+Hence $Y^\circ = \emptyset$.
+
+(2) $\Rightarrow$ (1): If each $C_n$ is closed with $C_n^\circ = \emptyset$, then each $C_n$ is nowhere dense, so $\bigcup_n C_n$ is meagre. By (2), $\bigl(\bigcup_n C_n\bigr)^\circ = \emptyset$. $\square$
+:::
+:::
+
+
+::: {#r-7-13 .callout-caution .example-box}
+
+#### **Example 7.13** (Meagre and co-meagre at once).
+
+Show that in a nonempty Baire space $X$, no set $Y \subseteq X$ is both meagre and co-meagre.
+
+::: {.callout-note .proof-box collapse="true"}
+
+#### Solution
+
+Suppose $Y$ is meagre and co-meagre, so both $Y = \bigcup_n Y_n$ and $Y^c = \bigcup_n Z_n$ are countable unions of nowhere dense sets. Then
+$$X = Y \cup Y^c = \bigcup_n Y_n \cup \bigcup_n Z_n$$
+is again a countable union of nowhere dense sets, so $X$ is meagre. By [Proposition 7.12](#r-7-12) (2), $X^\circ = \emptyset$. But $X^\circ = X \neq \emptyset$ ([Proposition 7.7](#r-7-7)), a contradiction.
+
+The assumption that $X$ is Baire is needed: in $X = \mathbb Q$, the set $\mathbb Q$ is meagre (a countable union of singletons, as in [Example 7.6](#r-7-6)), and its complement $\emptyset$ is meagre too, so $\mathbb Q$ is both meagre and co-meagre in itself.
+:::
+:::
+
+## References {.unnumbered}
+
+1. []{#ref-1}M. Einsiedler and T. Ward, *Functional Analysis, Spectral Theory, and Applications*, Graduate Texts in Mathematics 276, Springer, Cham, 2017. Chapter 4. [springer.com](https://www.springer.com/978-3-319-58539-0)

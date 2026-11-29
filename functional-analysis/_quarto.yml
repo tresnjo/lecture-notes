@@ -30,6 +30,7 @@ book:
     - lecture-04.qmd
     - lecture-05.qmd
     - lecture-06.qmd
+    - lecture-07.qmd
 
 language:
   title-block-published: "Last edited"

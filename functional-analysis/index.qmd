@@ -35,6 +35,9 @@ These are notes from the course **Functional Analysis**. They are based on the b
 **Lecture 6 — Unitaries, Uniform Convexity and Orthogonal Projections**
 : Unitary operators and the Fourier transform · Riesz–Fischer · Geometric characterisation of Hilbert spaces · Uniform convexity · Best approximation · Orthogonal decomposition and projection · Fréchet–Riesz representation
 
+**Lecture 7 — The Baire Category Theorem**
+: Interior, closure, exterior and boundary · Baire spaces · $\mathbb Q$ is not a Baire space · The Baire category theorem · Nowhere dense and meagre sets
+
 More lectures will be added as the course goes on.
 
 ## Notation
@@ -67,6 +70,13 @@ More lectures will be added as the course goes on.
 | $Y \oplus Y^\perp$ | Orthogonal decomposition |
 | $P_Y$ | Orthogonal projection onto a closed subspace $Y$ |
 | $\operatorname{dist}(x, K)$ | Distance $\inf_{k \in K} \lVert x - k\rVert$ |
+| $(X, \mathcal O)$ | Topological space with open sets $\mathcal O$ |
+| $A^\circ = \operatorname{int}(A)$ | Interior of $A$ |
+| $\overline A$ | Closure of $A$ |
+| $\operatorname{ext}(A)$ | Exterior of $A$, $\operatorname{int}(A^c)$ |
+| $\partial A$ | Boundary of $A$, $\overline A \setminus A^\circ$ |
+| $B_r(x)$, $\ \overline{B_r}(x)$ | Open and closed ball of radius $r$ around $x$ |
+| $G_\delta$, $\ F_\sigma$ | Countable intersection of open sets, countable union of closed sets |
 
 ## References {.unnumbered}
 
