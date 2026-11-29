@@ -36,6 +36,7 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-search/fuse.min.js"></script>
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
+<link href="./lecture-07.html" rel="next">
 <link href="./lecture-05.html" rel="prev">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
@@ -49,9 +50,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-b55601da78de6aa99bfb481e9b682956.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-fe578730f39f51e1e9cc9cc3aa7e5b75.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-b55601da78de6aa99bfb481e9b682956.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-6b1cb3dabe498f88a5e087de248f66f6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-8e8c2a361cd118d3511a4c2c93556f82.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-6b1cb3dabe498f88a5e087de248f66f6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -241,7 +242,7 @@ ul.task-list li input[type="checkbox"] {
       var f = N > 1 ? i / (N - 1) : 0.5;
       return { p: p, i: i, f: f, a0: (i * 2.399963) % (Math.PI * 2),                     // golden-angle start phases
         inc: 0.42 * Math.sin(i * 2.1 + n * 0.7), node: i * 1.17 + n * 0.3,
-        r: 2.8 + Math.sqrt(Math.max(1, p.l.results)) * 1.1,
+        r: 2.2 + Math.sqrt(Math.max(1, p.l.results)) * 0.5,
         off: { x: 0, y: 0, vx: 0, vy: 0 } };
     });
 
@@ -277,18 +278,19 @@ ul.task-list li input[type="checkbox"] {
       return "rgb(" + Math.round(r + (255 - r) * w) + "," + Math.round(g + (255 - g) * w) + "," + Math.round(b + (255 - b) * w) + ")";
     }
     function placeSystems() {
-      systems.forEach(function (s) { s.q = { x: W * s.slot[0], y: H * s.slot[1], d: -1, k: 1 }; });
+      systems.forEach(function (s) { s.q = { x: cx + (s.slot[0] - 0.5) * W * zoom, y: cy + (s.slot[1] - 0.5) * H * zoom, d: -1, k: 1 }; });
       extBodies.forEach(function (b) {
-        var c = b.s.q, rs = Math.min(W, H) * 0.075, a = b.a0 + t * 0.32;
+        var c = b.s.q, rs = Math.min(W, H) * 0.075 * zoom, a = b.a0 + t * 0.32 / Math.sqrt(zoom);
         b.q = { x: c.x + rs * Math.cos(a) + b.off.x, y: c.y + rs * 0.42 * Math.sin(a) + b.off.y, d: c.d + rs * Math.sin(a), k: c.k };
       });
     }
     function drawSystem(s, c) {
-      var q = s.q, col = s.info.color, rs = Math.min(W, H) * 0.075, dim = hover && !(hover.s === s);
+      var q = s.q, col = s.info.color, rs = Math.min(W, H) * 0.075 * zoom, dim = hover && !(hover.s === s);
+      if (q.x < -W || q.x > 2 * W || q.y < -H || q.y > 2 * H) return;
       ctx.globalAlpha = dim ? 0.4 : 1;
       ctx.beginPath(); ctx.ellipse(q.x, q.y, rs, rs * 0.42, 0, 0, 6.2832);
       ctx.strokeStyle = c.a(0.1); ctx.lineWidth = 0.7; ctx.stroke();
-      var r = 5.5;
+      var r = 5 * Math.pow(zoom, 0.3);
       var g = ctx.createRadialGradient(q.x, q.y, 1, q.x, q.y, r * 2.6);
       g.addColorStop(0, mix(col, 0.55).replace("rgb", "rgba").replace(")", ",0.35)")); g.addColorStop(1, "rgba(255,255,255,0)");
       ctx.fillStyle = g; ctx.beginPath(); ctx.arc(q.x, q.y, r * 2.6, 0, 6.2832); ctx.fill();
@@ -301,9 +303,10 @@ ul.task-list li input[type="checkbox"] {
       ctx.textBaseline = top ? "bottom" : "top";
       var ly = top ? q.y - rs * 0.42 - 6 : q.y + rs * 0.42 + 6;
       if (ly < 11) { ctx.textBaseline = "top"; ly = q.y + rs * 0.42 + 6; }
-      if (s.slot[2] === "left") { ctx.textAlign = "left"; ctx.fillText(label, 4, ly); }
-      else if (s.slot[2] === "right") { ctx.textAlign = "right"; ctx.fillText(label, W - 4, ly); }
-      else { ctx.textAlign = "center"; ctx.fillText(label, q.x, ly); }
+      // at full view the label hugs the page edge; when zoomed it travels with its system
+      var lx = s.slot[2] === "left" ? q.x - (W * s.slot[0] - 4) : s.slot[2] === "right" ? q.x + (W - 4 - W * s.slot[0]) : q.x;
+      ctx.textAlign = s.slot[2] === "center" ? "center" : s.slot[2];
+      ctx.fillText(label, lx, ly);
       ctx.globalAlpha = 1;
     }
     function drawBridge(b, c) {                         // dashed line from this lecture to the other book's lecture
@@ -314,7 +317,7 @@ ul.task-list li input[type="checkbox"] {
       ctx.restore();
     }
     function drawExt(b, c) {
-      var q = b.q, col = b.s.info.color, r = b.r * 0.85 * (hover === b || grab === b ? 1.4 : 1);
+      var q = b.q, col = b.s.info.color, r = b.r * 0.75 * Math.pow(zoom, 0.3) * (hover === b || grab === b ? 1.4 : 1);
       var dim = hover && hover !== b;
       var g = ctx.createRadialGradient(q.x - r * 0.35, q.y - r * 0.4, r * 0.1, q.x, q.y, r);
       g.addColorStop(0, mix(col, 0.7)); g.addColorStop(1, mix(col, 0.2));
@@ -347,7 +350,7 @@ ul.task-list li input[type="checkbox"] {
       ctx.strokeStyle = c.a(on ? 0.45 : (hover ? v * 0.35 : v)); ctx.lineWidth = on ? 1.1 : 0.7; ctx.stroke();
     }
     function drawSun() {
-      var r = 8.5 * Math.sqrt(zoom);
+      var r = 7 * Math.pow(zoom, 0.3);
       var g = ctx.createRadialGradient(cx, cy, 1, cx, cy, r * 2.8);
       g.addColorStop(0, "rgba(246,190,80,0.35)"); g.addColorStop(1, "rgba(246,190,80,0)");
       ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, r * 2.8, 0, 6.2832); ctx.fill();
@@ -363,7 +366,7 @@ ul.task-list li input[type="checkbox"] {
     }
     function drawPlanet(b, c) {
       var q = b.q, col = PART[b.p.l.part] || ["#ccc", "#888"];
-      var r = b.r * Math.sqrt(zoom) * q.k * (hover === b || grab === b ? 1.4 : 1);
+      var r = b.r * Math.pow(zoom, 0.3) * q.k * (hover === b || grab === b ? 1.4 : 1);
       var dim = hover && !related(b);
       var g = ctx.createRadialGradient(q.x - r * 0.35, q.y - r * 0.4, r * 0.1, q.x, q.y, r);
       g.addColorStop(0, col[0]); g.addColorStop(1, col[1]);
@@ -476,7 +479,7 @@ ul.task-list li input[type="checkbox"] {
     cv.addEventListener("pointerleave", function () { if (!drag) setHover(null); });
     cv.addEventListener("dblclick", function () { yaw = YAW0; pitch = PITCH0; vyaw = vpitch = 0; zoomTo = 1; anchor = null; });
     // zoom: mouse wheel or trackpad over the graph, or a two-finger pinch
-    var clampZ = function (z) { return Math.max(0.6, Math.min(3.2, z)); };
+    var clampZ = function (z) { return Math.max(0.6, Math.min(5, z)); };
     cv.addEventListener("wheel", function (ev) {
       ev.preventDefault();
       anchor = xy(ev);
@@ -1525,6 +1528,12 @@ window.Quarto = {
  <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Unitaries, Uniform Convexity and Orthogonal Projections</span></span></a>
   </div>
 </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./lecture-07.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">The Baire Category Theorem</span></span></a>
+  </div>
+</li>
     </ul>
     </div>
 </nav>
@@ -2538,6 +2547,9 @@ Figure&nbsp;6.5: The unit ball <span class="math inline">\(K\)</span> (blue) and
       </a>          
   </div>
   <div class="nav-page nav-page-next">
+      <a href="./lecture-07.html" class="pagination-link" aria-label="The Baire Category Theorem">
+        <span class="nav-page-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">The Baire Category Theorem</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
   </div>
 </nav>
 </div> <!-- /content -->
