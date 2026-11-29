@@ -1,0 +1,155 @@
+---
+title: "Bounded Linear Maps and Dual Spaces"
+---
+
+## Bounded linear maps
+
+::: {#r-4-1 .callout-note .definition-box}
+
+#### **Definition 4.1** (Bounded linear map, operator norm). [[1]](#ref-1)
+
+A linear map $L : V \to W$ between normed spaces is *bounded* if
+$$\exists\, C \geq 0\ \forall v \in V : \quad \|L(v)\|_W \leq C\, \|v\|_V.$$
+The *operator norm* of $L$ is
+$$\|L\| = \|L\|_{\mathrm{op}} := \sup_{v \in V,\ \|v\|_V \leq 1} \|L(v)\|_W.$$
+:::
+
+There are several equivalent formulas for the operator norm. It suffices, for instance, to take the supremum over the unit sphere.
+
+::: {#r-4-2 .callout-important .lemma-box}
+
+#### **Lemma 4.2** (Operator norm on the unit sphere).
+
+Let $L : V \to W$ be a bounded linear map. Then
+$$\|L\|_{\mathrm{op}} = \sup_{\|v\| \leq 1} \|Lv\|_W = \sup_{\|v\| = 1} \|Lv\|_W.$$
+
+::: {.callout-note .proof-box collapse="true"}
+
+#### Proof
+
+*"$\geq$".* The unit sphere $\{\|v\| = 1\}$ is contained in the closed unit ball $\{\|v\| \leq 1\}$, so the supremum over it is taken over a smaller set.
+
+*"$\leq$".* Take $v$ with $\|v\| \leq 1$. If $v = 0$, then $\|Lv\|_W = 0 \leq \sup_{\|u\| = 1} \|Lu\|_W$. If $v \neq 0$, let $\hat v = v/\|v\|$, so $\|\hat v\| = 1$. Then
+$$\|Lv\|_W \leq \frac{\|Lv\|_W}{\|v\|_V} = \|L\hat v\|_W \leq \sup_{\|u\| = 1} \|Lu\|_W.$$
+The first inequality holds since $\|v\| \leq 1$ gives $1/\|v\| \geq 1$; the equality is linearity of $L$; and the second inequality holds since $\hat v$ is one particular element of the unit sphere. Taking the supremum over all $\|v\| \leq 1$ gives the claim. $\square$
+:::
+:::
+
+::: {#r-4-3 .callout-important .proposition-box}
+
+#### **Proposition 4.3** (Operator norm as an infimum).
+
+Let $L : V \to W$ be a bounded linear map. Then
+$$\|L\| = \inf\bigl\{C \geq 0 : \|L(v)\|_W \leq C\, \|v\|_V \text{ for all } v \in V\bigr\}.$$
+In particular, $\|L(v)\|_W \leq \|L\|\, \|v\|_V$ for all $v \in V$.
+
+::: {.callout-note .proof-box collapse="true"}
+
+#### Proof
+
+Let $B = \{C \geq 0 : \|L(v)\|_W \leq C \|v\|_V \text{ for all } v \in V\}$.
+
+*If $C \in B$, then $\|L\| \leq C$*, and hence $\|L\| \leq \inf B$:
+$$\|L\| = \sup_{\|v\| \leq 1} \|L(v)\|_W \leq C \sup_{\|v\| \leq 1} \|v\|_V = C.$$
+
+*$\|L\| \in B$*, and hence $\|L\| \geq \inf B$: for $v \neq 0$, let $w = v/\|v\|$. Then $\|w\| = 1$, so
+$$\frac{1}{\|v\|}\, \|L(v)\| = \|L(w)\| \leq \|L\|,$$
+that is, $\|L(v)\| \leq \|L\|\, \|v\|$. For $v = 0$, $L(0) = 0$ by linearity, so the inequality holds trivially.
+
+Combining the two, $\|L\| = \inf B$. $\square$
+:::
+:::
+
+## Continuity and boundedness
+
+For linear maps, boundedness is the same as continuity ([Definition 1.8](lecture-01.qmd#r-1-8)), and continuity at a single point already suffices.
+
+::: {#r-4-4 .callout-important .lemma-box}
+
+#### **Lemma 4.4** (Continuity and boundedness). [[1, Lem. 2.52]](#ref-1)
+
+Let $L : V \to W$ be a linear map between normed spaces. The following are equivalent:
+
+1. $L$ is continuous at $0$;
+2. $L$ is continuous;
+3. $L$ is bounded.
+
+::: {.callout-note .proof-box collapse="true"}
+
+#### Proof
+
+*(1) $\Rightarrow$ (2).* Let $x_n \to x$ in $V$. Then $x_n - x \to 0$, so by assumption $L(x_n - x) \to L(0) = 0$. By linearity $L(x_n - x) = L(x_n) - L(x)$, so $L(x_n) \to L(x)$.
+
+*(2) $\Rightarrow$ (3).* Since $L$ is continuous, the preimage $L^{-1}(B^W_1)$ of the open unit ball of $W$ is open in $V$, and it contains $0$. So there is $\delta > 0$ with $B^V_\delta \subseteq L^{-1}(B^W_1)$, that is,
+$$\|x\|_V < \delta \implies \|L(x)\|_W < 1.$$
+We show $\|L(x)\|_W \leq \frac2\delta \|x\|_V$ for all $x \in V$. This is clear for $x = 0$. For $x \neq 0$, let $y = \frac\delta2 \frac{x}{\|x\|}$. Then $\|y\| = \frac\delta2 < \delta$, so $\|L(y)\|_W < 1$, and by linearity
+$$\frac\delta2\, \frac{1}{\|x\|_V}\, \|L(x)\|_W = \|L(y)\|_W < 1.$$
+Hence $\|L(x)\| \leq \frac2\delta \|x\|$, and $L$ is bounded with $\|L\| \leq \frac2\delta$.
+
+*(3) $\Rightarrow$ (1).* There is $C \geq 0$ with $\|L(x)\| \leq C\|x\|$ for all $x$. If $x_n \to 0$, then $\|L(x_n)\| \leq C\|x_n\| \to 0$, so $L(x_n) \to 0 = L(0)$. $\square$
+:::
+:::
+
+::: {#r-4-5 .callout-caution .example-box}
+
+#### **Example 4.5** (The kernel of a bounded operator).
+
+Let $X$ be a Banach space and $T : X \to Y$ a bounded linear operator. Then $\ker T$ is a closed subspace of $X$, and hence a Banach space by [Proposition 2.6](lecture-02.qmd#r-2-6).
+
+*Linear subspace.* If $Tx = Ty = 0$, then $T(ax + by) = aTx + bTy = 0$.
+
+*Closed.* Let $(x_n) \subseteq \ker T$ with $x_n \to x$ in $X$. Since $T$ is continuous by [Lemma 4.4](#r-4-4),
+$$Tx = T\Bigl(\lim_{n \to \infty} x_n\Bigr) = \lim_{n \to \infty} Tx_n = \lim_{n \to \infty} 0 = 0,$$
+so $x \in \ker T$. The key step, pulling the limit through $T$, is exactly where continuity is used.
+:::
+
+## The space of bounded operators
+
+::: {#r-4-6 .callout-note .definition-box}
+
+#### **Definition 4.6** (Space of bounded operators, dual space). [[1, Def. 2.53]](#ref-1)
+
+For normed spaces $V$ and $W$, let
+$$B(V, W) = \{L : V \to W \mid L \text{ bounded and linear}\},$$
+and write $B(V) = B(V, V)$ and $V^* = B(V, \mathbb F)$. The space $V^*$ is the *dual space* of $V$, and its elements are the *bounded linear functionals* on $V$.
+:::
+
+::: {.callout-tip .remark-box}
+
+#### **Remark 4.7** (Why bounded?).
+
+In linear algebra the dual space is defined as all linear maps from the vector space to the underlying field, without any boundedness condition. Since a vector space does not necessarily come equipped with a norm, one cannot talk about boundedness in general. Here we can, since we are dealing with normed vector spaces, and the dual space therefore consists of the maps that are not only linear but also bounded. This is also convenient, since bounded linear maps are continuous by [Lemma 4.4](#r-4-4).
+:::
+
+::: {#r-4-8 .callout-caution .example-box}
+
+#### **Example 4.8** (The dual of $L^p$). [[2, Thm. 9.3.1]](#ref-2)
+
+For $p \in [1, \infty)$ and $1/p + 1/q = 1$, the dual space of $L^p_\mu$ ([Definition 1.20](lecture-01.qmd#r-1-20)) is isomorphic to $L^q_\mu$ (for $\sigma$-finite $\mu$ when $p = 1$). The exponents $p$ and $q$ are called *Hölder conjugate*, after [Hölder's inequality](../integration-theory/lecture-07.html#r-7-7). For $p = 2$ we get $q = 2$: the space $L^2_\mu$ is its own dual, and is therefore called *self-dual*.
+:::
+
+::: {#r-4-9 .callout-important .lemma-box}
+
+#### **Lemma 4.9** ($B(V, W)$ is Banach when $W$ is). [[1, Lem. 2.54]](#ref-1)
+
+Let $V$ and $W$ be normed spaces. Then $B(V, W)$ is a normed space under pointwise operations and $\|\cdot\|_{\mathrm{op}}$. If $W$ is a Banach space, then so is $B(V, W)$. In particular, $V^* = B(V, \mathbb F)$ is always a Banach space.
+:::
+
+The dual space is therefore complete even when $V$ itself is not.
+
+::: {#r-4-10 .callout-caution .example-box}
+
+#### **Example 4.10** (The operator norm of $x + y$ under three norms).
+
+Let $L : \mathbb R^2 \to \mathbb R$, $L(x, y) = x + y$. We compute $\|L\|_{\mathrm{op}}$ for $\|\cdot\|_1$, $\|\cdot\|_2$ and $\|\cdot\|_\infty$ on $\mathbb R^2$, by bounding $|L(x, y)|$ on the closed unit ball and finding a point where the bound is attained.
+
+- *$\|\cdot\|_1$:* $|x + y| \leq |x| + |y| \leq 1$, with equality at $(1, 0)$. So $\|L\|_{\mathrm{op}} = 1$.
+- *$\|\cdot\|_2$:* by Cauchy–Schwarz, $|x + y| = |\langle (x, y), (1, 1)\rangle| \leq \sqrt 2\, \|(x, y)\|_2 \leq \sqrt 2$, with equality at $\bigl(\tfrac1{\sqrt2}, \tfrac1{\sqrt2}\bigr)$. So $\|L\|_{\mathrm{op}} = \sqrt 2$.
+- *$\|\cdot\|_\infty$:* $|x + y| \leq 2\max\{|x|, |y|\} \leq 2$, with equality at $(1, 1)$. So $\|L\|_{\mathrm{op}} = 2$.
+
+:::
+
+## References {.unnumbered}
+
+1. []{#ref-1}M. Einsiedler and T. Ward, *Functional Analysis, Spectral Theory, and Applications*, Graduate Texts in Mathematics 276, Springer, Cham, 2017. Chapter 2. [springer.com](https://www.springer.com/978-3-319-58539-0)
+2. []{#ref-2}Lecture notes on $L^p$ spaces, Louisiana State University, Chapter 9. [math.lsu.edu](https://www.math.lsu.edu/~rich/L_p.pdf)

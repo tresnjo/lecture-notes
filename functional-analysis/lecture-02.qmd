@@ -1,0 +1,243 @@
+---
+title: "Banach Spaces"
+---
+
+In [Lecture 1](lecture-01.qmd) we saw that every normed space is a metric space ([Proposition 1.5](lecture-01.qmd#r-1-5)). The most important property a metric space can have for analysis is completeness: every sequence that looks as if it converges actually does.
+
+## Completeness
+
+::: {#r-2-1 .callout-note .definition-box}
+
+#### **Definition 2.1** (Cauchy sequence, completeness). [[1, Def. 2.22]](#ref-1)
+
+A sequence $(x_n)$ in a metric space $(X, d)$ is a *Cauchy sequence* if
+$$\forall \varepsilon > 0\ \exists N\ \forall m, n \geq N : \quad d(x_m, x_n) < \varepsilon.$$
+The metric space is *complete* if every Cauchy sequence converges to an element of $X$.
+:::
+
+Every convergent sequence is Cauchy. Completeness is the converse: the space has no "holes" for a Cauchy sequence to converge into.
+
+::: {#r-2-2 .callout-caution .example-box}
+
+#### **Example 2.2** (A complete and an incomplete space).
+
+*$(\mathbb R, |\cdot|)$ is complete.* For example, $x_n = 1/n$ is Cauchy: given $\varepsilon > 0$, choose $N > 2/\varepsilon$; then for $m, n \geq N$,
+$$|x_m - x_n| \leq \frac1m + \frac1n \leq \frac2N < \varepsilon,$$
+and indeed $x_n \to 0 \in \mathbb R$.
+
+*$(\mathbb Q, |\cdot|)$ is not complete.* Let $x_n$ be the truncation of $\sqrt 2$ to $n$ decimal places,
+$$x_1 = 1.4, \quad x_2 = 1.41, \quad x_3 = 1.414, \quad \dots$$
+Each $x_n$ is rational and $|x_m - x_n| < 10^{-\min(m,n)}$, so the sequence is Cauchy. Its limit in $\mathbb R$ is $\sqrt 2 \notin \mathbb Q$, so it has no limit in $\mathbb Q$ ([@fig-l02-sqrt2]).
+:::
+
+::: {#fig-l02-sqrt2}
+```{=html}
+<div class="themed-figure" style="max-width: 560px; margin: 0 auto;"><img src="images/l02-sqrt2-light.svg" class="light-content figure-img" alt="The decimal truncations 1.4, 1.41, 1.414 of the square root of two on the rational number line, accumulating at a hole where the square root of two would be."><img src="images/l02-sqrt2-dark.svg" class="dark-content figure-img" alt="The decimal truncations 1.4, 1.41, 1.414 of the square root of two on the rational number line, accumulating at a hole where the square root of two would be."></div>
+```
+
+The truncations of $\sqrt 2$ crowd together, but the point they approach is missing from $\mathbb Q$.
+:::
+
+## Banach spaces
+
+::: {#r-2-3 .callout-note .definition-box}
+
+#### **Definition 2.3** (Banach space). [[1, Def. 2.23]](#ref-1)
+
+A normed vector space $(V, \|\cdot\|)$ is a *Banach space* if it is complete with respect to the metric $d(v, w) = \|v - w\|$ induced by the norm.
+:::
+
+::: {#r-2-4 .callout-caution .example-box}
+
+#### **Example 2.4** (Continuous functions).
+
+The space $C([0,1])$ with the supremum norm $\|f\|_\infty = \sup_{x \in [0,1]} |f(x)|$ is a Banach space. If $(f_n)$ is Cauchy in $\|\cdot\|_\infty$, then for each $x$ the sequence $(f_n(x))$ is Cauchy in $\mathbb R$, hence converges to some $f(x)$, and the convergence $f_n \to f$ is uniform. A uniform limit of continuous functions is continuous, so $f \in C([0,1])$ and $\|f_n - f\|_\infty \to 0$.
+:::
+
+### Closed subspaces
+
+::: {#r-2-5 .callout-note .definition-box}
+
+#### **Definition 2.5** (Closed subspace).
+
+Let $X$ be a normed space. A *closed subspace* $Y \subseteq X$ is a subset that is
+
+1. a *linear subspace*: closed under addition and scalar multiplication, and
+2. a *closed set*: for every sequence $(y_n) \subseteq Y$ with $y_n \to x$ in $X$, we have $x \in Y$.
+:::
+
+In a metric space, the sequence characterisation in condition 2 agrees with the topological definition ([Definition 1.6](lecture-01.qmd#r-1-6)) of a closed set as the complement of an open set. So to check that a subspace is closed, it suffices to check that every sequence in it that converges in $X$ has its limit in the subspace.
+
+::: {#r-2-6 .callout-important .proposition-box}
+
+#### **Proposition 2.6** (Closed subspaces of Banach spaces are Banach).
+
+Let $X$ be a Banach space and $Y \subseteq X$ a closed subspace. Then $Y$, with the restricted norm, is a Banach space.
+
+::: {.callout-note .proof-box collapse="true"}
+
+#### Proof
+
+Since $Y$ is a linear subspace, the restriction of the norm of $X$ makes it a normed space, and it remains to show that $Y$ is complete. Let $(y_n) \subseteq Y$ be a Cauchy sequence. The norms of $X$ and $Y$ agree on $Y$, so $(y_n)$ is also Cauchy in $X$, and since $X$ is complete, $y_n \to x$ for some $x \in X$. Since $Y$ is closed, $x \in Y$. Thus every Cauchy sequence in $Y$ converges in $Y$. $\square$
+:::
+:::
+
+::: {#r-2-7 .callout-caution .example-box}
+
+#### **Example 2.7** (Banach spaces).
+
+1. *Bounded functions.* For any set $X$, the space $B(X) = \{f : X \to \mathbb R \mid f \text{ bounded}\}$ with $\|f\|_\infty = \sup_{x \in X} |f(x)|$ is a Banach space, by the argument of [Example 2.4](#r-2-4) without the continuity step.
+2. *Bounded continuous functions.* If $X$ is a topological space, $C_b(X) = \{f \in B(X) \mid f \text{ continuous}\}$ is a closed subspace of $B(X)$, since uniform limits of continuous functions are continuous. By [Proposition 2.6](#r-2-6) it is a Banach space.
+3. *Continuously differentiable functions.* $C^1([0,1])$ with $\|f\|_{C^1} = \max\{\|f\|_\infty, \|f'\|_\infty\}$ is a Banach space.
+4. *$L^p$ spaces.* For $p \in [1, \infty)$ and a measure space $(X, \mathcal A, \mu)$, the space $L^p(X, \mathcal A, \mu)$ of [Definition 1.20](lecture-01.qmd#r-1-20) is a Banach space [[3, Ch. 9]](#ref-3).
+:::
+
+### Quotients
+
+::: {#r-2-8 .callout-important .lemma-box}
+
+#### **Lemma 2.8** (Quotients of Banach spaces). [[1, Lemma 2.29]](#ref-1)
+
+If $(V, \|\cdot\|)$ is a Banach space and $W \subseteq V$ is a closed subspace, then the quotient space $V/W$ with the quotient norm
+$$\|v + W\|_{V/W} = \inf_{w \in W} \|v + w\|$$
+of [Lemma 1.19](lecture-01.qmd#r-1-19) is a Banach space.
+:::
+
+The hypothesis that $W$ is closed cannot be dropped; see [Example 2.17](#r-2-17).
+
+## Incomplete spaces and completions
+
+Many natural normed spaces are not Banach spaces.
+
+::: {#r-2-9 .callout-caution .example-box}
+
+#### **Example 2.9** (Polynomials are not complete).
+
+Let $\mathbb R[x]$ be the space of real polynomials, viewed as functions on $[0,1]$ with $\|p\|_\infty = \sup_{x \in [0,1]} |p(x)|$. The Taylor polynomials
+$$p_n(x) = \sum_{k=0}^n \frac{x^k}{k!}$$
+form a Cauchy sequence, since the Taylor series of $e^x$ converges uniformly on $[0,1]$:
+$$\|p_m - p_n\|_\infty = \sup_{x \in [0,1]} \Bigl|\sum_{k=n+1}^m \frac{x^k}{k!}\Bigr| \leq \sum_{k=n+1}^\infty \frac{1}{k!} \to 0.$$
+Their uniform limit is $e^x$, which is not a polynomial (it has infinitely many non-zero Taylor coefficients). The limit escapes $\mathbb R[x]$, so the space is not complete.
+:::
+
+::: {#r-2-10 .callout-note .definition-box}
+
+#### **Definition 2.10** (Hamel basis). [[2]](#ref-2)
+
+A subset $B \subseteq V$ of a vector space $V$ is a *Hamel basis* if
+
+1. every *finite* subset $\{e_1, \dots, e_n\} \subseteq B$ is linearly independent: $\sum_{i=1}^n \lambda_i e_i = 0$ implies $\lambda_i = 0$ for all $i$; and
+2. every $v \in V$ is a *finite* linear combination of elements of $B$: there are $e_1, \dots, e_n \in B$ and scalars $v_1, \dots, v_n$ with $v = \sum_{i=1}^n v_i e_i$.
+
+The *dimension* of $V$ is the cardinality of a Hamel basis.
+:::
+
+This is the notion of basis from linear algebra, used for instance in [Theorem 1.12](lecture-01.qmd#r-1-12). The emphasis is on *finite*: no limits are involved, so the definition makes sense without any norm.
+
+::: {#r-2-11 .callout-tip .remark-box}
+
+#### **Remark 2.11** (Hamel bases and completeness).
+
+The polynomials have the countable Hamel basis $\{1, x, x^2, \dots\}$, since every polynomial is a finite linear combination of monomials. This is no coincidence. An infinite-dimensional Banach space never has a countable Hamel basis, a consequence of the Baire category theorem that we return to later. So *no* norm can make $\mathbb R[x]$ complete, and the failure in [Example 2.9](#r-2-9) is unavoidable. In infinite-dimensional Banach spaces one therefore works with other notions of basis, in which infinite sums $\sum_k v_k e_k$ converging in norm are allowed.
+:::
+
+::: {#r-2-12 .callout-note .definition-box}
+
+#### **Definition 2.12** (Schauder basis). [[2]](#ref-2)
+
+Let $V$ be a normed space. A subset $S \subseteq V$ is a *Schauder basis* if
+
+1. every *finite* subset $\{e_1, \dots, e_n\} \subseteq S$ is linearly independent, as for a Hamel basis ([Definition 2.10](#r-2-10)); and
+2. for every $v \in V$ there are a countable subset $\{e_1, e_2, \dots\} \subseteq S$ and scalars $v_1, v_2, \dots$ such that
+$$v = \sum_{i=1}^d v_i e_i \quad \text{if } |S| = d < \infty, \qquad v = \sum_{i=1}^\infty v_i e_i \quad \text{otherwise},$$
+where the infinite sum converges in norm: $\bigl\|v - \sum_{i=1}^N v_i e_i\bigr\| \to 0$ as $N \to \infty$.
+:::
+
+The difference from a Hamel basis is in condition 2: infinite sums are now allowed, and they only make sense because the norm lets us talk about convergence. In finite dimensions the two notions agree.
+
+An incomplete space can always be enlarged to a complete one.
+
+::: {#r-2-13 .callout-important .theorem-box}
+
+#### **Theorem 2.13** (Existence of a completion). [[1, Thm. 2.32]](#ref-1)
+
+Let $(V, \|\cdot\|)$ be a normed vector space. Then there exists a Banach space $(B, \|\cdot\|)$ which contains $V$ as a dense subspace, and whose norm restricts to the original norm on $V$.
+:::
+
+Recall that $V \subseteq B$ is *dense* if every point of $B$ can be approximated arbitrarily well by points of $V$, as $\mathbb Q \subseteq \mathbb R$. The completion is *unique up to isometric isomorphism*: if $B$ and $B'$ are two completions of $V$, the identity on $V$ extends to a linear bijection $B \to B'$ that preserves the norm. This is because every point of $B$ is a limit of a Cauchy sequence in $V$, and that sequence also converges in $B'$.
+
+::: {#r-2-14 .callout-caution .example-box}
+
+#### **Example 2.14** (Completing the compactly supported functions).
+
+Let $C_c(\mathbb R)$ be the space of continuous functions $f : \mathbb R \to \mathbb R$ with compact support, with $\|\cdot\|_\infty$. It is not complete. Let $f(x) = e^{-|x|}$ and
+$$f_n(x) = \max\bigl(e^{-|x|} - e^{-n}, 0\bigr),$$
+which is continuous and supported in $[-n, n]$ ([@fig-l02-truncation]). Since $0 \leq f - f_n \leq e^{-n}$, the sequence converges uniformly to $f$, and in particular it is Cauchy. But $f$ is positive everywhere, so its support is all of $\mathbb R$ and $f \notin C_c(\mathbb R)$.
+
+The completion of $C_c(\mathbb R)$ is
+$$C_0(\mathbb R) = \{f : \mathbb R \to \mathbb R \text{ continuous} \mid f(x) \to 0 \text{ as } |x| \to \infty\},$$
+the continuous functions that vanish at infinity. Indeed, $C_c(\mathbb R) \subseteq C_0(\mathbb R)$; it is dense, since every $f \in C_0(\mathbb R)$ is the uniform limit of continuous cut-offs $f\chi_n$, where $\chi_n$ is continuous, equals $1$ on $[-n, n]$ and vanishes outside $[-n-1, n+1]$; and $C_0(\mathbb R)$ is a closed subspace of $C_b(\mathbb R)$, hence a Banach space by [Proposition 2.6](#r-2-6).
+:::
+
+::: {#fig-l02-truncation}
+```{=html}
+<div class="themed-figure" style="max-width: 560px; margin: 0 auto;"><img src="images/l02-truncation-light.svg" class="light-content figure-img" alt="The function e to the minus absolute value of x, together with two compactly supported approximations obtained by subtracting a small constant and cutting off at zero."><img src="images/l02-truncation-dark.svg" class="dark-content figure-img" alt="The function e to the minus absolute value of x, together with two compactly supported approximations obtained by subtracting a small constant and cutting off at zero."></div>
+```
+
+The function $e^{-|x|}$ (dashed) and the compactly supported approximations $f_1$ and $f_2$. They converge uniformly, but the limit does not have compact support.
+:::
+
+::: {.callout-tip .remark-box}
+
+#### **Remark 2.15** (Dense in what?).
+
+$C_c(\mathbb R)$ is also a subspace of the Banach space $C_b(\mathbb R)$, but it is *not dense* there: for the constant function $1$ and any $g \in C_c(\mathbb R)$, $\|1 - g\|_\infty \geq 1$, since $g = 0$ outside a compact set. The closure of $C_c(\mathbb R)$ in $C_b(\mathbb R)$ is exactly $C_0(\mathbb R)$. Which space we complete *into* does not matter: by the uniqueness above, the completion is always $C_0(\mathbb R)$.
+:::
+
+The polynomials of [Example 2.9](#r-2-9) are completed in the same way, by a classical theorem.
+
+::: {#r-2-16 .callout-important .theorem-box}
+
+#### **Theorem 2.16** (Weierstrass approximation theorem).
+
+If $f : [a, b] \to \mathbb R$ is continuous, then
+$$\forall \varepsilon > 0\ \exists \text{ a polynomial } p : \quad \|f - p\|_\infty < \varepsilon.$$
+:::
+
+So the polynomials are dense in $C([a, b])$, and the completion of $(\mathbb R[x], \|\cdot\|_\infty)$ on $[0,1]$ is $C([0,1])$.
+
+::: {#r-2-17 .callout-caution .example-box}
+
+#### **Example 2.17** (A quotient by a non-closed subspace).
+
+Take $V = C([0,1])$ with $\|\cdot\|_\infty$, a Banach space by [Example 2.4](#r-2-4), and $W = \mathbb R[x]$, the polynomials on $[0,1]$. By [Example 2.9](#r-2-9), $W$ is a subspace that is *not closed*. By the Weierstrass theorem it is even dense, so for every $v \in V$,
+$$\|v + W\|_{V/W} = \inf_{w \in W} \|v + w\|_\infty = 0.$$
+In particular $e^x + W \neq 0 + W$ as cosets, yet $\|e^x + W\|_{V/W} = 0$. The quotient "norm" vanishes identically: it is only a semi-norm, and the conclusion of [Lemma 2.8](#r-2-8) fails.
+:::
+
+## Non-compactness of the unit ball
+
+In finite dimensions, closed and bounded sets are compact.
+
+::: {#r-2-18 .callout-important .theorem-box}
+
+#### **Theorem 2.18** (Heine–Borel in finite dimensions).
+
+Let $V$ be a finite-dimensional normed vector space. Then
+$$S \subseteq V \text{ is compact} \iff S \text{ is closed and bounded}.$$
+:::
+
+This holds for every norm on $V$: all norms on a finite-dimensional space are equivalent ([Proposition 1.11](lecture-01.qmd#r-1-11)), so they induce the same topology as the Euclidean norm, for which the theorem is the classical Heine–Borel theorem. In particular, the closed unit ball of a finite-dimensional normed space is compact. This fails in every infinite-dimensional space.
+
+::: {#r-2-19 .callout-important .proposition-box}
+
+#### **Proposition 2.19** (Non-compactness of the unit ball). [[1, Prop. 2.35]](#ref-1)
+
+The closed unit ball $\overline B{}^1_V = \{v \in V \mid \|v\| \leq 1\}$ of an infinite-dimensional normed space $V$ is not compact.
+:::
+
+## References {.unnumbered}
+
+1. []{#ref-1}M. Einsiedler and T. Ward, *Functional Analysis, Spectral Theory, and Applications*, Graduate Texts in Mathematics 276, Springer, Cham, 2017. Chapter 2. [springer.com](https://www.springer.com/978-3-319-58539-0)
+2. []{#ref-2}Video lecture on bases of vector spaces (YouTube). [youtube.com](https://www.youtube.com/watch?v=5OGCIwx0phI&list=PLPH7f_7ZlzxQVx5jRjbfRGEzWY_upS5K6&index=3)
+3. []{#ref-3}Lecture notes on $L^p$ spaces, Louisiana State University, Chapter 9. [math.lsu.edu](https://www.math.lsu.edu/~rich/L_p.pdf)

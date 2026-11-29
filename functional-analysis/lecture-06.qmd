@@ -1,0 +1,321 @@
+---
+title: "Unitaries, Uniform Convexity and Orthogonal Projections"
+---
+
+## Unitary operators
+
+::: {#r-6-1 .callout-note .definition-box}
+
+#### **Definition 6.1** (Unitary operator). [[1, Def. 3.8]](#ref-1)
+
+A *unitary* (operator) between Hilbert spaces $H$ and $K$ is a bijective linear map $\varphi : H \to K$ such that
+$$\langle \varphi(x), \varphi(y) \rangle_K = \langle x, y \rangle_H$$
+for all $x, y \in H$. That is, $\varphi$ preserves inner products, or "angles".
+:::
+
+We consider an example of a unitary operator.
+
+::: {#r-6-2 .callout-caution .example-box}
+
+#### **Example 6.2** (Fourier transform on $L^2(\mathbb R)$).
+
+The Fourier transform $\mathcal F : L^2(\mathbb R) \to L^2(\mathbb R)$, defined by
+$$\hat f(\xi) = \int_{\mathbb R} f(x)\, e^{-2\pi i x \xi}\, dx$$
+(for $f \in L^1 \cap L^2$, and extended to $L^2$ by continuity), is a unitary operator. Bijectivity holds with inverse $\mathcal F^{-1} \hat f(x) = \int_{\mathbb R} \hat f(\xi)\, e^{2\pi i x \xi}\, d\xi$, and the *Plancherel theorem* gives the isometry
+$$\|\mathcal F f\|_2 = \|f\|_2 \quad \text{for all } f \in L^2(\mathbb R).$$
+Being isometric, it also preserves the inner product ([Proposition 6.6](#r-6-6) below). By Plancherel, $\mathcal F$ has operator norm $\|\mathcal F\| = 1$ ([Definition 4.1](lecture-04.qmd#r-4-1)), and being bounded and linear it is also continuous ([Lemma 4.4](lecture-04.qmd#r-4-4)).
+:::
+
+::: {#r-6-3 .callout-important .theorem-box}
+
+#### **Theorem 6.3** (Riesz–Fischer). [[2, Thm. 9.1.3]](#ref-2)
+
+Let $(X, \mathcal B, \mu)$ be a measure space and $p \in [1, \infty)$. Then $L^p_\mu(X) = L^p(X, \mathcal B, \mu)$ of [Definition 1.20](lecture-01.qmd#r-1-20), with the norm $\|\cdot\|_p$, is a Banach space. In particular, $L^2_\mu(X)$ is a Hilbert space ([Example 5.11](lecture-05.qmd#r-5-11)).
+:::
+
+## Geometric characterisation of Hilbert spaces
+
+All normed vector spaces satisfying the parallelogram identity can be endowed with a unique inner product that induces the norm.
+
+::: {#r-6-4 .callout-important .theorem-box}
+
+#### **Theorem 6.4** (Geometric characterisation of Hilbert spaces).
+
+a) Let $\mathcal H$ be a pre-Hilbert space. Then the norm satisfies the *parallelogram identity*
+$$\|x + y\|^2 + \|x - y\|^2 = 2\|x\|^2 + 2\|y\|^2. \tag{$\star$}$$
+Further, the inner product is determined by the norm through the *polarization identity*
+$$\langle x, y \rangle = \begin{cases} \frac14\bigl(\|x + y\|^2 - \|x - y\|^2\bigr), & \mathbb F = \mathbb R, \\[4pt] \frac14\bigl(\|x + y\|^2 - \|x - y\|^2 + i\|x + iy\|^2 - i\|x - iy\|^2\bigr), & \mathbb F = \mathbb C. \end{cases} \tag{$\star\star$}$$
+
+b) Let $V$ be a normed space satisfying the parallelogram identity. Then $(\star\star)$ defines an inner product on $V$ that recovers the norm.
+
+::: {.callout-note .proof-box collapse="true"}
+
+#### Proof
+
+a) For $x, y \in \mathcal H$, we have
+$$\|x + y\|^2 = \langle x + y, x + y \rangle = \|x\|^2 + \langle x, y \rangle + \langle y, x \rangle + \|y\|^2,$$
+$$\|x - y\|^2 = \langle x - y, x - y \rangle = \|x\|^2 - \langle x, y \rangle - \langle y, x \rangle + \|y\|^2.$$
+*Adding* gives the parallelogram identity ([Proposition 5.6](lecture-05.qmd#r-5-6)). *Subtracting* gives
+$$\|x + y\|^2 - \|x - y\|^2 = 2\langle x, y \rangle + 2\langle y, x \rangle = 4 \operatorname{Re} \langle x, y \rangle.$$
+This gives the polarization identity for $\mathbb F = \mathbb R$. For $\mathbb F = \mathbb C$ we have analogously
+$$\begin{aligned}
+\|x + iy\|^2 - \|x - iy\|^2 &= \langle x, iy \rangle + \langle iy, x \rangle - \langle x, -iy \rangle - \langle -iy, x \rangle \\
+&= -i\langle x, y \rangle + i\langle y, x \rangle - i\langle x, y \rangle + i\langle y, x \rangle \\
+&= 4 \operatorname{Im} \langle x, y \rangle,
+\end{aligned}$$
+which gives the polarization identity for $\mathbb F = \mathbb C$ (see also [Example 5.14](lecture-05.qmd#r-5-14)).
+
+b) Left as an exercise. $\square$
+:::
+:::
+
+::: {#r-6-5 .callout-caution .example-box}
+
+#### **Example 6.5** (Which norms on $\mathbb R^2$ come from an inner product?).
+
+Which of the following norms on $\mathbb R^2$ satisfy the parallelogram identity, and hence come from an inner product?
+
+1. $\|(x, y)\|_1 = |x| + |y|$
+2. $\|(x, y)\|_\infty = \max\{|x|, |y|\}$
+3. $\|(x, y)\| = (2x^2 + 2xy + y^2)^{1/2}$
+
+::: {.callout-note .proof-box collapse="true"}
+
+#### Solution
+
+Only norm (3) comes from an inner product. It arises from
+$$\langle v, w \rangle' = \langle Av, w \rangle, \qquad A = \begin{pmatrix} 2 & 1 \\ 1 & 1 \end{pmatrix} \quad \text{(positive definite).}$$
+Norms (1) and (2) fail the parallelogram identity: test on $e_1 = (1, 0)$ and $e_2 = (0, 1)$, as in [Example 5.10](lecture-05.qmd#r-5-10).
+:::
+:::
+
+There is an equivalence between preserving the inner product and preserving the norm for bijective linear maps between Hilbert spaces.
+
+::: {#r-6-6 .callout-important .proposition-box}
+
+#### **Proposition 6.6** (Unitary if and only if isometric). [[1, Prop. 3.9]](#ref-1)
+
+Let $\varphi : H \to K$ be a bijective linear map between Hilbert spaces. Then $\varphi$ is unitary if and only if $\varphi$ is isometric:
+$$\|\varphi(x)\|_K = \|x\|_H \quad \text{for all } x \in H.$$
+
+::: {.callout-note .proof-box collapse="true"}
+
+#### Proof
+
+($\Rightarrow$) For $x \in H$,
+$$\|\varphi(x)\| = \langle \varphi(x), \varphi(x) \rangle^{1/2} = \langle x, x \rangle^{1/2} = \|x\|,$$
+using that a unitary preserves the inner product.
+
+($\Leftarrow$) For $x, y \in H$, using the polarization identity, which holds in any inner product space by [Theorem 6.4](#r-6-4) a),
+$$\begin{aligned}
+\langle \varphi(x), \varphi(y) \rangle &= \frac14 \sum_{k=0}^3 i^k \bigl\|\varphi(x) + i^k \varphi(y)\bigr\|^2 = \frac14 \sum_{k=0}^3 i^k \bigl\|\varphi(x + i^k y)\bigr\|^2 \\
+&= \frac14 \sum_{k=0}^3 i^k \|x + i^k y\|^2 = \langle x, y \rangle,
+\end{aligned}$$
+where the second equality uses linearity of $\varphi$, $\varphi(x) + i^k \varphi(y) = \varphi(x + i^k y)$, and the third uses that $\varphi$ is isometric. Since $\varphi$ preserves the inner product and is bijective, $\varphi$ is unitary. $\square$
+:::
+:::
+
+::: {#r-6-7 .callout-caution .example-box}
+
+#### **Example 6.7** (Unitaries on $\mathbb R^2$).
+
+Unitaries on $\mathbb R^2$ are bijective linear maps given by a matrix $U \in M_2(\mathbb R)$ satisfying $U^\top U = I$.
+
+1. *Rotations* (determinant $+1$):
+$$U_\theta = \begin{pmatrix} \cos\theta & -\sin\theta \\ \sin\theta & \cos\theta \end{pmatrix}, \qquad \theta \in [0, 2\pi).$$
+2. *Reflections* (determinant $-1$):
+$$V_\theta = \begin{pmatrix} \cos 2\theta & \sin 2\theta \\ \sin 2\theta & -\cos 2\theta \end{pmatrix} = U_{2\theta} \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}.$$
+
+For $\mathbb F = \mathbb R$, unitary matrices are called *orthogonal matrices*.
+:::
+
+::: {#r-6-8 .callout-caution .example-box}
+
+#### **Example 6.8** (Inner products on $\mathbb R^2$).
+
+Inner products on $\mathbb R^2$ are given by $\langle v, w \rangle' = \langle Av, w \rangle$ for a symmetric positive definite matrix $A = U^\top \operatorname{diag}(\lambda_1, \lambda_2)\, U$, with $U$ orthogonal and $\lambda_1, \lambda_2 > 0$.
+:::
+
+## Uniform convexity
+
+::: {#r-6-9 .callout-note .definition-box}
+
+#### **Definition 6.9** (Uniform convexity). [[1, Def. 3.11]](#ref-1)
+
+A normed vector space $(V, \|\cdot\|)$ is called *uniformly convex* if
+$$\Bigl\|\frac{x + y}{2}\Bigr\| \leq 1 - \eta(\|x - y\|)$$
+for all $x, y \in \overline B_1$, where $\eta : [0, 2] \to [0, 1]$ is monotonically increasing with $\eta(r) > 0$ for all $r > 0$.
+:::
+
+If we look specifically at boundary points, uniform convexity tells us that the midpoint of any two such points must sit at least $\eta$ away from the boundary ([@fig-l06-uniform-convexity]).
+
+::: {#fig-l06-uniform-convexity}
+```{=html}
+<div class="themed-figure" style="max-width: 300px; margin: 0 auto;"><img src="images/l06-uniform-convexity-light.svg" class="light-content figure-img" alt="Two points x and y on the unit circle, their midpoint inside the disc at distance at least eta from the circle."><img src="images/l06-uniform-convexity-dark.svg" class="dark-content figure-img" alt="Two points x and y on the unit circle, their midpoint inside the disc at distance at least eta from the circle."></div>
+```
+
+Two points $x, y$ on the unit sphere of $\|\cdot\|_2$. Their midpoint lies inside the ball, at distance at least $\eta(\|x - y\|)$ from the sphere.
+:::
+
+It is important that we distinguish this from the concept of convexity introduced in [Definition 1.1](lecture-01.qmd#r-1-1). That definition holds for naked vector spaces, and is a property of a subset of the vector space. Uniform convexity is instead a property of the norm of the vector space. Since they are statements on different objects, there is no direct way of comparing the two.
+
+::: {#r-6-10 .callout-important .lemma-box}
+
+#### **Lemma 6.10** (Hilbert spaces are uniformly convex). [[1, Lem. 3.12]](#ref-1)
+
+A Hilbert space $(\mathcal H, \langle \cdot, \cdot \rangle)$ is uniformly convex.
+
+::: {.callout-note .proof-box collapse="true"}
+
+#### Proof
+
+Let $x, y \in \overline B_1$. By the parallelogram identity,
+$$\Bigl\|\frac{x + y}{2}\Bigr\| = \Bigl(\frac12 \|x\|^2 + \frac12 \|y\|^2 - \frac14 \|x - y\|^2\Bigr)^{1/2} \leq \Bigl(1 - \frac14 \|x - y\|^2\Bigr)^{1/2} = 1 - \eta(\|x - y\|)$$
+for $\eta(r) = 1 - \bigl(1 - \tfrac14 r^2\bigr)^{1/2}$. $\square$
+:::
+:::
+
+Note that the above is not an equivalence. We can thus equip a vector space with a uniformly convex norm without it being a Hilbert space.
+
+::: {#r-6-11 .callout-caution .example-box}
+
+#### **Example 6.11** (Uniform convexity of the $p$-norms).
+
+The standard example is $\mathbb F^d$, where $\|\cdot\|_p$ is uniformly convex if and only if $p \in (1, \infty)$, while $\mathbb F^d$ is a Hilbert space only for $p = 2$. For $p = 1$ and $p = \infty$ the unit sphere contains line segments, and the midpoint of two points on such a segment lies on the sphere itself ([@fig-l06-unit-balls]).
+
+- *$\|\cdot\|_1$ is not uniformly convex.* Consider $x = (0, 1)$ and $y = (1, 0)$. Then $\frac12(x + y) = \bigl(\frac12, \frac12\bigr)$, and
+$$\Bigl\|\frac{x + y}{2}\Bigr\|_1 = 1, \qquad \text{but} \qquad \|x - y\|_1 = 2 > 0.$$
+- *$\|\cdot\|_\infty$ is not uniformly convex.* Consider $x = (-1, 1)$ and $y = (1, 1)$. Then $\frac12(x + y) = (0, 1)$, and
+$$\Bigl\|\frac{x + y}{2}\Bigr\|_\infty = 1, \qquad \text{but} \qquad \|x - y\|_\infty = 2 > 0.$$
+
+In both cases, uniform convexity would require $1 = \bigl\|\frac{x + y}{2}\bigr\| \leq 1 - \eta(2)$, so $\eta(2) \leq 0$. This contradicts $\eta(r) > 0$ for all $r > 0$ ([Definition 6.9](#r-6-9)), so no such $\eta$ exists.
+
+::: {#fig-l06-unit-balls}
+```{=html}
+<div class="themed-figure" style="max-width: 560px; margin: 0 auto;"><img src="images/l06-unit-balls-light.svg" class="light-content figure-img" alt="Unit balls of the 1-, 2- and infinity-norms in the plane; on the flat edges of the first and last, the midpoint of two boundary points stays on the boundary."><img src="images/l06-unit-balls-dark.svg" class="dark-content figure-img" alt="Unit balls of the 1-, 2- and infinity-norms in the plane; on the flat edges of the first and last, the midpoint of two boundary points stays on the boundary."></div>
+```
+
+Unit balls of $\|\cdot\|_1$, $\|\cdot\|_2$ and $\|\cdot\|_\infty$ in $\mathbb R^2$. For $\|\cdot\|_1$ and $\|\cdot\|_\infty$, the midpoint of $x$ and $y$ stays on the sphere, while for $\|\cdot\|_2$ it moves strictly inside the ball.
+:::
+:::
+
+## Decompositions and projections
+
+::: {#r-6-12 .callout-important .theorem-box}
+
+#### **Theorem 6.12** (Unique approximation within a closed convex set). [[1, Thm. 3.13]](#ref-1)
+
+Let $(V, \|\cdot\|)$ be a Banach space with a uniformly convex norm, let $K \subseteq V$ be a non-empty closed convex subset, and let $v_0 \in V$. Then there exists a *unique* element $w \in K$ closest to $v_0$:
+$$\|w - v_0\| = \inf_{k \in K} \|k - v_0\|.$$
+:::
+
+Since all Hilbert spaces are Banach spaces, and every Hilbert space is uniformly convex ([Lemma 6.10](#r-6-10)), Theorem 6.12 can always be applied in Hilbert spaces for any subset $K$ that is non-empty, closed and convex. Note that the infimum is always defined, but it is not necessarily attained by any point, which is why closedness is needed. Take for example the open unit ball in $\mathbb R^2$ with any norm and $x_0 = (2, 0)$: the infimum distance is $1$, but no point of the open ball attains it ([@fig-l06-openball]).
+
+::: {#fig-l06-openball}
+```{=html}
+<div class="themed-figure" style="max-width: 300px; margin: 0 auto;"><img src="images/l06-openball-light.svg" class="light-content figure-img" alt="The open unit disc with dashed boundary and the point (2,0); the nearest boundary point (1,0) is not in the set."><img src="images/l06-openball-dark.svg" class="dark-content figure-img" alt="The open unit disc with dashed boundary and the point (2,0); the nearest boundary point (1,0) is not in the set."></div>
+```
+
+The open unit ball $B_1$ and $x_0 = (2, 0)$. The distance $\inf_{k \in B_1} \|k - x_0\| = 1$ would be attained at $(1, 0)$, which is not in $B_1$.
+:::
+
+Still, closedness does not suffice. The parabola $P = \{(x, x^2) : x \in \mathbb R\} \subseteq \mathbb R^2$ is closed but not convex, and uniqueness fails: a point like $(0, 1)$ on the $y$-axis has two distinct closest points (for the Euclidean norm, which is uniformly convex), namely $\bigl(\pm\frac{1}{\sqrt2}, \frac12\bigr)$ ([@fig-l06-parabola]).
+
+::: {#fig-l06-parabola}
+```{=html}
+<div class="themed-figure" style="max-width: 260px; margin: 0 auto;"><img src="images/l06-parabola-light.svg" class="light-content figure-img" alt="The parabola y equals x squared and the point (0,1); a circle around (0,1) touches the parabola at two points."><img src="images/l06-parabola-dark.svg" class="dark-content figure-img" alt="The parabola y equals x squared and the point (0,1); a circle around (0,1) touches the parabola at two points."></div>
+```
+
+The parabola $P$ and the point $(0, 1)$. The distance $\sqrt3/2$ is attained at the two points $\bigl(\pm\frac{1}{\sqrt2}, \frac12\bigr)$, where the circle of radius $\sqrt3/2$ around $(0, 1)$ touches $P$.
+:::
+
+::: {#r-6-13 .callout-caution .example-box}
+
+#### **Example 6.13** (Distance to non-uniformly-convex balls).
+
+Consider $K_1 = \overline{B_1}^{\|\cdot\|_1}$ and $K_\infty = \overline{B_1}^{\|\cdot\|_\infty}$ in $\mathbb R^2$, and $x_1 = (1, 1)$ and $x_\infty = (0, 2)$, in the ambient space $(\mathbb R^2, \|\cdot\|_2)$. What are $\operatorname{dist}(x_1, K_1)$ and $\operatorname{dist}(x_\infty, K_\infty)$, and which points in $K_1, K_\infty$ have minimal distance?
+
+::: {.callout-note .proof-box collapse="true"}
+
+#### Solution
+
+In $\mathbb R^2$ with $\|\cdot\|_2$, this is just the familiar orthogonal projection from linear algebra.
+
+- $\operatorname{dist}(x_1, K_1) = \frac{1}{\sqrt 2}$, attained at $\bigl(\frac12, \frac12\bigr)$.
+- $\operatorname{dist}(x_\infty, K_\infty) = 1$, attained at $(0, 1)$.
+
+Both are unique, since the ambient norm $\|\cdot\|_2$ is uniformly convex (Theorem 6.12). That $K_1, K_\infty$ are $\ell^1$/$\ell^\infty$ balls is irrelevant here: they are just closed convex sets in Euclidean space.
+:::
+:::
+
+::: {#r-6-14 .callout-caution .example-box}
+
+#### **Example 6.14** (Failure of uniqueness for $\|\cdot\|_1$ and $\|\cdot\|_\infty$).
+
+1. *Failure for $\|\cdot\|_1$.* Take $K = \overline B_1$ and $x_0 = (1, 1)^\top$. Every $y = (t, 1 - t)^\top$ with $t \in [0, 1]$ satisfies $\|y - x_0\|_1 = 1$: infinitely many closest points, so uniqueness fails.
+2. *Failure for $\|\cdot\|_\infty$.* Take $K = \overline B_1$ and $x_0 = (0, 2)^\top$. Every $y = (t, 1)$ with $t \in [-1, 1]$ satisfies $\|y - x_0\|_\infty = 1$: again infinitely many closest points.
+
+Both failures stem from $\|\cdot\|_1$ and $\|\cdot\|_\infty$ not being uniformly convex ([@fig-l06-nonunique]).
+
+::: {#fig-l06-nonunique}
+```{=html}
+<div class="themed-figure" style="max-width: 520px; margin: 0 auto;"><img src="images/l06-nonunique-light.svg" class="light-content figure-img" alt="Left: the 1-norm unit ball and the 1-norm sphere of radius 1 around (1,1) touch along a whole edge. Right: the sup-norm unit ball and the sup-norm sphere of radius 1 around (0,2) touch along the top edge."><img src="images/l06-nonunique-dark.svg" class="dark-content figure-img" alt="Left: the 1-norm unit ball and the 1-norm sphere of radius 1 around (1,1) touch along a whole edge. Right: the sup-norm unit ball and the sup-norm sphere of radius 1 around (0,2) touch along the top edge."></div>
+```
+
+The unit ball $K$ (blue) and the sphere of radius $1$ around $x_0$ (gold), for $\|\cdot\|_1$ (left) and $\|\cdot\|_\infty$ (right). They touch along a whole segment (plum): every point on it is a closest point.
+:::
+:::
+
+::: {#r-6-15 .callout-note .definition-box}
+
+#### **Definition 6.15** (Orthogonal complement). [[1, Def. 3.16]](#ref-1)
+
+Let $\mathcal H$ be a Hilbert space and $A \subseteq \mathcal H$ any subset. The *orthogonal complement* of $A$ is
+$$A^\perp = \{h \in \mathcal H \mid \langle h, a \rangle = 0 \text{ for all } a \in A\}.$$
+:::
+
+::: {#r-6-16 .callout-important .theorem-box}
+
+#### **Corollary 6.16** (Orthogonal decomposition). [[1, Cor. 3.17]](#ref-1)
+
+Let $\mathcal H$ be a Hilbert space and $Y \subseteq \mathcal H$ a closed subspace. Then $Y^\perp$ is a closed subspace and
+$$\mathcal H = Y \oplus Y^\perp,$$
+meaning every $h \in \mathcal H$ can be written uniquely as $h = y + z$ with $y \in Y$ and $z \in Y^\perp$. Moreover:
+
+- $Y = Y^{\perp\perp}$;
+- $\|h\|^2 = \|y\|^2 + \|z\|^2$ whenever $h = y + z$ with $y \in Y$, $z \in Y^\perp$ (Pythagoras' theorem, [Example 5.4](lecture-05.qmd#r-5-4)).
+:::
+
+We now discuss the form of $y, z$ given the closed subspace $Y$. This involves a projection operator splitting any vector into a part in $Y$ and one orthogonal to it.
+
+::: {#r-6-17 .callout-important .theorem-box}
+
+#### **Corollary 6.17** (Orthogonal projection). [[1, Cor. 3.18]](#ref-1)
+
+For a closed subspace $Y$ of a Hilbert space $\mathcal H$, the *orthogonal projection* onto $Y$ is
+$$P_Y : \mathcal H \longrightarrow Y, \quad h \longmapsto y,$$
+where $y$ is the unique element of $Y$ with $h - y \in Y^\perp$. Then $P_Y$ is a bounded linear operator with $\|P_Y\| \leq 1$ (and $\|P_Y\| = 1$ unless $Y = \{0\}$), satisfying
+$$\langle h, y \rangle = \langle P_Y h, y \rangle \quad \text{for all } h \in \mathcal H,\ y \in Y,$$
+and the orthogonal decomposition is $h = P_Y h + P_{Y^\perp} h$.
+:::
+
+As for any projection operator, $P_Y$ is idempotent: $P_Y^2 = P_Y$.
+
+Now we present an important theorem describing what linear functionals look like on Hilbert spaces.
+
+::: {#r-6-18 .callout-important .theorem-box}
+
+#### **Corollary 6.18** (Fréchet–Riesz representation). [[1, Cor. 3.19]](#ref-1)
+
+For a Hilbert space $\mathcal H$, the map
+$$h \longmapsto \varphi_h, \quad \varphi_h(x) = \langle x, h \rangle,$$
+is a linear (resp. conjugate-linear in the complex case) isometric isomorphism between $\mathcal H$ and its dual space $\mathcal H^*$ ([Definition 4.6](lecture-04.qmd#r-4-6)), where
+$$\|\varphi_h\|_{\mathcal H^*} = \sup_{\|x\| = 1} |\langle x, h \rangle| = \|h\|_{\mathcal H}.$$
+:::
+
+Isometric here means $\|\varphi_h\|_{\mathcal H^*} = \|h\|_{\mathcal H}$, where $\varphi_h \in \mathcal H^* = B(\mathcal H, \mathbb F)$ carries the operator norm $\|\varphi_h\|_{\mathcal H^*} = \sup_{\|x\|_{\mathcal H} = 1} |\varphi_h(x)| = \sup_{\|x\| = 1} |\langle x, h \rangle|$. That this equals $\|h\|$ is [Proposition 5.7](lecture-05.qmd#r-5-7).
+
+## References {.unnumbered}
+
+1. []{#ref-1}M. Einsiedler and T. Ward, *Functional Analysis, Spectral Theory, and Applications*, Graduate Texts in Mathematics 276, Springer, Cham, 2017. Chapter 3. [springer.com](https://www.springer.com/978-3-319-58539-0)
+2. []{#ref-2}Lecture notes on $L^p$ spaces, Louisiana State University, Chapter 9. [math.lsu.edu](https://www.math.lsu.edu/~rich/L_p.pdf)

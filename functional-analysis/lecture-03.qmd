@@ -1,0 +1,165 @@
+---
+title: "The Space of Continuous Functions and Arzelà–Ascoli"
+---
+
+## Inequivalent complete norms
+
+In finite dimensions all norms are equivalent ([Proposition 1.11](lecture-01.qmd#r-1-11)). In infinite dimensions this fails badly: a vector space can carry two norms that are *both* complete, yet not equivalent in the sense of [Lemma 1.9](lecture-01.qmd#r-1-9).
+
+::: {#r-3-1 .callout-caution .example-box}
+
+#### **Example 3.1** (A vector space with inequivalent complete norms).
+
+Let $B$ be an infinite-dimensional Banach space with norm $\|\cdot\|$, and choose a Hamel basis $(e_j)_{j \in J}$ of $B$ ([Definition 2.10](lecture-02.qmd#r-2-10)). Every $x \in B$ is then uniquely a finite sum $x = \sum_j x_j e_j$ with scalars $x_j$.
+
+Since $J$ is infinite, pick a sequence of distinct indices $j_1, j_2, \dots$ in $J$, and set $\lambda_{j_k} = k$ and $\lambda_j = 1$ for all other $j$. So $\lambda_j \geq 1$ for all $j$, and the $\lambda_j$ are unbounded. Define the linear map
+$$\varphi : B \to B, \qquad \varphi\Bigl(\sum_j x_j e_j\Bigr) = \sum_j \lambda_j x_j e_j .$$
+It is a bijection, with inverse obtained by dividing by $\lambda_j$, so
+$$\|x\|' := \|\varphi(x)\|$$
+is a norm on $B$.
+
+- $(B, \|\cdot\|')$ is complete: by construction, $\varphi : (B, \|\cdot\|') \to (B, \|\cdot\|)$ is a linear bijection that preserves norms, so Cauchy sequences and limits correspond under $\varphi$.
+- The norms are not equivalent: $\|e_{j_k}\|' = k\, \|e_{j_k}\|$, so there is no constant $C$ with $\|x\|' \leq C \|x\|$ for all $x \in B$.
+:::
+
+The example is not constructive, since a Hamel basis of an infinite-dimensional Banach space cannot be written down (compare [Remark 2.11](lecture-02.qmd#r-2-11)).
+
+## Compactness in metric spaces
+
+::: {#r-3-2 .callout-note .definition-box}
+
+#### **Definition 3.2** (Compact metric space).
+
+A metric space $(X, d)$ is *compact* if every open cover has a finite subcover: whenever $X = \bigcup_{i \in I} U_i$ with each $U_i$ open, there are finitely many $i_1, \dots, i_n$ with $X = U_{i_1} \cup \dots \cup U_{i_n}$.
+:::
+
+In a metric space, compactness is equivalent to *sequential compactness*: every sequence has a convergent subsequence. We use the two interchangeably.
+
+::: {#r-3-3 .callout-important .lemma-box}
+
+#### **Lemma 3.3** (Compact metric spaces are separable).
+
+Let $(X, d)$ be a compact metric space. Then $X$ is *separable*: it has a countable dense subset.
+
+::: {.callout-note .proof-box collapse="true"}
+
+#### Proof
+
+For $m \in \mathbb N$, the balls $B_{1/m}(x)$, $x \in X$, cover $X$. By compactness there is a finite set $D_m \subseteq X$ with
+$$X = \bigcup_{x \in D_m} B_{1/m}(x).$$
+Then $D = \bigcup_{m \in \mathbb N} D_m$ is countable, as a countable union of finite sets. It is dense: given $x \in X$ and $\varepsilon > 0$, choose $m$ with $1/m < \varepsilon$; then $x \in B_{1/m}(y)$ for some $y \in D_m \subseteq D$, so $d(x, y) < 1/m < \varepsilon$. In other words, every $x \in X$ can be approximated arbitrarily well by elements of the countable set $D$. $\square$
+:::
+:::
+
+::: {#r-3-4 .callout-caution .example-box}
+
+#### **Example 3.4** (Separable spaces).
+
+- $([0,1], |\cdot|)$ is compact by Heine–Borel, and the rationals $\mathbb Q \cap [0,1]$ are a countable dense subset.
+- $(C([0,1]), \|\cdot\|_\infty)$ is *not* compact (its unit ball is not even compact, by [Proposition 2.19](lecture-02.qmd#r-2-19)), but it is still separable: the polynomials with rational coefficients are countable, and they are dense by the [Weierstrass approximation theorem](lecture-02.qmd#r-2-16).
+:::
+
+So separability does not require compactness; Lemma 3.3 only says that compactness is one way to get it.
+
+## The Arzelà–Ascoli theorem
+
+Which subsets of $C(X)$ are compact? By [Proposition 2.19](lecture-02.qmd#r-2-19), closed and bounded is not enough. The answer needs one more condition, uniform control over how fast the functions vary.
+
+We write $\overline A$ for the *closure* of a set $A$, the smallest closed set containing $A$, and call $A$ *relatively compact* if $\overline A$ is compact.
+
+::: {#r-3-5 .callout-important .theorem-box}
+
+#### **Theorem 3.5** (Arzelà–Ascoli). [[1, Thm. 2.38]](#ref-1)
+
+Let $(X, d)$ be a compact metric space and $F \subseteq C(X)$, with the norm $\|\cdot\|_\infty$. The following are equivalent:
+
+1. $F$ is relatively compact;
+2. $F$ is *bounded*, $\exists\, C\ \forall f \in F : \|f\|_\infty \leq C$, and *equicontinuous*:
+$$\forall \varepsilon > 0\ \exists \delta > 0\ \forall f \in F\ \forall x, y \in X : \quad d(x, y) < \delta \implies |f(x) - f(y)| < \varepsilon.$$
+:::
+
+Equicontinuity is uniform continuity with one $\delta$ for the whole family. Since $F \subseteq \overline F$ and $\overline F$ is compact, every sequence in a relatively compact $F$ has a subsequence that converges uniformly, to a limit in $\overline F$ that need not lie in $F$.
+
+::: {#fig-l03-xn}
+```{=html}
+<div class="themed-figure" style="max-width: 520px; margin: 0 auto;"><img src="images/l03-xn-light.svg" class="light-content figure-img" alt="The functions x to the power n on the unit interval for increasing n, staying near zero and then rising ever more steeply to one at x equals one."><img src="images/l03-xn-dark.svg" class="dark-content figure-img" alt="The functions x to the power n on the unit interval for increasing n, staying near zero and then rising ever more steeply to one at x equals one."></div>
+```
+
+The functions $x^n$ are bounded by $1$, but they rise ever more steeply near $x = 1$: no single $\delta$ works for all of them, so the family is not equicontinuous.
+:::
+
+::: {#r-3-6 .callout-caution .example-box}
+
+#### **Example 3.6** (Four families in $C([0,1])$).
+
+Which of the following families are bounded, equicontinuous, relatively compact?
+
+1. $F_1 = \{x^n : n \in \mathbb N\}$;
+2. $F_2 = \{4nx : n \in \mathbb N\}$;
+3. $F_3 = \{\sin(tx) : t \in \mathbb R\}$;
+4. $F_4 = \{tx : t \in (0,1)\}$.
+
+::: {.callout-note .proof-box collapse="true"}
+
+#### Solution
+
+1. *Bounded, not equicontinuous, not relatively compact.* $\|x^n\|_\infty = 1$. For $x = 1 - 1/n$ and $y = 1$, $|x - y| = 1/n \to 0$ but $|x^n - y^n| = 1 - (1 - 1/n)^n \to 1 - e^{-1}$ ([@fig-l03-xn]). Nor can $F_1$ be relatively compact: a subsequence of $(x^n)$ converging uniformly would converge to a continuous function, but the pointwise limit is the indicator function of $\{1\}$, which is discontinuous.
+2. *Neither bounded nor equicontinuous.* $\|4nx\|_\infty = 4n$ has no common bound, and $|f_n(x) - f_n(y)| = 4n|x - y|$ forces $\delta$ to depend on $n$. By Arzelà–Ascoli, $F_2$ is not relatively compact.
+3. *Bounded, not equicontinuous, not relatively compact.* Take $x = 0$ and $y = \pi/(2t)$ for large $t$: then $|x - y| \to 0$ while $|\sin(tx) - \sin(ty)| = 1$.
+4. *Bounded, equicontinuous, relatively compact.* $\|tx\|_\infty = t < 1$, and $|f_t(x) - f_t(y)| = t|x - y| < |x - y|$, so $\delta = \varepsilon$ works for all $t$. By Arzelà–Ascoli, $F_4$ is relatively compact.
+:::
+:::
+
+::: {#r-3-7 .callout-caution .example-box}
+
+#### **Example 3.7** (Bounded derivatives imply equicontinuity).
+
+Let $(f_n) \subseteq C([0,1])$ with $\|f_n\|_\infty \leq 1$, each $f_n$ differentiable, and suppose there is $c > 0$ with $\|f_n'\|_\infty < c$ for all $n$. We check the hypotheses of Arzelà–Ascoli for $F = \{f_n : n \in \mathbb N\}$.
+
+1. *The domain.* $[0,1]$ with $|\cdot|$ is a compact metric space: by Bolzano–Weierstrass, every sequence in it has a convergent subsequence.
+2. *Boundedness.* $|f_n(x)| \leq \|f_n\|_\infty \leq 1$ for all $x$ and $n$.
+3. *Equicontinuity.* By the mean value theorem, for $x, y \in [0,1]$ there is $\xi$ between them with
+$$|f_n(x) - f_n(y)| = |f_n'(\xi)|\, |x - y| \leq c\, |x - y|,$$
+for every $n$ at once. Given $\varepsilon > 0$, $\delta = \varepsilon / c$ works for all $f_n$.
+4. *Conclusion.* By Arzelà–Ascoli, $\overline F$ is compact. Since compactness and sequential compactness agree in metric spaces, $(f_n)$ has a uniformly convergent subsequence $f_{n_k} \to f \in C([0,1])$.
+:::
+
+## The Stone–Weierstrass theorem
+
+The Weierstrass approximation theorem ([Theorem 2.16](lecture-02.qmd#r-2-16)) says that polynomials are dense in $C([a,b])$. Its far-reaching generalisation replaces polynomials by any algebra of functions that can tell points apart.
+
+::: {#r-3-8 .callout-note .definition-box}
+
+#### **Definition 3.8** (Algebra).
+
+An *algebra* over $\mathbb F$ ($= \mathbb R$ or $\mathbb C$) is a vector space $A$ together with a multiplication $A \times A \to A$, $(a, b) \mapsto ab$, that is *bilinear*:
+$$(\lambda a + \mu b)c = \lambda(ac) + \mu(bc), \qquad a(\lambda b + \mu c) = \lambda(ab) + \mu(ac)$$
+for all $a, b, c \in A$ and $\lambda, \mu \in \mathbb F$. It is *associative* if $(ab)c = a(bc)$, *commutative* if $ab = ba$, and *unital* if there is an element $1$ with $1a = a1 = a$ for all $a$.
+:::
+
+The space $C(X)$ is an associative, commutative and unital algebra under pointwise multiplication $(fg)(x) = f(x)g(x)$, with the constant function $1$ as unit.
+
+::: {#r-3-9 .callout-note .definition-box}
+
+#### **Definition 3.9** (Subalgebra).
+
+A *subalgebra* of an algebra $A$ is a subset $B \subseteq A$ that is closed under all three operations:
+$$f, g \in B,\ \lambda \in \mathbb F \implies f + g \in B, \quad \lambda f \in B, \quad fg \in B.$$
+That is, $B$ is a vector subspace that is also closed under multiplication, and hence an algebra in its own right.
+:::
+
+In $C([0,1])$, the polynomials form a subalgebra: sums, multiples and products of polynomials are polynomials. The polynomials of degree at most $2$ form a vector subspace but not a subalgebra, since $x^2 \cdot x^2 = x^4$ is missing.
+
+::: {#r-3-10 .callout-important .theorem-box}
+
+#### **Theorem 3.10** (Stone–Weierstrass). [[1, Thm. 2.40]](#ref-1)
+
+Let $X$ be a compact metric (or compact Hausdorff) space.
+
+1. *Real version.* Let $A \subseteq C(X, \mathbb R)$ be a subalgebra containing the constant functions. Then $A$ is dense in $C(X, \mathbb R)$ if and only if $A$ *separates points*: for all $x \neq y$ in $X$ there is $f \in A$ with $f(x) \neq f(y)$.
+2. *Complex version.* Let $A \subseteq C(X, \mathbb C)$ be a $*$-subalgebra (if $f \in A$ then $\overline f \in A$) containing the constant functions. Then $A$ is dense if and only if $A$ separates points.
+:::
+
+## References {.unnumbered}
+
+1. []{#ref-1}M. Einsiedler and T. Ward, *Functional Analysis, Spectral Theory, and Applications*, Graduate Texts in Mathematics 276, Springer, Cham, 2017. Chapter 2. [springer.com](https://www.springer.com/978-3-319-58539-0)

@@ -30,6 +30,14 @@ More chapters will be added as I read on.
 | $L(q^\mu, \dot q^\mu, t)$ | Lagrangian |
 | $S[q^\mu]$ | Action functional, with square brackets for the argument of a functional |
 | $C^2([a,b], \mathbb R^N)$ | Twice continuously differentiable paths $[a,b] \to \mathbb R^N$ |
+| $\mathbf F = -\nabla V$ | Conservative force with potential $V$ |
+| $K,\ U$ | Kinetic and potential energy |
+| $\Gamma = \int (K - U)\, dt$ | Action in Hamilton's principle (Neuenschwander's notation) |
+| $p_\mu = \partial L / \partial \dot q^\mu$ | Canonical (generalized) momentum |
+| $H(q^\mu, p_\mu, t)$ | Hamiltonian, the Legendre transform of $L$ |
+| $q^\mu + \epsilon\zeta^\mu$ | Variation of a path $q^\mu$ in the direction $\zeta^\mu$ |
+| $\mathcal O(\epsilon^2)$ | Terms of second order and higher in $\epsilon$ |
+| Summation convention | Repeated indices $\mu$ are summed over $1, \ldots, N$ |
 
 ## References {.unnumbered}
 

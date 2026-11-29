@@ -18,7 +18,22 @@ These are notes from the course **Functional Analysis**. They are based on the b
 ## Lectures
 
 **Lecture 1 — Norms**
-: Norms and normed vector spaces · The induced metric and topology · Continuous maps · Equivalence of norms · Semi-norms and Hausdorff spaces · The quotient norm · Strict sub-additivity
+: Norms and normed vector spaces · The induced metric and topology · Continuous maps · Equivalence of norms · Semi-norms and Hausdorff spaces · The quotient norm · $L^p$ spaces · Strict sub-additivity
+
+**Lecture 2 — Banach Spaces**
+: Cauchy sequences and completeness · Closed subspaces and quotients · Hamel and Schauder bases · Completion · Heine–Borel in infinite dimensions
+
+**Lecture 3 — The Space of Continuous Functions and Arzelà–Ascoli**
+: Compact metric spaces and separability · The Arzelà–Ascoli theorem · Algebras and the Stone–Weierstrass theorem
+
+**Lecture 4 — Bounded Linear Maps and Dual Spaces**
+: The operator norm · Continuity and boundedness · Dual spaces and the dual of $L^p$ · $B(V, W)$ is Banach
+
+**Lecture 5 — Inner Product Spaces and Hilbert Spaces**
+: Inner products and sesquilinear forms · Cauchy–Schwarz · The parallelogram identity · Hilbert spaces · $L^2$ in quantum mechanics · Polarization
+
+**Lecture 6 — Unitaries, Uniform Convexity and Orthogonal Projections**
+: Unitary operators and the Fourier transform · Riesz–Fischer · Geometric characterisation of Hilbert spaces · Uniform convexity · Best approximation · Orthogonal decomposition and projection · Fréchet–Riesz representation
 
 More lectures will be added as the course goes on.
 
@@ -34,6 +49,24 @@ More lectures will be added as the course goes on.
 | $C_b(X)$ | Continuous bounded functions $X \to \mathbb R$ |
 | $V_0$ | Kernel $\{v : \lVert v\rVert = 0\}$ of a semi-norm |
 | $V/W$, $\ v + W$ | Quotient space and cosets |
+| $\mathbb F$ | The field $\mathbb R$ or $\mathbb C$ |
+| $\overline B_1$ | Closed unit ball $\{v : \lVert v\rVert \leq 1\}$ |
+| $L^p_\mu(X)$, $\ \lVert f\rVert_p$ | $L^p$ space of a measure space $(X, \mathcal B, \mu)$ and its norm |
+| $\ell^2(\mathbb N)$ | Square-summable sequences |
+| $C(X)$, $\ C(X, \mathbb R)$ | Continuous functions on a compact space $X$ |
+| $C_c(\mathbb R)$, $\ C_0(\mathbb R)$ | Continuous functions with compact support, and vanishing at infinity |
+| $\mathcal A$ | Subalgebra of $C(X)$ (Stone–Weierstrass) |
+| $B(V, W)$ | Bounded linear maps $V \to W$ |
+| $\lVert T\rVert_{\mathrm{op}}$ | Operator norm of $T \in B(V, W)$ |
+| $V^* = B(V, \mathbb F)$ | Dual space of $V$ |
+| $\langle \cdot, \cdot \rangle$ | Inner product, linear in the first argument |
+| $\mathcal H$ | Hilbert space |
+| $\varphi_w = \langle \cdot, w \rangle$ | Bounded functional induced by $w$ |
+| $\mathcal F f = \hat f$ | Fourier transform |
+| $A^\perp$ | Orthogonal complement of $A$ |
+| $Y \oplus Y^\perp$ | Orthogonal decomposition |
+| $P_Y$ | Orthogonal projection onto a closed subspace $Y$ |
+| $\operatorname{dist}(x, K)$ | Distance $\inf_{k \in K} \lVert x - k\rVert$ |
 
 ## References {.unnumbered}
 

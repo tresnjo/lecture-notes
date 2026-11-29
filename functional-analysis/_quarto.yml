@@ -25,6 +25,11 @@ book:
   chapters:
     - index.qmd
     - lecture-01.qmd
+    - lecture-02.qmd
+    - lecture-03.qmd
+    - lecture-04.qmd
+    - lecture-05.qmd
+    - lecture-06.qmd
 
 language:
   title-block-published: "Last edited"

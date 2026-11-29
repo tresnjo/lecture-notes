@@ -431,20 +431,59 @@ The quotient norm finds the smallest norm among all representatives of the coset
 The quotient norm in $V = \mathbb R^2$. Left: a subspace $W$ and the coset $v + W$; the shaded ball is the smallest one around $0$ that touches the coset, at $v + w^*$. Right: the norm along the coset, whose infimum is $\|v + W\|$. With the semi-norm $\|(x, y)\| = |y|$, the kernel $V_0$ is the $x$-axis and the norm is constant along the coset.
 :::
 
-## Strict sub-additivity
+## $L^p$ spaces
+
+The construction of [Example 1.17](#r-1-17) works for every exponent $p \in [1, \infty)$.
 
 ::: {#r-1-20 .callout-note .definition-box}
 
-#### **Definition 1.20** (Strictly sub-additive norm). [[1, Def. 2.17]](#ref-1)
+#### **Definition 1.20** ($L^p$ space). [[2, Def. 9.1.1]](#ref-2)
+
+Let $(X, \mathcal A, \mu)$ be a measure space and $p \in [1, \infty)$. The space $L^p(X, \mathcal A, \mu)$ is
+$$L^p(X, \mathcal A, \mu) = \Bigl\{[f] : f \text{ is } \mathcal A\text{-measurable and } \int_X |f|^p \, d\mu < \infty\Bigr\},$$
+where $[f]$ is the equivalence class of $f$ under equality $\mu$-almost everywhere. It is normed by $\|[f]\|_p = \bigl(\int_X |f|^p \, d\mu\bigr)^{1/p}$.
+:::
+
+::: {#r-1-21 .callout-important .proposition-box}
+
+#### **Proposition 1.21** ($L^p$ is a vector space).
+
+$L^p(X, \mathcal A, \mu)$ is a vector space under pointwise addition and scalar multiplication.
+
+::: {.callout-note .proof-box collapse="true"}
+
+#### Proof
+
+The measurable functions already form a vector space, so it suffices to show that $L^p$ is closed under both operations; the vector space axioms are then inherited from the pointwise operations.
+
+*Scalar multiplication.* For a scalar $\lambda$ and $f \in L^p$, $\int_X |\lambda f|^p \, d\mu = |\lambda|^p \int_X |f|^p \, d\mu < \infty$.
+
+*Addition.* Pointwise,
+$$|f + g|^p \leq \bigl(|f| + |g|\bigr)^p \leq \bigl(2\max(|f|, |g|)\bigr)^p = 2^p \max(|f|, |g|)^p \leq 2^p\bigl(|f|^p + |g|^p\bigr).$$
+Integrating,
+$$\int_X |f + g|^p \, d\mu \leq 2^p\Bigl(\int_X |f|^p \, d\mu + \int_X |g|^p \, d\mu\Bigr) < \infty,$$
+so $f + g \in L^p$. $\square$
+:::
+:::
+
+It is customary to call the elements of $L^p$ functions, although they are equivalence classes. This is no stranger than the rational numbers, which are also equivalence classes. Start with pairs $(a, b) \in \mathbb Z \times (\mathbb Z \setminus \{0\})$, thought of as fractions $a/b$, and declare $(a, b) \sim (c, d)$ if and only if $ad = bc$; one checks that this is an equivalence relation. Then
+$$\mathbb Q = \bigl(\mathbb Z \times (\mathbb Z \setminus \{0\})\bigr)/\sim,$$
+and we write $\tfrac12$ for the class $[(1, 2)] = [(2, 4)] = \cdots$ without thinking of it as a set of pairs. In the same way, we write $f$ for $[f]$ and think of it as a function, keeping in mind that it is only determined up to a null set: $f(x)$ at a single point has no meaning, while $\int_X f \, d\mu$ does.
+
+## Strict sub-additivity
+
+::: {#r-1-22 .callout-note .definition-box}
+
+#### **Definition 1.22** (Strictly sub-additive norm). [[1, Def. 2.17]](#ref-1)
 
 A norm on $V$ is *strictly sub-additive* if equality in the triangle inequality only occurs for vectors pointing in the same direction:
 $$\|v + w\| < \|v\| + \|w\|$$
 for all $v, w \in V$, except when $v$ and $w$ are both non-negative real multiples of $v + w$.
 :::
 
-::: {#r-1-21 .callout-caution .example-box}
+::: {#r-1-23 .callout-caution .example-box}
 
-#### **Example 1.21** (Strictly sub-additive norms on $\mathbb R^n$).
+#### **Example 1.23** (Strictly sub-additive norms on $\mathbb R^n$).
 
 **Strictly sub-additive:** $(\mathbb R^n, \|\cdot\|_p)$ for $1 < p < \infty$, since Minkowski's inequality is strict unless the vectors are proportional.
 
@@ -465,3 +504,4 @@ The vectors $v = (1, 0)$ and $w = (0, 1)$. In $\|\cdot\|_2$ the diagonal is stri
 ## References {.unnumbered}
 
 1. []{#ref-1}M. Einsiedler and T. Ward, *Functional Analysis, Spectral Theory, and Applications*, Graduate Texts in Mathematics 276, Springer, Cham, 2017. Chapter 2. [springer.com](https://www.springer.com/978-3-319-58539-0)
+2. []{#ref-2}Lecture notes on $L^p$ spaces, Louisiana State University, Chapter 9. [math.lsu.edu](https://www.math.lsu.edu/~rich/L_p.pdf)

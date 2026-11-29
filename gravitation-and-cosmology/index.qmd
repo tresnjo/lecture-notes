@@ -28,3 +28,34 @@ We use units with $c = 1$ and follow Weinberg's sign conventions throughout. Man
 | Riemann tensor | $R^\lambda{}_{\mu\nu\kappa} = \partial_\kappa\Gamma^\lambda_{\mu\nu} - \partial_\nu\Gamma^\lambda_{\mu\kappa} + \Gamma^\eta_{\mu\nu}\Gamma^\lambda_{\kappa\eta} - \Gamma^\eta_{\mu\kappa}\Gamma^\lambda_{\nu\eta}$ |
 | Ricci tensor and scalar | $R_{\mu\kappa} = R^\lambda{}_{\mu\lambda\kappa}$, $\quad R = g^{\mu\nu}R_{\mu\nu}$ |
 | Einstein equations | $R_{\mu\nu} - \frac12 g_{\mu\nu}R = -8\pi G\, T_{\mu\nu}$ |
+
+## Notation
+
+| Symbol | Meaning |
+|--------|---------|
+| $\xi^\alpha$ | Locally inertial (freely falling) coordinates |
+| $x^\mu$ | General coordinates |
+| $\Lambda^\alpha{}_\beta$ | Lorentz transformation, $\xi'^\alpha = \Lambda^\alpha{}_\beta\, \xi^\beta + a^\alpha$ |
+| $\tau$ | Proper time |
+| $U^\alpha = d\xi^\alpha/d\tau$ | Four-velocity |
+| $J^\alpha$, $\ F^{\alpha\beta}$ | Current four-vector and electromagnetic field tensor |
+| $\epsilon^{\alpha\beta\gamma\delta}$, $\ \epsilon_{ijk}$ | Levi-Civita symbols |
+| $\Box = \eta^{\alpha\beta}\partial_\alpha\partial_\beta$ | d'Alembertian |
+| $g_{\mu\nu}$, $\ g^{\mu\nu}$ | Metric tensor and its inverse, $g^{\mu\nu}g_{\nu\rho} = \delta^\mu_\rho$ |
+| $\Gamma^\lambda_{\mu\nu}$ | Affine connection (Christoffel symbols) |
+| $\phi$ | Newtonian gravitational potential |
+| $h_{\mu\nu}$ | Weak-field perturbation, $g_{\mu\nu} = \eta_{\mu\nu} + h_{\mu\nu}$ |
+| $V^\mu{}_{;\nu}$ | Covariant derivative |
+| $DA^\mu/D\tau$ | Covariant derivative along a curve |
+| $R_{\mu\nu}$, $\ R$, $\ G_{\mu\nu}$ | Ricci tensor, Ricci scalar and Einstein tensor $R_{\mu\nu} - \frac12 g_{\mu\nu} R$ |
+| $T^{\mu\nu}$ | Energy-momentum tensor |
+| $R^{(1)}_{\mu\nu}$, $\ t_{\mu\nu}$, $\ \tau^{\mu\nu}$ | Linearised Ricci tensor, energy-momentum pseudotensor of gravitation, total energy-momentum |
+| $B(r)$, $\ A(r)$ | Metric functions in the standard form $d\tau^2 = B\, dt^2 - A\, dr^2 - r^2 d\Omega^2$ |
+| $d\Omega^2 = d\theta^2 + \sin^2\theta\, d\varphi^2$ | Line element of the unit sphere |
+| $r_s = 2GM$ | Schwarzschild radius |
+| $e_{\mu\nu}$ | Polarization tensor of a gravitational wave |
+| $\xi_\mu$ | Killing vector |
+| $R(t)$ | Cosmic scale factor |
+| $H = \dot R/R$, $\ H_0$ | Hubble parameter and Hubble constant |
+| $\Omega_M$, $\ \Omega_R$, $\ \Omega_k$ | Density parameters of matter, radiation and curvature |
+| $k$ | Spatial curvature constant |
