@@ -221,9 +221,9 @@ The function $e^{-|x|}$ (dashed) and the compactly supported approximations $f_1
 
 ::: {.callout-tip .remark-box}
 
-#### **Remark 2.17** (Dense in what?).
+#### **Remark 2.17** (A complete space containing $V$ need not be its completion).
 
-$C_c(\mathbb R)$ is also a subspace of the Banach space $C_b(\mathbb R)$, but it is *not dense* there: for the constant function $1$ and any $g \in C_c(\mathbb R)$, $\|1 - g\|_\infty \geq 1$, since $g = 0$ outside a compact set. The closure of $C_c(\mathbb R)$ in $C_b(\mathbb R)$ is exactly $C_0(\mathbb R)$. Which space we complete *into* does not matter: by the uniqueness above, the completion is always $C_0(\mathbb R)$.
+$C_c(\mathbb R)$ is also a subspace of the Banach space $C_b(\mathbb R)$, but it is *not dense* there: for the constant function $1$ and any $g \in C_c(\mathbb R)$, $\|1 - g\|_\infty \geq 1$, since $g = 0$ outside a compact set. So $C_b(\mathbb R)$ is complete, but it is not a completion of $C_c(\mathbb R)$. The closure of $C_c(\mathbb R)$ in $C_b(\mathbb R)$ is exactly $C_0(\mathbb R)$, and that closure is a completion.
 :::
 
 The polynomials of [Example 2.11](#r-2-11) are completed in the same way, by a classical theorem.
