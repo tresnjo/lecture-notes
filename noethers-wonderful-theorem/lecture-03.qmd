@@ -24,7 +24,7 @@ Let $F(q^\mu, t)$ be twice continuously differentiable and $L' = L + \frac{dF}{d
 
 #### Proof
 
-By the second fundamental theorem of calculus ([Theorem 12.2](../integration-theory/lecture-12.html#r-12-2) in the Integration Theory notes),
+By the second fundamental theorem of calculus ([IT Theorem 12.2](../integration-theory/lecture-12.html#r-12-2)),
 $$\Gamma'[q^\mu] = \Gamma[q^\mu] + F\bigl(q^\mu(b), b\bigr) - F\bigl(q^\mu(a), a\bigr).$$
 Since all paths share their endpoints, the last two terms are the same for every path, so they vanish when we compare two paths: $\Gamma'[q_1] - \Gamma'[q_2] = \Gamma[q_1] - \Gamma[q_2]$. Hence $\Gamma$ and $\Gamma'$ have the same extremals.
 :::

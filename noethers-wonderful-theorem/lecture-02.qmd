@@ -228,7 +228,7 @@ by substituting $dx = \dot{x}\,dt$.
 
 #### Solution
 
-Differentiating with respect to the upper limit $x$ gives $p$ by the first fundamental theorem of calculus (see [Theorem 12.2](../integration-theory/lecture-12.html#r-12-2) in the Integration Theory notes), whereas differentiating with respect to the upper limit $t$ gives $-E$ from the second integral, by the same theorem.
+Differentiating with respect to the upper limit $x$ gives $p$ by the first fundamental theorem of calculus (see [IT Theorem 12.2](../integration-theory/lecture-12.html#r-12-2)), whereas differentiating with respect to the upper limit $t$ gives $-E$ from the second integral, by the same theorem.
 :::
 
 **(d)** If $E = \text{const.}$, show that Hamilton's principle reduces to $\displaystyle\int_{x(0)}^{x(T)} p\, dx = \min$.

@@ -1,10 +1,14 @@
 project:
   type: book
   output-dir: _book
-  pre-render: _graph.py
+  pre-render:
+    - _graph.py
+    - _anki.py
   resources:
     - images/
     - lecture-graph.js
+    - anki-cards.json
+    - anki-builder.js
 
 book:
   title: "Integration Theory"

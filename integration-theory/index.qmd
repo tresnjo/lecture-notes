@@ -13,6 +13,8 @@ Thomae's function: $f(p/q) = 1/q$ for a fraction in lowest terms, and $f(x) = 0$
 
 These are my own notes from the course **TMV101 / MMA110 Integration Theory**, taught by Jeffrey Steif at Gothenburg University in autumn 2026, and they are heavily based on his lecture notes. They cover measure theory, the Lebesgue integral, convergence theorems, and their applications.
 
+Links into my other notes carry a short prefix: **IT** ([Integration Theory](../integration-theory/index.html)), **FA** ([Functional Analysis](../functional-analysis/index.html)), **NT** ([Noether's Wonderful Theorem](../noethers-wonderful-theorem/index.html)) and **GC** ([Gravitation and Cosmology](../gravitation-and-cosmology/index.html)).
+
 ## Course outline
 
 The notes are organized into three parts:
@@ -25,6 +27,28 @@ The notes are organized into three parts:
 
 **Part III — Signed Measures and Differentiation** (Lectures 10–15)
 : Signed measures and Radon–Nikodym · Hardy–Littlewood maximal function · Lebesgue differentiation theorem · Functions of bounded variation · The Fundamental Theorem of Calculus for the Lebesgue integral
+
+## Flashcards
+
+Every definition, theorem, proposition, lemma, corollary, example and remark in these notes can be downloaded as an [Anki](https://apps.ankiweb.net) deck, with one subdeck per lecture. Choose what to include, download the file and open it in Anki. Downloading again later updates the cards you already have and keeps your review history.
+
+```{=html}
+<style>
+#anki-builder { border: 1px solid var(--bs-border-color, #d8cfbd); border-radius: 6px; padding: 0.9rem 1.1rem; margin: 0.5rem 0 1.5rem; }
+#anki-builder .anki-head { font-weight: 600; margin: 0.6rem 0 0.3rem; display: flex; gap: 0.5rem; align-items: center; }
+#anki-builder .anki-head:first-child { margin-top: 0; }
+#anki-builder .anki-row { display: flex; flex-wrap: wrap; gap: 0.25rem 1.1rem; }
+#anki-builder .anki-lectures { display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: 0.15rem 1.1rem; }
+#anki-builder .anki-check { display: flex; gap: 0.35rem; align-items: baseline; cursor: pointer; margin: 0; }
+#anki-builder .anki-count { color: var(--bs-secondary-color, #888); font-size: 0.85em; }
+#anki-builder .anki-small { font-size: 0.8rem; padding: 0 0.5rem; border: 1px solid var(--bs-border-color, #ccc); }
+#anki-builder .anki-foot { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; margin-top: 0.9rem; }
+#anki-builder .anki-download { border: 1px solid currentColor; font-weight: 600; }
+#anki-builder .anki-status { color: var(--bs-secondary-color, #888); font-size: 0.9em; }
+</style>
+<div id="anki-builder"></div>
+<script src="anki-builder.js"></script>
+```
 
 ## Notation
 

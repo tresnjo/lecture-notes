@@ -17,7 +17,7 @@ Let $f: [0,1] \rightarrow \mathbb R$ be monotone, then for a.e. $x$, $f$ is diff
 
 #### **Theorem 12.2** (The fundamental theorem of calculus).
 
-First fundamental theorem of calculus: if $f$ is a continous function on $[a,b]$d $$F(x) = \int_a^x f(t) dt$$ then $$F'(x) = x \forall x.$$ Second fundamental theorem of calculus: If $f$ is a continuously differentiable function on $[a,b]$ then $$\int_a^b f'(x) dx = f(b) - f(a)$$
+First fundamental theorem of calculus: if $f$ is a continous function on $[a,b]$ and $$F(x) = \int_a^x f(t) dt$$ then $$F'(x) = f(x) \quad \forall x.$$ Second fundamental theorem of calculus: If $f$ is a continuously differentiable function on $[a,b]$ then $$\int_a^b f'(x) dx = f(b) - f(a)$$
 :::
 
 The second statement can fail for functions that are differentiable almost everywhere. The Cantor ternary function has derivative $0$ almost everywhere, yet increases from $0$ to $1$, so $\int_0^1 F_C' \, dm = 0 \neq 1 = F_C(1) - F_C(0)$ (see [Example 15.6](lecture-15.qmd#r-15-6)). The right condition turns out to be *absolute continuity* ([Definition 15.3](lecture-15.qmd#r-15-3)): loosely speaking, $f$ may not increase on sets of measure zero, which is exactly what the Cantor function does.

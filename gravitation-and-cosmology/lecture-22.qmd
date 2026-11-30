@@ -64,7 +64,7 @@ $$I = \int d^4x\, \sqrt g\, \mathcal L(\phi_1, \phi_2, \dots)$$
 of a physical system is stationary under all infinitesimal variations $\phi_i \mapsto \phi_i + \delta\phi_i$ of the dynamical variables that vanish on the boundary if and only if the $\phi_i$ obey the equations of motion.
 :::
 
-The factor $\sqrt g$ makes the action a scalar ([Example 7.2](lecture-07.qmd)). For the variational calculus itself, see my notes on [Noether's theorem](../noethers-wonderful-theorem/lecture-03.html).
+The factor $\sqrt g$ makes the action a scalar ([Example 7.2](lecture-07.qmd)). For the variational calculus itself, see [NT Lecture 3](../noethers-wonderful-theorem/lecture-03.html).
 
 ::: {.callout-caution .example-box}
 

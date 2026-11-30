@@ -104,7 +104,7 @@ For free particles $dp_n^\alpha/dt = 0$; with localised collisions the sum of th
 :::
 :::
 
-The energy-momentum tensor is the conserved Noether current of spacetime translations $x^\alpha \mapsto x^\alpha + a^\alpha$ (see [Invariance and conservation](../noethers-wonderful-theorem/lecture-01.html#invariance-and-conservation) in my notes on Noether's theorem): its time components express conservation of energy and its space components conservation of momentum.
+The energy-momentum tensor is the conserved Noether current of spacetime translations $x^\alpha \mapsto x^\alpha + a^\alpha$ (see [NT Lecture 1, Invariance and conservation](../noethers-wonderful-theorem/lecture-01.html#invariance-and-conservation)): its time components express conservation of energy and its space components conservation of momentum.
 
 ::: {#r-4-7 .callout-important .proposition-box}
 

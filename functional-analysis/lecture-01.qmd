@@ -148,7 +148,7 @@ A map $f : X \to Y$ between topological spaces $(X, \mathcal O_X)$ and $(Y, \mat
 $$U \in \mathcal O_Y \implies f^{-1}(U) \in \mathcal O_X.$$
 :::
 
-This is the same idea as for [measurable functions](../integration-theory/lecture-05.html#r-5-2) in integration theory, where preimages of measurable sets are required to be measurable. There the structure on the sets is a $\sigma$-algebra; here it is a topology instead.
+This is the same idea as for measurable functions ([IT Definition 5.2](../integration-theory/lecture-05.html#r-5-2)) in integration theory, where preimages of measurable sets are required to be measurable. There the structure on the sets is a $\sigma$-algebra; here it is a topology instead.
 
 In Lemma 1.4 we have $f = \|\cdot\| : V \to \mathbb R$, where $V$ carries the topology $\mathcal O_d$ induced by $d(v, w) = \|v - w\|$, and $\mathbb R$ carries the standard topology $\mathcal O_{\text{std}}$ induced by the absolute value $|\cdot|$. The second part of the lemma asserts that
 $$\forall\, U \in \mathcal O_{\text{std}}: \quad \|\cdot\|^{-1}(U) \in \mathcal O_d.$$
@@ -183,6 +183,10 @@ Geometrically, equivalence means that a scaled copy of each unit ball fits insid
 
 For every $d \geq 1$, all norms on $\mathbb R^d$ are equivalent to each other.
 :::
+
+The same holds on $\mathbb C^d$, since $\mathbb C^d \cong \mathbb R^{2d}$ as real vector spaces, via
+$$(z_1, \ldots, z_d) \mapsto (\operatorname{Re} z_1, \operatorname{Im} z_1, \ldots, \operatorname{Re} z_d, \operatorname{Im} z_d).$$
+A norm on $\mathbb C^d$ is in particular a norm on this real vector space, because homogeneity $\|\lambda v\| = |\lambda|\, \|v\|$ for all complex $\lambda$ includes all real $\lambda$. So any two norms on $\mathbb C^d$ are norms on $\mathbb R^{2d}$, and hence equivalent by Proposition 1.11.
 
 Since every finite-dimensional real (complex) vector space of dimension $n$ is isomorphic to $\mathbb R^n$ ($\mathbb C^n$), see [Theorem 1.12](#r-1-12), any two norms on a finite-dimensional space induce the same topology. On infinite-dimensional spaces, different norms generally produce different topologies.
 
@@ -260,7 +264,7 @@ For a semi-norm, the induced topology is Hausdorff precisely when the semi-norm 
 
 #### **Example 1.17** (Promoting the $L^1$ semi-norm to a norm). [[1, Ex. 2.12]](#ref-1)
 
-For a measure space $(X, \mathcal B, \mu)$, let $L^1_\mu(X)$ be the space of measurable functions $f : X \to \mathbb R$ that are integrable with respect to $\mu$ (see [Lecture 6](../integration-theory/lecture-06.html) of the integration theory notes). Here the elements are actual functions, not equivalence classes. The integral
+For a measure space $(X, \mathcal B, \mu)$, let $L^1_\mu(X)$ be the space of measurable functions $f : X \to \mathbb R$ that are integrable with respect to $\mu$ (see [IT Lecture 6](../integration-theory/lecture-06.html)). Here the elements are actual functions, not equivalence classes. The integral
 $$\|f\|_1 = \int_X |f| \, d\mu$$
 is a semi-norm on this space, but in general not a norm, since $\|f\|_1 = 0$ only forces $f = 0$ $\mu$-a.e. Identifying functions that agree $\mu$-a.e., via $f \sim g \Leftrightarrow f = g$ $\mu$-a.e., turns it into a norm. This is the quotient construction of [Lemma 1.19](#r-1-19) with $W = V_0$, the functions that vanish a.e.
 :::

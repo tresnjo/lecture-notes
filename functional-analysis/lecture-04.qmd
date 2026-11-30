@@ -125,7 +125,7 @@ In linear algebra the dual space is defined as all linear maps from the vector s
 
 #### **Example 4.8** (The dual of $L^p$). [[2, Thm. 9.3.1]](#ref-2)
 
-For $p \in [1, \infty)$ and $1/p + 1/q = 1$, the dual space of $L^p_\mu$ ([Definition 1.20](lecture-01.qmd#r-1-20)) is isomorphic to $L^q_\mu$ (for $\sigma$-finite $\mu$ when $p = 1$). The exponents $p$ and $q$ are called *Hölder conjugate*, after [Hölder's inequality](../integration-theory/lecture-07.html#r-7-7). For $p = 2$ we get $q = 2$: the space $L^2_\mu$ is its own dual, and is therefore called *self-dual*.
+For $p \in [1, \infty)$ and $1/p + 1/q = 1$, the dual space of $L^p_\mu$ ([Definition 1.20](lecture-01.qmd#r-1-20)) is isomorphic to $L^q_\mu$ (for $\sigma$-finite $\mu$ when $p = 1$). The exponents $p$ and $q$ are called *Hölder conjugate*, after Hölder's inequality ([IT Theorem 7.7](../integration-theory/lecture-07.html#r-7-7)). For $p = 2$ we get $q = 2$: the space $L^2_\mu$ is its own dual, and is therefore called *self-dual*.
 :::
 
 ::: {#r-4-9 .callout-important .lemma-box}
@@ -147,6 +147,15 @@ Let $L : \mathbb R^2 \to \mathbb R$, $L(x, y) = x + y$. We compute $\|L\|_{\math
 - *$\|\cdot\|_2$:* by Cauchy–Schwarz, $|x + y| = |\langle (x, y), (1, 1)\rangle| \leq \sqrt 2\, \|(x, y)\|_2 \leq \sqrt 2$, with equality at $\bigl(\tfrac1{\sqrt2}, \tfrac1{\sqrt2}\bigr)$. So $\|L\|_{\mathrm{op}} = \sqrt 2$.
 - *$\|\cdot\|_\infty$:* $|x + y| \leq 2\max\{|x|, |y|\} \leq 2$, with equality at $(1, 1)$. So $\|L\|_{\mathrm{op}} = 2$.
 
+:::
+
+::: {#r-4-11 .callout-caution .example-box}
+
+#### **Example 4.11** (Differentiation is not bounded).
+
+Equip $C^1[0,1]$ and $C[0,1]$ with $\|\cdot\|_\infty$, and let $D : C^1[0,1] \to C[0,1]$, $D(f) = f'$. Then $D$ is linear but not bounded. Take $f_n(x) = \sin(nx)$. Then $\|f_n\|_\infty \leq 1$, while
+$$\|D(f_n)\|_\infty = \sup_{x \in [0,1]} |n \cos(nx)| = n,$$
+attained at $x = 0$. So $\|D\| \geq \|D(f_n)\|_\infty / \|f_n\|_\infty \geq n$ for every $n$, and $D$ is unbounded.
 :::
 
 ## References {.unnumbered}

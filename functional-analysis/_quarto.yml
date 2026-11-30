@@ -1,10 +1,14 @@
 project:
   type: book
   output-dir: _book
-  pre-render: _graph.py
+  pre-render:
+    - _graph.py
+    - _anki.py
   resources:
     - images/
     - lecture-graph.js
+    - anki-cards.json
+    - anki-builder.js
 
 book:
   title: "Functional Analysis"
@@ -31,6 +35,8 @@ book:
     - lecture-05.qmd
     - lecture-06.qmd
     - lecture-07.qmd
+    - lecture-08.qmd
+    - lecture-09.qmd
 
 language:
   title-block-published: "Last edited"

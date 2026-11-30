@@ -1,0 +1,202 @@
+---
+title: "The Open Mapping Theorem"
+---
+
+## Meagre sets in Baire spaces
+
+::: {#r-8-1 .callout-important .theorem-box}
+
+#### **Corollary 8.1** (Meagre and co-meagre in a Baire space).
+
+Let $X$ be a Baire space and $Y \subseteq X$. Then:
+
+1. $Y$ is meagre $\iff$ $Y$ is contained in an $F_\sigma$-set with empty interior.
+2. $Y$ is co-meagre $\iff$ $Y$ contains a dense $G_\delta$-set.
+
+::: {.callout-note .proof-box collapse="true"}
+
+#### Proof
+
+*1. ($\Rightarrow$)* If $Y$ is meagre, write $Y = \bigcup_{n=1}^\infty Y_n$ with each $Y_n$ nowhere dense. Set
+$$F := \bigcup_{n=1}^\infty \overline{Y_n}.$$
+Then $F$ is $F_\sigma$ (a countable union of closed sets), and $Y \subseteq F$. Since each $\overline{Y_n}$ is closed with empty interior ($Y_n$ nowhere dense), $F$ is a countable union of closed nowhere dense sets, so $F^\circ = \emptyset$ by the Baire property of $X$.
+
+*1. ($\Leftarrow$)* Suppose $Y \subseteq \bigcup_{n=1}^\infty C_n$ with each $C_n$ closed and $\bigl(\bigcup_n C_n\bigr)^\circ = \emptyset$. Set $Y_n := Y \cap C_n$. Since $C_n$ is closed and contains $Y_n$, it contains $\overline{Y_n}$, so
+$$\bigl(\overline{Y_n}\bigr)^\circ \subseteq C_n^\circ \subseteq \Bigl(\bigcup_n C_n\Bigr)^\circ = \emptyset,$$
+and each $Y_n$ is nowhere dense. Since $Y = \bigcup_n Y_n$, $Y$ is meagre.
+
+*2.* Follows from 1 by taking complements: $Y$ co-meagre $\iff$ $X \setminus Y$ meagre $\iff$ $X \setminus Y \subseteq F$ for some $F_\sigma$-set $F$ with empty interior $\iff$ $Y \supseteq X \setminus F$, where $X \setminus F$ is a $G_\delta$-set, and dense since $F^\circ = \emptyset$ ([Example 7.11](lecture-07.qmd#r-7-11)). $\square$
+:::
+:::
+
+::: {#r-8-2 .callout-caution .example-box}
+
+#### **Example 8.2** (Complete metric spaces without isolated points are uncountable).
+
+Let $X$ be a nonempty complete metric space without isolated points. Then $X$ is uncountable.
+
+::: {.callout-note .proof-box collapse="true"}
+
+#### Proof
+
+Assume by contradiction that $X$ is countable, $X = \{x_1, x_2, \ldots\}$. Each singleton $\{x_n\}$ is closed. Since $X$ has no isolated points, there is no $\varepsilon > 0$ with $B(x_n, \varepsilon) \subseteq \{x_n\}$, so the interior of $\overline{\{x_n\}} = \{x_n\}$ is empty, i.e. each singleton is nowhere dense. So $X = \bigcup_{n=1}^\infty \{x_n\}$ is a countable union of closed nowhere dense sets, which means $X$ is meagre. But $X$ is a complete metric space, and thus a Baire space ([Theorem 7.8](lecture-07.qmd#r-7-8)), so its interior is empty by [Proposition 7.12](lecture-07.qmd#r-7-12) (2). Since $X^\circ = X \neq \emptyset$ ([Proposition 7.7](lecture-07.qmd#r-7-7)), this is a contradiction. $\square$
+:::
+:::
+
+## The open mapping theorem
+
+Throughout, $B_\varepsilon^X = \{x \in X : \|x\| < \varepsilon\}$ denotes the open ball of radius $\varepsilon$ around $0$ in $X$, so that $B_\varepsilon^X(x) = x + B_\varepsilon^X$.
+
+::: {#r-8-3 .callout-important .theorem-box}
+
+#### **Theorem 8.3** (Open mapping theorem). [[1, Thm. 4.10]](#ref-1)
+
+Let $X, Y$ be Banach spaces and $T : X \to Y$ a surjective bounded linear map. Then $T$ is *open*, i.e. $T(U)$ is open in $Y$ for every open $U \subseteq X$.
+
+::: {.callout-note .proof-box collapse="true"}
+
+#### Proof
+
+Let $U \subseteq X$ be open; without loss of generality $U \neq \emptyset$. We show that $T(U) \subseteq Y$ is open.
+
+Take $y \in T(U)$ and choose $x \in U$ with $y = T(x)$. Since $U$ is open, there exists $\varepsilon > 0$ such that
+$$B_\varepsilon^X(x) = x + B_\varepsilon^X \subseteq U.$$
+By [Lemma 8.6](#r-8-6), there exists $\delta > 0$ such that $T(B_\varepsilon^X) \supseteq B_\delta^Y$. Then
+$$T(U) \supseteq T(x + B_\varepsilon^X) = \underbrace{T(x)}_{y} + \underbrace{T(B_\varepsilon^X)}_{\supseteq\, B_\delta^Y} \supseteq y + B_\delta^Y = B_\delta^Y(y).$$
+Thus every $y \in T(U)$ admits $\delta > 0$ with $B_\delta^Y(y) \subseteq T(U)$, so $T(U)$ is open. $\square$
+:::
+:::
+
+::: {#r-8-4 .callout-caution .example-box}
+
+#### **Example 8.4** (Surjectivity is necessary).
+
+Let $T : \mathbb R \to \mathbb R^2$, $T(x) = (x, 0)$. Then $T$ is bounded and linear, but $T(\mathbb R)$ is the $x$-axis, which is not open in $\mathbb R^2$.
+:::
+
+Bounded linear maps are continuous ([Lemma 4.4](lecture-04.qmd#r-4-4)), so preimages of open sets are open. The open mapping theorem tells us that if the map is also surjective, it sends open sets to open sets. The proof rests on two lemmas.
+
+::: {#r-8-5 .callout-important .lemma-box}
+
+#### **Lemma 8.5** (Image of a ball, up to closure). [[1, Lem. 4.21]](#ref-1)
+
+Let $T : X \to Y$ be a surjective bounded linear map between Banach spaces. Then for every $\varepsilon > 0$ there exists $\delta > 0$ such that
+$$\overline{T(B_\varepsilon^X)} \supseteq B_\delta^Y.$$
+
+::: {.callout-note .proof-box collapse="true"}
+
+#### Proof
+
+*Step 1: cover $Y$.* Fix $\varepsilon > 0$. Since $X = \bigcup_{n=1}^\infty n B_\varepsilon^X$, surjectivity gives
+$$Y = T(X) = \bigcup_{n=1}^\infty n \cdot T(B_\varepsilon^X) \subseteq \bigcup_{n=1}^\infty n \cdot \overline{T(B_\varepsilon^X)}.$$
+
+*Step 2: apply Baire to $Y$.* $Y$ is Banach, hence a Baire space ([Theorem 7.8](lecture-07.qmd#r-7-8)). Since $Y^\circ = Y \neq \emptyset$, the closed sets $n \cdot \overline{T(B_\varepsilon^X)}$ cannot all have empty interior. So for some $n$, the closed set $n \cdot \overline{T(B_\varepsilon^X)}$ has nonempty interior: there exist $z \in Y$ and $r > 0$ with
+$$B_r^Y(z) \subseteq n \cdot \overline{T(B_\varepsilon^X)}.$$
+
+*Step 3: scale down.* Dividing by $n$, with $\delta := r/n$,
+$$B_\delta^Y(z/n) \subseteq \overline{T(B_\varepsilon^X)}.$$
+Renaming $z/n$ as $z$, we have $B_\delta^Y(z) \subseteq \overline{T(B_\varepsilon^X)}$.
+
+*Step 4: connect $z$ to $0$.* Observe that
+$$B_\delta^Y(z) - B_\delta^Y(z) = \{y_1 - y_2 : y_1, y_2 \in B_\delta^Y(z)\} = B_{2\delta}^Y,$$
+and similarly $B_\varepsilon^X - B_\varepsilon^X = B_{2\varepsilon}^X$. Hence
+$$B_{2\delta}^Y = B_\delta^Y(z) - B_\delta^Y(z) \subseteq \overline{T(B_\varepsilon^X)} - \overline{T(B_\varepsilon^X)} \subseteq \overline{T(B_\varepsilon^X - B_\varepsilon^X)} = \overline{T(B_{2\varepsilon}^X)}.$$
+The inclusion $\overline{T(A)} - \overline{T(A)} \subseteq \overline{T(A - A)}$ follows from continuity of subtraction: if $T(a_n) \to a$ and $T(b_n) \to b$ with $a_n, b_n \in A$, then $T(a_n - b_n) = T(a_n) - T(b_n) \to a - b$, so $a - b \in \overline{T(A - A)}$.
+
+*Conclusion.* We have shown: for every $\varepsilon > 0$ there is $\delta > 0$ with $B_{2\delta}^Y \subseteq \overline{T(B_{2\varepsilon}^X)}$. Since $\varepsilon > 0$ was arbitrary, applying this to $\varepsilon/2$ gives a $\delta > 0$ with $B_{2\delta}^Y \subseteq \overline{T(B_\varepsilon^X)}$, which is the claim with $2\delta$ in place of $\delta$. $\square$
+:::
+:::
+
+::: {#r-8-6 .callout-important .lemma-box}
+
+#### **Lemma 8.6** (Removing the closure). [[1, Lem. 4.22]](#ref-1)
+
+Let $T : X \to Y$ be as in [Theorem 8.3](#r-8-3) (surjective bounded linear between Banach spaces). Then
+$$\forall\, \varepsilon > 0\ \exists\, \delta > 0 : \quad T(B_\varepsilon^X) \supseteq B_\delta^Y.$$
+
+::: {.callout-note .proof-box collapse="true"}
+
+#### Proof
+
+*Setup.* Fix $\varepsilon > 0$. Choose $\varepsilon_n > 0$ with $\sum_{n=1}^\infty \varepsilon_n < \varepsilon$. By [Lemma 8.5](#r-8-5), for each $n$ there is $\delta_n > 0$ such that
+$$\overline{T(B_{\varepsilon_n}^X)} \supseteq B_{\delta_n}^Y. \tag{$\star$}$$
+Shrinking the $\delta_n$ if necessary, we may assume $\delta_n \to 0$. Set $\delta := \delta_1$. We show $T(B_\varepsilon^X) \supseteq B_\delta^Y$.
+
+*Inductive approximation.* Let $y \in B_\delta^Y = B_{\delta_1}^Y$. By ($\star$), $y$ lies in the closure of $T(B_{\varepsilon_1}^X)$, so there exists $x_1 \in B_{\varepsilon_1}^X$ with $T(x_1)$ close to $y$:
+$$\|y - T(x_1)\| < \delta_2.$$
+Then $y - T(x_1) \in B_{\delta_2}^Y \subseteq \overline{T(B_{\varepsilon_2}^X)}$, so we find $x_2 \in B_{\varepsilon_2}^X$ with
+$$\|y - T(x_1) - T(x_2)\| < \delta_3.$$
+Inductively, we find $(x_n)_n$ in $X$ with $\|x_n\| < \varepsilon_n$ and
+$$\Bigl\|y - T\Bigl(\sum_{k=1}^n x_k\Bigr)\Bigr\| < \delta_{n+1}.$$
+
+*Convergence.* Since $\sum_{k=1}^\infty \|x_k\| \leq \sum_{k=1}^\infty \varepsilon_k < \infty$, the series $\sum_k x_k$ is absolutely convergent, and thus converges to some $x := \sum_{k=1}^\infty x_k \in X$, since $X$ is complete.
+
+*Conclusion.* We have
+$$\|x\| = \Bigl\|\sum_{k=1}^\infty x_k\Bigr\| \leq \sum_{k=1}^\infty \|x_k\| \leq \sum_{k=1}^\infty \varepsilon_k < \varepsilon,$$
+so $x \in B_\varepsilon^X$. Since $\delta_n \to 0$, the partial sums satisfy $T\bigl(\sum_{k=1}^n x_k\bigr) \to y$, and since $T$ is continuous they also converge to $T(x)$. By uniqueness of limits,
+$$y = \lim_{n \to \infty} T\Bigl(\sum_{k=1}^n x_k\Bigr) = T(x) \in T(B_\varepsilon^X). \qquad \square$$
+:::
+:::
+
+## The bounded inverse theorem
+
+::: {#r-8-7 .callout-note .definition-box}
+
+#### **Definition 8.7** (Homeomorphism).
+
+A bijective continuous map $T : X \to Y$ whose inverse $T^{-1} : Y \to X$ is also continuous is called a *homeomorphism*.
+:::
+
+::: {#r-8-8 .callout-important .proposition-box}
+
+#### **Proposition 8.8** (Bounded inverse theorem). [[1, Prop. 4.25]](#ref-1)
+
+Let $X, Y$ be Banach spaces and $T : X \to Y$ bijective and bounded linear. Then $T^{-1} : Y \to X$ is bounded, and thus $T$ is a homeomorphism.
+
+::: {.callout-note .proof-box collapse="true"}
+
+#### Proof
+
+Since $T$ is surjective and bounded linear between Banach spaces, the open mapping theorem ([Theorem 8.3](#r-8-3)) gives that $T$ is open.
+
+Now let $U \subseteq X$ be open. The preimage of $U$ under $T^{-1}$ is
+$$(T^{-1})^{-1}(U) = T(U),$$
+which is open since $T$ is open. Hence $T^{-1}$ is continuous.
+
+Since $T^{-1}$ is linear and continuous, it is bounded ([Lemma 4.4](lecture-04.qmd#r-4-4)). Thus $T$ is a homeomorphism. $\square$
+:::
+:::
+
+::: {#r-8-9 .callout-caution .example-box}
+
+#### **Example 8.9** (The Volterra operator).
+
+Let $V : C[0,1] \to C[0,1]$ be the *Volterra operator*
+$$V(f)(x) = \int_0^x f(t)\, dt,$$
+and define $T : C[0,1] \to C[0,1]$ by $T(f) = f + V(f)$. Recall that $C[0,1]$ with the sup-norm is a Banach space ([Example 2.4](lecture-02.qmd#r-2-4)). Then $T$ is linear, and since $|V(f)(x)| \leq x \|f\|_\infty \leq \|f\|_\infty$,
+$$\|T(f)\|_\infty \leq 2 \|f\|_\infty,$$
+so $T$ is bounded with operator norm at most $2$.
+
+*Injectivity.* Since $T$ is linear, it suffices to show that $T(f) = 0$ implies $f = 0$. If $T(f) = 0$, then $f = -V(f)$, so
+$$f(x) = -\int_0^x f(t)\, dt.$$
+With $M := \|f\|_\infty$, this gives $|f(x)| \leq \int_0^x |f(t)|\, dt \leq xM$. Inserting this bound back into the integral,
+$$|f(x)| \leq \int_0^x |f(t)|\, dt \leq \int_0^x Mt\, dt = \frac{Mx^2}{2} \leq \frac M2.$$
+Taking the supremum over $x$ gives $\|f\|_\infty \leq \frac12 \|f\|_\infty$, so $\|f\|_\infty = 0$, and $f = 0$ since $\|\cdot\|_\infty$ is a norm.
+
+*Surjectivity.* Given $g \in C[0,1]$, we need to find $f$ with $f + V(f) = g$. Writing $F(x) = \int_0^x f(t)\, dt$, this amounts to solving the differential equation $F' + F = g$ with $F(0) = 0$, which has the solution $F(x) = \int_0^x e^{t - x} g(t)\, dt$. Then $f = F'$ satisfies $T(f) = g$.
+
+So $T$ is linear, bounded and bijective, and by [Proposition 8.8](#r-8-8) (which follows from the open mapping theorem), $T^{-1}$ is bounded. This means *stability* of the solution of the integral equation
+$$f(x) + \int_0^x f(t)\, dt = g(x)$$
+with $g$ given and $f$ unknown. Indeed, the solution is $f = T^{-1}(g)$, and boundedness of $T^{-1}$ means that a small perturbation of $g$ leads to a controlled change in the solution: $\|T^{-1} g_1 - T^{-1} g_2\|_\infty \leq \|T^{-1}\| \, \|g_1 - g_2\|_\infty$.
+:::
+
+Volterra-type equations are present in quantum mechanics. For example, the time evolution of a quantum system is governed by the *Schrödinger equation*
+$$i\hbar\, \partial_t u(t, t_0) = H(t)\, u(t, t_0), \qquad u(t_0, t_0) = \mathbf 1,$$
+which after integration and imposing the initial condition gives
+$$u(t, t_0) = \mathbf 1 + \frac{1}{i\hbar} \int_{t_0}^t H(t_1)\, u(t_1, t_0)\, dt_1.$$
+This is a so-called *Volterra integral equation of the second kind* [[2]](#ref-2).
+
+## References {.unnumbered}
+
+1. []{#ref-1}M. Einsiedler and T. Ward, *Functional Analysis, Spectral Theory, and Applications*, Graduate Texts in Mathematics 276, Springer, Cham, 2017. Chapter 4. [springer.com](https://www.springer.com/978-3-319-58539-0)
+2. []{#ref-2}Wikipedia, *[Volterra integral equation](https://en.wikipedia.org/wiki/Volterra_integral_equation)*.

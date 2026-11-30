@@ -1,0 +1,130 @@
+---
+title: "The Closed Graph Theorem and Banach–Steinhaus"
+---
+
+## The closed graph theorem
+
+For normed spaces $X$ and $Y$, we equip $X \times Y$ with the norm $\|(x, y)\| = \|x\| + \|y\|$. A sequence $(x_n, y_n)$ converges to $(x, y)$ in this norm if and only if $x_n \to x$ and $y_n \to y$, so it induces the product topology. If $X$ and $Y$ are Banach spaces, then so is $X \times Y$.
+
+::: {#r-9-1 .callout-important .theorem-box}
+
+#### **Theorem 9.1** (Closed graph theorem). [[1, Thm. 4.28]](#ref-1)
+
+Let $T : X \to Y$ be a linear map between Banach spaces. Then $T$ is bounded if and only if the graph
+$$G_T := \{(x, T(x)) : x \in X\} \subseteq X \times Y$$
+is closed (in the product topology on $X \times Y$).
+
+::: {.callout-note .proof-box collapse="true"}
+
+#### Proof
+
+($\Rightarrow$) Assume $T$ is bounded. Let $(x_n, y_n) \in G_T$ with $(x_n, y_n) \to (x, y)$ in $X \times Y$. Then $x_n \to x$ and $y_n \to y$. For each $n$ we have $y_n = T(x_n)$. Since $T$ is bounded, it is continuous ([Lemma 4.4](lecture-04.qmd#r-4-4)), hence
+$$T(x) = T\Bigl(\lim_n x_n\Bigr) = \lim_n T(x_n) = \lim_n y_n = y.$$
+Thus $(x, y) \in G_T$, and $G_T$ is closed.
+
+($\Leftarrow$) Consider the norm $\|\cdot\|_{X \times Y}$ on $X \times Y$ above, for which $X \times Y$ is a Banach space. Assume $G_T$ is closed. Since $T$ is linear, $G_T$ is a linear subspace, so $G_T$ is a closed subspace of a Banach space, and thus itself a Banach space ([Proposition 2.6](lecture-02.qmd#r-2-6)).
+
+Consider the projection $P : G_T \to X$ given by $P(x, T(x)) = x$. Then $P$ is bijective, linear, and bounded, since $\|P(x, T(x))\| = \|x\| \leq \|(x, T(x))\|$. By the bounded inverse theorem ([Proposition 8.8](lecture-08.qmd#r-8-8)), which follows from the open mapping theorem, the map $P^{-1} : X \to G_T$ is bounded. Then
+$$\|T(x)\| \leq \|T(x)\| + \|x\| = \|(x, T(x))\| = \|P^{-1}(x)\| \leq \|P^{-1}\| \cdot \|x\|,$$
+and so $\|T\| \leq \|P^{-1}\|$. Hence $T$ is bounded. $\square$
+:::
+:::
+
+::: {#fig-l09-closed-graph}
+```{=html}
+<div class="themed-figure" style="max-width: 620px; margin: 0 auto;"><img src="images/l09-closed-graph-light.svg" class="light-content figure-img" alt="Left: points on a straight graph converge to a point on the graph. Right: points on a graph with a jump converge to a point above the jump that is not on the graph."><img src="images/l09-closed-graph-dark.svg" class="dark-content figure-img" alt="Left: points on a straight graph converge to a point on the graph. Right: points on a graph with a jump converge to a point above the jump that is not on the graph."></div>
+```
+
+The closed graph condition, drawn schematically in $X \times Y$. Left: if $x_n \to x$ and $T x_n \to y$, then $y = Tx$, so the limit stays on the graph. Right: the graph of a discontinuous map is not closed, since points $(x_n, Tx_n)$ on it can converge to a point $(x, y)$ with $y \neq Tx$.
+:::
+
+::: {#r-9-2 .callout-caution .example-box}
+
+#### **Example 9.2** (The graph of differentiation is closed).
+
+Recall that differentiation $D : C^1[0,1] \to C[0,1]$, $D(f) = f'$, with the supremum norm on both spaces, is not bounded ([Example 4.11](lecture-04.qmd#r-4-11)). Show that the graph of $D$ is nevertheless closed.
+
+::: {.callout-note .proof-box collapse="true"}
+
+#### Solution
+
+Let $(f_n)_n$ in $C^1$ with $f_n \to f$ and $f_n' \to g$ in $\|\cdot\|_\infty$, for some $f \in C^1$ and $g \in C$. Since
+$$f_n(x) = f_n(0) + \int_0^x f_n'(t)\, dt,$$
+letting $n \to \infty$ gives
+$$f(x) = f(0) + \int_0^x g(t)\, dt,$$
+where the uniform convergence $f_n' \to g$ allows us to exchange the limit and the integral. By the fundamental theorem of calculus ([IT Theorem 12.2](../integration-theory/lecture-12.html#r-12-2)), $f' = g$, and so $(f, g) = (f, D(f)) \in G_D$.
+
+But we have also seen that $D$ is not a bounded operator ([Example 4.11](lecture-04.qmd#r-4-11)). This is nevertheless not a contradiction to the closed graph theorem, since $C^1[0,1]$ under the supremum norm is not a Banach space ([Example 2.9](lecture-02.qmd#r-2-9)).
+:::
+:::
+
+## The uniform boundedness principle
+
+::: {#r-9-3 .callout-important .theorem-box}
+
+#### **Theorem 9.3** (Banach–Steinhaus, uniform boundedness principle). [[1, Thm. 4.1]](#ref-1)
+
+Let $X$ be a Banach space and $Y$ a normed space, and let $(T_\alpha)_{\alpha \in A}$ be a collection of operators $T_\alpha \in B(X, Y)$. Suppose that $(T_\alpha)_{\alpha \in A}$ is *pointwise bounded*, i.e. for every $x \in X$ there is $K_x \geq 0$ such that $\|T_\alpha(x)\| \leq K_x$ for all $\alpha \in A$. Then $(T_\alpha)_\alpha$ is *uniformly bounded*, i.e. there exists $K \geq 0$ such that $\|T_\alpha\| \leq K$ for all $\alpha \in A$.
+
+::: {.callout-note .proof-box collapse="true"}
+
+#### Proof
+
+For $n \in \mathbb N$ set
+$$X_n := \Bigl\{x \in X : \sup_{\alpha \in A} \|T_\alpha(x)\| \leq n\Bigr\}.$$
+
+*Why is $X_n$ closed?* The norm $\|\cdot\|_Y$ is continuous: this follows from the reverse triangle inequality, $\bigl|\|y_1\| - \|y_2\|\bigr| \leq \|y_1 - y_2\|$, so $\|\cdot\|_Y : Y \to \mathbb R$ is (Lipschitz) continuous. For fixed $\alpha \in A$, since $T_\alpha$ is bounded (hence continuous) and $\|\cdot\|_Y$ is continuous, the composition $x \mapsto \|T_\alpha(x)\|$ is continuous $X \to \mathbb R$. So
+$$C_{\alpha, n} := \{x \in X : \|T_\alpha(x)\| \leq n\}$$
+is closed, being the preimage of the closed set $[0, n]$ under a continuous map. Since $\sup_{\alpha \in A} \|T_\alpha(x)\| \leq n \iff \|T_\alpha(x)\| \leq n$ for all $\alpha \in A$, we have
+$$X_n = \bigcap_{\alpha \in A} C_{\alpha, n},$$
+an intersection of closed sets, hence closed.
+
+By assumption, we have $X = \bigcup_{n=1}^\infty X_n$. Since $X$ is complete, it is a Baire space ([Theorem 7.8](lecture-07.qmd#r-7-8)), and $X^\circ = X \neq \emptyset$, so the closed sets $X_n$ cannot all have empty interior: there is $m \in \mathbb N$ such that $X_m^\circ \neq \emptyset$.
+
+Choose $x_0 \in X$ and $\varepsilon > 0$ such that $\overline B_\varepsilon(x_0) \subseteq X_m$. We show $\|T_\alpha\| \leq \frac{2m}{\varepsilon}$ for all $\alpha \in A$. Let $\alpha \in A$ and $x \in \overline B_1^X$. Then
+$$\|T_\alpha(x)\| = \frac1\varepsilon \|T_\alpha(\varepsilon x)\| = \frac1\varepsilon \bigl\|T_\alpha(x_0 + \varepsilon x) - T_\alpha(x_0)\bigr\|,$$
+where $x_0 + \varepsilon x \in \overline B_\varepsilon(x_0) \subseteq X_m$ and $x_0 \in \overline B_\varepsilon(x_0) \subseteq X_m$.
+
+*Why is $x_0 + \varepsilon x \in \overline B_\varepsilon(x_0)$?* This is forced by $\|x\| \leq 1$, not a free choice. Recall $\overline B_\varepsilon(x_0) = \{y \in X : \|y - x_0\| \leq \varepsilon\}$. Setting $y = x_0 + \varepsilon x$,
+$$\|y - x_0\| = \|\varepsilon x\| = \varepsilon \|x\| \leq \varepsilon.$$
+So $y = x_0 + \varepsilon x$ automatically lies in $\overline B_\varepsilon(x_0)$. The map $x \mapsto x_0 + \varepsilon x$ sends the unit ball $\overline B_1^X$ onto $\overline B_\varepsilon(x_0)$: the real freedom is in choosing $x \in \overline B_1^X$, and this affine map carries it into the ball contained in $X_m$.
+
+Hence
+$$\|T_\alpha(x)\| \leq \frac1\varepsilon (m + m) = \frac{2m}{\varepsilon}.$$
+Taking the supremum over $x \in \overline B_1^X$ gives $\|T_\alpha\| \leq \frac{2m}{\varepsilon}$ for all $\alpha \in A$. $\square$
+:::
+:::
+
+::: {#r-9-4 .callout-note .definition-box}
+
+#### **Definition 9.4** (Strong convergence). [[1, Def. 4.2]](#ref-1)
+
+Let $X, Y$ be normed spaces. A sequence $(T_n)_n$ in $B(X, Y)$ is *strongly convergent* if for every $x \in X$ the sequence $(T_n(x))_n$ converges in $Y$.
+
+If there is $T \in B(X, Y)$ with $T_n(x) \to T(x)$ for all $x \in X$, then we say that $(T_n)_n$ *converges strongly* to $T$. In other words, $(T_n)_n$ converges pointwise to $T$.
+:::
+
+::: {#r-9-5 .callout-important .theorem-box}
+
+#### **Corollary 9.5** (Strong limits are bounded linear). [[1, Cor. 4.3]](#ref-1)
+
+Let $X$ be a Banach space, let $Y$ be a normed space, and let $(T_n)_n$ be a strongly convergent sequence in $B(X, Y)$. Then there exists $T \in B(X, Y)$ such that $(T_n)_n$ converges strongly to $T$.
+
+::: {.callout-note .proof-box collapse="true"}
+
+#### Proof
+
+Define $T : X \to Y$ by
+$$T(x) := \lim_{n \to \infty} T_n(x).$$
+Then $T$ is linear, since limits respect addition and scalar multiplication:
+$$T(x + \lambda y) = \lim_n T_n(x + \lambda y) = \lim_n \bigl(T_n(x) + \lambda T_n(y)\bigr) = T(x) + \lambda T(y).$$
+
+*We show that $T$ is bounded.* For each $x \in X$, the set $\{T_n(x) : n \in \mathbb N\}$ is bounded (since convergent), so there exists $K_x \geq 0$ such that $\|T_n(x)\| \leq K_x$ for all $n \in \mathbb N$. By the uniform boundedness principle ([Theorem 9.3](#r-9-3)), we get $K \geq 0$ such that $\|T_n\| \leq K$ for all $n$. Then, by continuity of the norm,
+$$\|T(x)\| = \lim_n \|T_n(x)\| \leq K \|x\|$$
+for all $x \in X$, and so $\|T\| \leq K$. $\square$
+:::
+:::
+
+## References {.unnumbered}
+
+1. []{#ref-1}M. Einsiedler and T. Ward, *Functional Analysis, Spectral Theory, and Applications*, Graduate Texts in Mathematics 276, Springer, Cham, 2017. Chapter 4. [springer.com](https://www.springer.com/978-3-319-58539-0)

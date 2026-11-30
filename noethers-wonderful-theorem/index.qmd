@@ -4,6 +4,8 @@ These notes are a self-study of the book ***Emmy Noether's Wonderful Theorem*** 
 
 The book builds up to Noether's theorem, the statement that every continuous symmetry of a physical theory comes with a conserved quantity, and then explores its consequences in mechanics and field theory.
 
+Links into my other notes carry a short prefix: **IT** ([Integration Theory](../integration-theory/index.html)), **FA** ([Functional Analysis](../functional-analysis/index.html)), **NT** ([Noether's Wonderful Theorem](../noethers-wonderful-theorem/index.html)) and **GC** ([Gravitation and Cosmology](../gravitation-and-cosmology/index.html)).
+
 ## Chapters
 
 **Chapter 1 — Introduction to Symmetries**

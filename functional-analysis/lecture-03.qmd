@@ -10,7 +10,7 @@ In finite dimensions all norms are equivalent ([Proposition 1.11](lecture-01.qmd
 
 #### **Example 3.1** (A vector space with inequivalent complete norms).
 
-Let $B$ be an infinite-dimensional Banach space with norm $\|\cdot\|$, and choose a Hamel basis $(e_j)_{j \in J}$ of $B$ ([Definition 2.10](lecture-02.qmd#r-2-10)). Every $x \in B$ is then uniquely a finite sum $x = \sum_j x_j e_j$ with scalars $x_j$.
+Let $B$ be an infinite-dimensional Banach space with norm $\|\cdot\|$, and choose a Hamel basis $(e_j)_{j \in J}$ of $B$ ([Definition 2.12](lecture-02.qmd#r-2-12)). Every $x \in B$ is then uniquely a finite sum $x = \sum_j x_j e_j$ with scalars $x_j$.
 
 Since $J$ is infinite, pick a sequence of distinct indices $j_1, j_2, \dots$ in $J$, and set $\lambda_{j_k} = k$ and $\lambda_j = 1$ for all other $j$. So $\lambda_j \geq 1$ for all $j$, and the $\lambda_j$ are unbounded. Define the linear map
 $$\varphi : B \to B, \qquad \varphi\Bigl(\sum_j x_j e_j\Bigr) = \sum_j \lambda_j x_j e_j .$$
@@ -22,7 +22,7 @@ is a norm on $B$.
 - The norms are not equivalent: $\|e_{j_k}\|' = k\, \|e_{j_k}\|$, so there is no constant $C$ with $\|x\|' \leq C \|x\|$ for all $x \in B$.
 :::
 
-The example is not constructive, since a Hamel basis of an infinite-dimensional Banach space cannot be written down (compare [Remark 2.11](lecture-02.qmd#r-2-11)).
+The example is not constructive, since a Hamel basis of an infinite-dimensional Banach space cannot be written down (compare [Remark 2.13](lecture-02.qmd#r-2-13)).
 
 ## Compactness in metric spaces
 
@@ -56,14 +56,14 @@ Then $D = \bigcup_{m \in \mathbb N} D_m$ is countable, as a countable union of f
 #### **Example 3.4** (Separable spaces).
 
 - $([0,1], |\cdot|)$ is compact by Heine–Borel, and the rationals $\mathbb Q \cap [0,1]$ are a countable dense subset.
-- $(C([0,1]), \|\cdot\|_\infty)$ is *not* compact (its unit ball is not even compact, by [Proposition 2.19](lecture-02.qmd#r-2-19)), but it is still separable: the polynomials with rational coefficients are countable, and they are dense by the [Weierstrass approximation theorem](lecture-02.qmd#r-2-16).
+- $(C([0,1]), \|\cdot\|_\infty)$ is *not* compact (its unit ball is not even compact, by [Proposition 2.21](lecture-02.qmd#r-2-21)), but it is still separable: the polynomials with rational coefficients are countable, and they are dense by the [Weierstrass approximation theorem](lecture-02.qmd#r-2-18).
 :::
 
 So separability does not require compactness; Lemma 3.3 only says that compactness is one way to get it.
 
 ## The Arzelà–Ascoli theorem
 
-Which subsets of $C(X)$ are compact? By [Proposition 2.19](lecture-02.qmd#r-2-19), closed and bounded is not enough. The answer needs one more condition, uniform control over how fast the functions vary.
+Which subsets of $C(X)$ are compact? By [Proposition 2.21](lecture-02.qmd#r-2-21), closed and bounded is not enough. The answer needs one more condition, uniform control over how fast the functions vary.
 
 We write $\overline A$ for the *closure* of a set $A$, the smallest closed set containing $A$, and call $A$ *relatively compact* if $\overline A$ is compact.
 
@@ -126,7 +126,7 @@ for every $n$ at once. Given $\varepsilon > 0$, $\delta = \varepsilon / c$ works
 
 ## The Stone–Weierstrass theorem
 
-The Weierstrass approximation theorem ([Theorem 2.16](lecture-02.qmd#r-2-16)) says that polynomials are dense in $C([a,b])$. Its far-reaching generalisation replaces polynomials by any algebra of functions that can tell points apart.
+The Weierstrass approximation theorem ([Theorem 2.18](lecture-02.qmd#r-2-18)) says that polynomials are dense in $C([a,b])$. Its far-reaching generalisation replaces polynomials by any algebra of functions that can tell points apart.
 
 ::: {#r-3-8 .callout-note .definition-box}
 
