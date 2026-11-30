@@ -50,9 +50,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-6b1cb3dabe498f88a5e087de248f66f6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-8e8c2a361cd118d3511a4c2c93556f82.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-6b1cb3dabe498f88a5e087de248f66f6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-b55601da78de6aa99bfb481e9b682956.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-fe578730f39f51e1e9cc9cc3aa7e5b75.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-b55601da78de6aa99bfb481e9b682956.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -1534,6 +1534,18 @@ window.Quarto = {
  <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">The Baire Category Theorem</span></span></a>
   </div>
 </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./lecture-08.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">The Open Mapping Theorem</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./lecture-09.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">The Closed Graph Theorem and Banach–Steinhaus</span></span></a>
+  </div>
+</li>
     </ul>
     </div>
 </nav>
@@ -1778,7 +1790,7 @@ Figure&nbsp;1.3: An open set <span class="math inline">\(U\)</span>: every point
 <p>A map <span class="math inline">\(f : X \to Y\)</span> between topological spaces <span class="math inline">\((X, \mathcal O_X)\)</span> and <span class="math inline">\((Y, \mathcal O_Y)\)</span> is <em>continuous</em> if preimages of open sets are open: <span class="math display">\[U \in \mathcal O_Y \implies f^{-1}(U) \in \mathcal O_X.\]</span></p>
 </div>
 </div>
-<p>This is the same idea as for <a href="../integration-theory/lecture-05.html#r-5-2">measurable functions</a> in integration theory, where preimages of measurable sets are required to be measurable. There the structure on the sets is a <span class="math inline">\(\sigma\)</span>-algebra; here it is a topology instead.</p>
+<p>This is the same idea as for measurable functions (<a href="../integration-theory/lecture-05.html#r-5-2">IT Definition 5.2</a>) in integration theory, where preimages of measurable sets are required to be measurable. There the structure on the sets is a <span class="math inline">\(\sigma\)</span>-algebra; here it is a topology instead.</p>
 <p>In Lemma 1.4 we have <span class="math inline">\(f = \|\cdot\| : V \to \mathbb R\)</span>, where <span class="math inline">\(V\)</span> carries the topology <span class="math inline">\(\mathcal O_d\)</span> induced by <span class="math inline">\(d(v, w) = \|v - w\|\)</span>, and <span class="math inline">\(\mathbb R\)</span> carries the standard topology <span class="math inline">\(\mathcal O_{\text{std}}\)</span> induced by the absolute value <span class="math inline">\(|\cdot|\)</span>. The second part of the lemma asserts that <span class="math display">\[\forall\, U \in \mathcal O_{\text{std}}: \quad \|\cdot\|^{-1}(U) \in \mathcal O_d.\]</span></p>
 </section>
 <section id="equivalence-of-norms" class="level2">
@@ -1828,6 +1840,7 @@ Figure&nbsp;1.3: An open set <span class="math inline">\(U\)</span>: every point
 <p>For every <span class="math inline">\(d \geq 1\)</span>, all norms on <span class="math inline">\(\mathbb R^d\)</span> are equivalent to each other.</p>
 </div>
 </div>
+<p>The same holds on <span class="math inline">\(\mathbb C^d\)</span>, since <span class="math inline">\(\mathbb C^d \cong \mathbb R^{2d}\)</span> as real vector spaces, via <span class="math display">\[(z_1, \ldots, z_d) \mapsto (\operatorname{Re} z_1, \operatorname{Im} z_1, \ldots, \operatorname{Re} z_d, \operatorname{Im} z_d).\]</span> A norm on <span class="math inline">\(\mathbb C^d\)</span> is in particular a norm on this real vector space, because homogeneity <span class="math inline">\(\|\lambda v\| = |\lambda|\, \|v\|\)</span> for all complex <span class="math inline">\(\lambda\)</span> includes all real <span class="math inline">\(\lambda\)</span>. So any two norms on <span class="math inline">\(\mathbb C^d\)</span> are norms on <span class="math inline">\(\mathbb R^{2d}\)</span>, and hence equivalent by Proposition 1.11.</p>
 <p>Since every finite-dimensional real (complex) vector space of dimension <span class="math inline">\(n\)</span> is isomorphic to <span class="math inline">\(\mathbb R^n\)</span> (<span class="math inline">\(\mathbb C^n\)</span>), see <a href="#r-1-12">Theorem 1.12</a>, any two norms on a finite-dimensional space induce the same topology. On infinite-dimensional spaces, different norms generally produce different topologies.</p>
 <div id="r-1-12" class="theorem-box callout callout-style-default callout-important no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -1940,7 +1953,7 @@ Figure&nbsp;1.4: Left: in a Hausdorff space, <span class="math inline">\(x\)</sp
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>For a measure space <span class="math inline">\((X, \mathcal B, \mu)\)</span>, let <span class="math inline">\(L^1_\mu(X)\)</span> be the space of measurable functions <span class="math inline">\(f : X \to \mathbb R\)</span> that are integrable with respect to <span class="math inline">\(\mu\)</span> (see <a href="../integration-theory/lecture-06.html">Lecture 6</a> of the integration theory notes). Here the elements are actual functions, not equivalence classes. The integral <span class="math display">\[\|f\|_1 = \int_X |f| \, d\mu\]</span> is a semi-norm on this space, but in general not a norm, since <span class="math inline">\(\|f\|_1 = 0\)</span> only forces <span class="math inline">\(f = 0\)</span> <span class="math inline">\(\mu\)</span>-a.e. Identifying functions that agree <span class="math inline">\(\mu\)</span>-a.e., via <span class="math inline">\(f \sim g \Leftrightarrow f = g\)</span> <span class="math inline">\(\mu\)</span>-a.e., turns it into a norm. This is the quotient construction of <a href="#r-1-19">Lemma 1.19</a> with <span class="math inline">\(W = V_0\)</span>, the functions that vanish a.e.</p>
+<p>For a measure space <span class="math inline">\((X, \mathcal B, \mu)\)</span>, let <span class="math inline">\(L^1_\mu(X)\)</span> be the space of measurable functions <span class="math inline">\(f : X \to \mathbb R\)</span> that are integrable with respect to <span class="math inline">\(\mu\)</span> (see <a href="../integration-theory/lecture-06.html">IT Lecture 6</a>). Here the elements are actual functions, not equivalence classes. The integral <span class="math display">\[\|f\|_1 = \int_X |f| \, d\mu\]</span> is a semi-norm on this space, but in general not a norm, since <span class="math inline">\(\|f\|_1 = 0\)</span> only forces <span class="math inline">\(f = 0\)</span> <span class="math inline">\(\mu\)</span>-a.e. Identifying functions that agree <span class="math inline">\(\mu\)</span>-a.e., via <span class="math inline">\(f \sim g \Leftrightarrow f = g\)</span> <span class="math inline">\(\mu\)</span>-a.e., turns it into a norm. This is the quotient construction of <a href="#r-1-19">Lemma 1.19</a> with <span class="math inline">\(W = V_0\)</span>, the functions that vanish a.e.</p>
 </div>
 </div>
 <div id="r-1-18" class="lemma-box callout callout-style-default callout-important no-icon callout-titled">

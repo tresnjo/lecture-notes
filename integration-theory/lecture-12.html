@@ -50,9 +50,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-190e1dbcc5994dac110a4145297751ee.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-65b7efa55603f2709c4087aac5a2b1a6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-190e1dbcc5994dac110a4145297751ee.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-c828d826322fc5ec5f8072d901a1c752.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-4a64e1742b019e6af72d78eaa8ea2118.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-c828d826322fc5ec5f8072d901a1c752.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -1677,7 +1677,7 @@ window.Quarto = {
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>First fundamental theorem of calculus: if <span class="math inline">\(f\)</span> is a continous function on <span class="math inline">\([a,b]\)</span>d <span class="math display">\[F(x) = \int_a^x f(t) dt\]</span> then <span class="math display">\[F'(x) = x \forall x.\]</span> Second fundamental theorem of calculus: If <span class="math inline">\(f\)</span> is a continuously differentiable function on <span class="math inline">\([a,b]\)</span> then <span class="math display">\[\int_a^b f'(x) dx = f(b) - f(a)\]</span></p>
+<p>First fundamental theorem of calculus: if <span class="math inline">\(f\)</span> is a continous function on <span class="math inline">\([a,b]\)</span> and <span class="math display">\[F(x) = \int_a^x f(t) dt\]</span> then <span class="math display">\[F'(x) = f(x) \quad \forall x.\]</span> Second fundamental theorem of calculus: If <span class="math inline">\(f\)</span> is a continuously differentiable function on <span class="math inline">\([a,b]\)</span> then <span class="math display">\[\int_a^b f'(x) dx = f(b) - f(a)\]</span></p>
 </div>
 </div>
 <p>The second statement can fail for functions that are differentiable almost everywhere. The Cantor ternary function has derivative <span class="math inline">\(0\)</span> almost everywhere, yet increases from <span class="math inline">\(0\)</span> to <span class="math inline">\(1\)</span>, so <span class="math inline">\(\int_0^1 F_C' \, dm = 0 \neq 1 = F_C(1) - F_C(0)\)</span> (see <a href="./lecture-15.html#r-15-6">Example 15.6</a>). The right condition turns out to be <em>absolute continuity</em> (<a href="./lecture-15.html#r-15-3">Definition 15.3</a>): loosely speaking, <span class="math inline">\(f\)</span> may not increase on sets of measure zero, which is exactly what the Cantor function does.</p>

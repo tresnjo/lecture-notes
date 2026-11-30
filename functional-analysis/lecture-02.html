@@ -50,9 +50,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-6b1cb3dabe498f88a5e087de248f66f6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-8e8c2a361cd118d3511a4c2c93556f82.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-6b1cb3dabe498f88a5e087de248f66f6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-b55601da78de6aa99bfb481e9b682956.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-fe578730f39f51e1e9cc9cc3aa7e5b75.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-b55601da78de6aa99bfb481e9b682956.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -1534,6 +1534,18 @@ window.Quarto = {
  <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">The Baire Category Theorem</span></span></a>
   </div>
 </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./lecture-08.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">The Open Mapping Theorem</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./lecture-09.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">The Closed Graph Theorem and Banach–Steinhaus</span></span></a>
+  </div>
+</li>
     </ul>
     </div>
 </nav>
@@ -1704,7 +1716,37 @@ Figure&nbsp;2.1: The truncations of <span class="math inline">\(\sqrt 2\)</span>
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Caution</span><strong>Example 2.7</strong> (Banach spaces).
+<span class="screen-reader-only">Caution</span><strong>Example 2.7</strong> (Complete subsets are exactly the closed ones). <a href="#ref-1">[1, Ex. 2.26(b)]</a>
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Let <span class="math inline">\((X, d)\)</span> be a complete metric space. Show that <span class="math inline">\(Y \subseteq X\)</span> is complete if and only if <span class="math inline">\(Y\)</span> is closed.</p>
+<div class="proof-box callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-8" class="callout-8-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>We first prove the forward direction. Start with a sequence <span class="math inline">\((y_n) \subseteq Y\)</span> which converges to some <span class="math inline">\(x \in X\)</span>, <span class="math inline">\(y_n \to x\)</span>. Being convergent in <span class="math inline">\(X\)</span>, it must also be Cauchy in <span class="math inline">\(X\)</span>, and by extension Cauchy in <span class="math inline">\(Y\)</span>, since <span class="math inline">\(y_n \in Y\)</span> for all <span class="math inline">\(n\)</span>. But <span class="math inline">\(Y\)</span> is complete by assumption, and thus it must also converge to some <span class="math inline">\(y \in Y\)</span>. Limits in a metric space are unique, so <span class="math inline">\(x = y \in Y\)</span>, and <span class="math inline">\(Y\)</span> is closed.</p>
+<p>To prove the reverse, start with <span class="math inline">\((y_n)\)</span> a Cauchy sequence in <span class="math inline">\(Y\)</span>. Since <span class="math inline">\(Y \subseteq X\)</span> and <span class="math inline">\(X\)</span> is complete, it converges to some <span class="math inline">\(x \in X\)</span>, and <span class="math inline">\(Y\)</span> being closed and <span class="math inline">\(y_n \in Y\)</span>, we must have <span class="math inline">\(x \in Y\)</span>. Thus every Cauchy sequence in <span class="math inline">\(Y\)</span> converges to a point in <span class="math inline">\(Y\)</span>, and <span class="math inline">\(Y\)</span> is complete.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div id="r-2-8" class="example-box callout callout-style-default callout-caution no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Caution</span><strong>Example 2.8</strong> (Banach spaces).
 </div>
 </div>
 <div class="callout-body-container callout-body">
@@ -1716,48 +1758,77 @@ Figure&nbsp;2.1: The truncations of <span class="math inline">\(\sqrt 2\)</span>
 </ol>
 </div>
 </div>
-</section>
-<section id="quotients" class="level3">
-<h3 class="anchored" data-anchor-id="quotients">Quotients</h3>
-<div id="r-2-8" class="lemma-box callout callout-style-default callout-important no-icon callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Important</span><strong>Lemma 2.8</strong> (Quotients of Banach spaces). <a href="#ref-1">[1, Lemma 2.29]</a>
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>If <span class="math inline">\((V, \|\cdot\|)\)</span> is a Banach space and <span class="math inline">\(W \subseteq V\)</span> is a closed subspace, then the quotient space <span class="math inline">\(V/W\)</span> with the quotient norm <span class="math display">\[\|v + W\|_{V/W} = \inf_{w \in W} \|v + w\|\]</span> of <a href="./lecture-01.html#r-1-19">Lemma 1.19</a> is a Banach space.</p>
-</div>
-</div>
-<p>The hypothesis that <span class="math inline">\(W\)</span> is closed cannot be dropped; see <a href="#r-2-17">Example 2.17</a>.</p>
-</section>
-</section>
-<section id="incomplete-spaces-and-completions" class="level2">
-<h2 class="anchored" data-anchor-id="incomplete-spaces-and-completions">Incomplete spaces and completions</h2>
-<p>Many natural normed spaces are not Banach spaces.</p>
 <div id="r-2-9" class="example-box callout callout-style-default callout-caution no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Caution</span><strong>Example 2.9</strong> (Polynomials are not complete).
+<span class="screen-reader-only">Caution</span><strong>Example 2.9</strong> (<span class="math inline">\(C^1\)</span> with the supremum norm is not Banach).
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Show that <span class="math inline">\(C^1[0,1]\)</span> under the supremum norm <span class="math inline">\(\|\cdot\|_\infty\)</span>, instead of the norm <span class="math inline">\(\|\cdot\|_{C^1}\)</span> of <a href="#r-2-8">Example 2.8</a>, is not a Banach space.</p>
+<div class="proof-box callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-11-contents" aria-controls="callout-11" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-11" class="callout-11-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Take <span class="math inline">\(f_n(x) = \sqrt{(x - \frac12)^2 + \frac1n}\)</span>, which lies in <span class="math inline">\(C^1[0,1]\)</span>. It converges uniformly to <span class="math inline">\(f(x) = |x - \frac12|\)</span>, since <span class="math display">\[0 \leq f_n(x) - f(x) = \frac{1/n}{f_n(x) + f(x)} \leq \frac{1/n}{1/\sqrt n} = \frac{1}{\sqrt n},\]</span> so <span class="math inline">\((f_n)\)</span> is Cauchy in <span class="math inline">\(\|\cdot\|_\infty\)</span>. But <span class="math inline">\(f \notin C^1[0,1]\)</span>, as it is not differentiable at <span class="math inline">\(x = \frac12\)</span>.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="quotients" class="level3">
+<h3 class="anchored" data-anchor-id="quotients">Quotients</h3>
+<div id="r-2-10" class="lemma-box callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span><strong>Lemma 2.10</strong> (Quotients of Banach spaces). <a href="#ref-1">[1, Lemma 2.29]</a>
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>If <span class="math inline">\((V, \|\cdot\|)\)</span> is a Banach space and <span class="math inline">\(W \subseteq V\)</span> is a closed subspace, then the quotient space <span class="math inline">\(V/W\)</span> with the quotient norm <span class="math display">\[\|v + W\|_{V/W} = \inf_{w \in W} \|v + w\|\]</span> of <a href="./lecture-01.html#r-1-19">Lemma 1.19</a> is a Banach space.</p>
+</div>
+</div>
+<p>The hypothesis that <span class="math inline">\(W\)</span> is closed cannot be dropped; see <a href="#r-2-19">Example 2.19</a>.</p>
+</section>
+</section>
+<section id="incomplete-spaces-and-completions" class="level2">
+<h2 class="anchored" data-anchor-id="incomplete-spaces-and-completions">Incomplete spaces and completions</h2>
+<p>Many natural normed spaces are not Banach spaces.</p>
+<div id="r-2-11" class="example-box callout callout-style-default callout-caution no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Caution</span><strong>Example 2.11</strong> (Polynomials are not complete).
 </div>
 </div>
 <div class="callout-body-container callout-body">
 <p>Let <span class="math inline">\(\mathbb R[x]\)</span> be the space of real polynomials, viewed as functions on <span class="math inline">\([0,1]\)</span> with <span class="math inline">\(\|p\|_\infty = \sup_{x \in [0,1]} |p(x)|\)</span>. The Taylor polynomials <span class="math display">\[p_n(x) = \sum_{k=0}^n \frac{x^k}{k!}\]</span> form a Cauchy sequence, since the Taylor series of <span class="math inline">\(e^x\)</span> converges uniformly on <span class="math inline">\([0,1]\)</span>: <span class="math display">\[\|p_m - p_n\|_\infty = \sup_{x \in [0,1]} \Bigl|\sum_{k=n+1}^m \frac{x^k}{k!}\Bigr| \leq \sum_{k=n+1}^\infty \frac{1}{k!} \to 0.\]</span> Their uniform limit is <span class="math inline">\(e^x\)</span>, which is not a polynomial (it has infinitely many non-zero Taylor coefficients). The limit escapes <span class="math inline">\(\mathbb R[x]\)</span>, so the space is not complete.</p>
 </div>
 </div>
-<div id="r-2-10" class="definition-box callout callout-style-default callout-note no-icon callout-titled">
+<div id="r-2-12" class="definition-box callout callout-style-default callout-note no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span><strong>Definition 2.10</strong> (Hamel basis). <a href="#ref-2">[2]</a>
+<span class="screen-reader-only">Note</span><strong>Definition 2.12</strong> (Hamel basis). <a href="#ref-2">[2]</a>
 </div>
 </div>
 <div class="callout-body-container callout-body">
@@ -1770,45 +1841,45 @@ Figure&nbsp;2.1: The truncations of <span class="math inline">\(\sqrt 2\)</span>
 </div>
 </div>
 <p>This is the notion of basis from linear algebra, used for instance in <a href="./lecture-01.html#r-1-12">Theorem 1.12</a>. The emphasis is on <em>finite</em>: no limits are involved, so the definition makes sense without any norm.</p>
-<div id="r-2-11" class="remark-box callout callout-style-default callout-tip no-icon callout-titled">
+<div id="r-2-13" class="remark-box callout callout-style-default callout-tip no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span><strong>Remark 2.11</strong> (Hamel bases and completeness).
+<span class="screen-reader-only">Tip</span><strong>Remark 2.13</strong> (Hamel bases and completeness).
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>The polynomials have the countable Hamel basis <span class="math inline">\(\{1, x, x^2, \dots\}\)</span>, since every polynomial is a finite linear combination of monomials. This is no coincidence. An infinite-dimensional Banach space never has a countable Hamel basis, a consequence of the Baire category theorem that we return to later. So <em>no</em> norm can make <span class="math inline">\(\mathbb R[x]\)</span> complete, and the failure in <a href="#r-2-9">Example 2.9</a> is unavoidable. In infinite-dimensional Banach spaces one therefore works with other notions of basis, in which infinite sums <span class="math inline">\(\sum_k v_k e_k\)</span> converging in norm are allowed.</p>
+<p>The polynomials have the countable Hamel basis <span class="math inline">\(\{1, x, x^2, \dots\}\)</span>, since every polynomial is a finite linear combination of monomials. This is no coincidence. An infinite-dimensional Banach space never has a countable Hamel basis, a consequence of the Baire category theorem that we return to later. So <em>no</em> norm can make <span class="math inline">\(\mathbb R[x]\)</span> complete, and the failure in <a href="#r-2-11">Example 2.11</a> is unavoidable. In infinite-dimensional Banach spaces one therefore works with other notions of basis, in which infinite sums <span class="math inline">\(\sum_k v_k e_k\)</span> converging in norm are allowed.</p>
 </div>
 </div>
-<div id="r-2-12" class="definition-box callout callout-style-default callout-note no-icon callout-titled">
+<div id="r-2-14" class="definition-box callout callout-style-default callout-note no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span><strong>Definition 2.12</strong> (Schauder basis). <a href="#ref-2">[2]</a>
+<span class="screen-reader-only">Note</span><strong>Definition 2.14</strong> (Schauder basis). <a href="#ref-2">[2]</a>
 </div>
 </div>
 <div class="callout-body-container callout-body">
 <p>Let <span class="math inline">\(V\)</span> be a normed space. A subset <span class="math inline">\(S \subseteq V\)</span> is a <em>Schauder basis</em> if</p>
 <ol type="1">
-<li>every <em>finite</em> subset <span class="math inline">\(\{e_1, \dots, e_n\} \subseteq S\)</span> is linearly independent, as for a Hamel basis (<a href="#r-2-10">Definition 2.10</a>); and</li>
+<li>every <em>finite</em> subset <span class="math inline">\(\{e_1, \dots, e_n\} \subseteq S\)</span> is linearly independent, as for a Hamel basis (<a href="#r-2-12">Definition 2.12</a>); and</li>
 <li>for every <span class="math inline">\(v \in V\)</span> there are a countable subset <span class="math inline">\(\{e_1, e_2, \dots\} \subseteq S\)</span> and scalars <span class="math inline">\(v_1, v_2, \dots\)</span> such that <span class="math display">\[v = \sum_{i=1}^d v_i e_i \quad \text{if } |S| = d &lt; \infty, \qquad v = \sum_{i=1}^\infty v_i e_i \quad \text{otherwise},\]</span> where the infinite sum converges in norm: <span class="math inline">\(\bigl\|v - \sum_{i=1}^N v_i e_i\bigr\| \to 0\)</span> as <span class="math inline">\(N \to \infty\)</span>.</li>
 </ol>
 </div>
 </div>
 <p>The difference from a Hamel basis is in condition 2: infinite sums are now allowed, and they only make sense because the norm lets us talk about convergence. In finite dimensions the two notions agree.</p>
 <p>An incomplete space can always be enlarged to a complete one.</p>
-<div id="r-2-13" class="theorem-box callout callout-style-default callout-important no-icon callout-titled">
+<div id="r-2-15" class="theorem-box callout callout-style-default callout-important no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Important</span><strong>Theorem 2.13</strong> (Existence of a completion). <a href="#ref-1">[1, Thm. 2.32]</a>
+<span class="screen-reader-only">Important</span><strong>Theorem 2.15</strong> (Existence of a completion). <a href="#ref-1">[1, Thm. 2.32]</a>
 </div>
 </div>
 <div class="callout-body-container callout-body">
@@ -1816,13 +1887,13 @@ Figure&nbsp;2.1: The truncations of <span class="math inline">\(\sqrt 2\)</span>
 </div>
 </div>
 <p>Recall that <span class="math inline">\(V \subseteq B\)</span> is <em>dense</em> if every point of <span class="math inline">\(B\)</span> can be approximated arbitrarily well by points of <span class="math inline">\(V\)</span>, as <span class="math inline">\(\mathbb Q \subseteq \mathbb R\)</span>. The completion is <em>unique up to isometric isomorphism</em>: if <span class="math inline">\(B\)</span> and <span class="math inline">\(B'\)</span> are two completions of <span class="math inline">\(V\)</span>, the identity on <span class="math inline">\(V\)</span> extends to a linear bijection <span class="math inline">\(B \to B'\)</span> that preserves the norm. This is because every point of <span class="math inline">\(B\)</span> is a limit of a Cauchy sequence in <span class="math inline">\(V\)</span>, and that sequence also converges in <span class="math inline">\(B'\)</span>.</p>
-<div id="r-2-14" class="example-box callout callout-style-default callout-caution no-icon callout-titled">
+<div id="r-2-16" class="example-box callout callout-style-default callout-caution no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Caution</span><strong>Example 2.14</strong> (Completing the compactly supported functions).
+<span class="screen-reader-only">Caution</span><strong>Example 2.16</strong> (Completing the compactly supported functions).
 </div>
 </div>
 <div class="callout-body-container callout-body">
@@ -1846,21 +1917,21 @@ Figure&nbsp;2.2: The function <span class="math inline">\(e^{-|x|}\)</span> (das
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span><strong>Remark 2.15</strong> (Dense in what?).
+<span class="screen-reader-only">Tip</span><strong>Remark 2.17</strong> (Dense in what?).
 </div>
 </div>
 <div class="callout-body-container callout-body">
 <p><span class="math inline">\(C_c(\mathbb R)\)</span> is also a subspace of the Banach space <span class="math inline">\(C_b(\mathbb R)\)</span>, but it is <em>not dense</em> there: for the constant function <span class="math inline">\(1\)</span> and any <span class="math inline">\(g \in C_c(\mathbb R)\)</span>, <span class="math inline">\(\|1 - g\|_\infty \geq 1\)</span>, since <span class="math inline">\(g = 0\)</span> outside a compact set. The closure of <span class="math inline">\(C_c(\mathbb R)\)</span> in <span class="math inline">\(C_b(\mathbb R)\)</span> is exactly <span class="math inline">\(C_0(\mathbb R)\)</span>. Which space we complete <em>into</em> does not matter: by the uniqueness above, the completion is always <span class="math inline">\(C_0(\mathbb R)\)</span>.</p>
 </div>
 </div>
-<p>The polynomials of <a href="#r-2-9">Example 2.9</a> are completed in the same way, by a classical theorem.</p>
-<div id="r-2-16" class="theorem-box callout callout-style-default callout-important no-icon callout-titled">
+<p>The polynomials of <a href="#r-2-11">Example 2.11</a> are completed in the same way, by a classical theorem.</p>
+<div id="r-2-18" class="theorem-box callout callout-style-default callout-important no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Important</span><strong>Theorem 2.16</strong> (Weierstrass approximation theorem).
+<span class="screen-reader-only">Important</span><strong>Theorem 2.18</strong> (Weierstrass approximation theorem).
 </div>
 </div>
 <div class="callout-body-container callout-body">
@@ -1868,30 +1939,30 @@ Figure&nbsp;2.2: The function <span class="math inline">\(e^{-|x|}\)</span> (das
 </div>
 </div>
 <p>So the polynomials are dense in <span class="math inline">\(C([a, b])\)</span>, and the completion of <span class="math inline">\((\mathbb R[x], \|\cdot\|_\infty)\)</span> on <span class="math inline">\([0,1]\)</span> is <span class="math inline">\(C([0,1])\)</span>.</p>
-<div id="r-2-17" class="example-box callout callout-style-default callout-caution no-icon callout-titled">
+<div id="r-2-19" class="example-box callout callout-style-default callout-caution no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Caution</span><strong>Example 2.17</strong> (A quotient by a non-closed subspace).
+<span class="screen-reader-only">Caution</span><strong>Example 2.19</strong> (A quotient by a non-closed subspace).
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Take <span class="math inline">\(V = C([0,1])\)</span> with <span class="math inline">\(\|\cdot\|_\infty\)</span>, a Banach space by <a href="#r-2-4">Example 2.4</a>, and <span class="math inline">\(W = \mathbb R[x]\)</span>, the polynomials on <span class="math inline">\([0,1]\)</span>. By <a href="#r-2-9">Example 2.9</a>, <span class="math inline">\(W\)</span> is a subspace that is <em>not closed</em>. By the Weierstrass theorem it is even dense, so for every <span class="math inline">\(v \in V\)</span>, <span class="math display">\[\|v + W\|_{V/W} = \inf_{w \in W} \|v + w\|_\infty = 0.\]</span> In particular <span class="math inline">\(e^x + W \neq 0 + W\)</span> as cosets, yet <span class="math inline">\(\|e^x + W\|_{V/W} = 0\)</span>. The quotient “norm” vanishes identically: it is only a semi-norm, and the conclusion of <a href="#r-2-8">Lemma 2.8</a> fails.</p>
+<p>Take <span class="math inline">\(V = C([0,1])\)</span> with <span class="math inline">\(\|\cdot\|_\infty\)</span>, a Banach space by <a href="#r-2-4">Example 2.4</a>, and <span class="math inline">\(W = \mathbb R[x]\)</span>, the polynomials on <span class="math inline">\([0,1]\)</span>. By <a href="#r-2-11">Example 2.11</a>, <span class="math inline">\(W\)</span> is a subspace that is <em>not closed</em>. By the Weierstrass theorem it is even dense, so for every <span class="math inline">\(v \in V\)</span>, <span class="math display">\[\|v + W\|_{V/W} = \inf_{w \in W} \|v + w\|_\infty = 0.\]</span> In particular <span class="math inline">\(e^x + W \neq 0 + W\)</span> as cosets, yet <span class="math inline">\(\|e^x + W\|_{V/W} = 0\)</span>. The quotient “norm” vanishes identically: it is only a semi-norm, and the conclusion of <a href="#r-2-10">Lemma 2.10</a> fails.</p>
 </div>
 </div>
 </section>
 <section id="non-compactness-of-the-unit-ball" class="level2">
 <h2 class="anchored" data-anchor-id="non-compactness-of-the-unit-ball">Non-compactness of the unit ball</h2>
 <p>In finite dimensions, closed and bounded sets are compact.</p>
-<div id="r-2-18" class="theorem-box callout callout-style-default callout-important no-icon callout-titled">
+<div id="r-2-20" class="theorem-box callout callout-style-default callout-important no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Important</span><strong>Theorem 2.18</strong> (Heine–Borel in finite dimensions).
+<span class="screen-reader-only">Important</span><strong>Theorem 2.20</strong> (Heine–Borel in finite dimensions).
 </div>
 </div>
 <div class="callout-body-container callout-body">
@@ -1899,13 +1970,13 @@ Figure&nbsp;2.2: The function <span class="math inline">\(e^{-|x|}\)</span> (das
 </div>
 </div>
 <p>This holds for every norm on <span class="math inline">\(V\)</span>: all norms on a finite-dimensional space are equivalent (<a href="./lecture-01.html#r-1-11">Proposition 1.11</a>), so they induce the same topology as the Euclidean norm, for which the theorem is the classical Heine–Borel theorem. In particular, the closed unit ball of a finite-dimensional normed space is compact. This fails in every infinite-dimensional space.</p>
-<div id="r-2-19" class="proposition-box callout callout-style-default callout-important no-icon callout-titled">
+<div id="r-2-21" class="proposition-box callout callout-style-default callout-important no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Important</span><strong>Proposition 2.19</strong> (Non-compactness of the unit ball). <a href="#ref-1">[1, Prop. 2.35]</a>
+<span class="screen-reader-only">Important</span><strong>Proposition 2.21</strong> (Non-compactness of the unit ball). <a href="#ref-1">[1, Prop. 2.35]</a>
 </div>
 </div>
 <div class="callout-body-container callout-body">

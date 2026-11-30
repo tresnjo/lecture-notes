@@ -6,7 +6,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="dcterms.date" content="2026-11-29">
+<meta name="dcterms.date" content="2026-11-30">
 
 <title>Functional Analysis</title>
 <style>
@@ -50,9 +50,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-6b1cb3dabe498f88a5e087de248f66f6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-8e8c2a361cd118d3511a4c2c93556f82.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-6b1cb3dabe498f88a5e087de248f66f6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-b55601da78de6aa99bfb481e9b682956.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-fe578730f39f51e1e9cc9cc3aa7e5b75.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-b55601da78de6aa99bfb481e9b682956.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -1534,6 +1534,18 @@ window.Quarto = {
  <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">The Baire Category Theorem</span></span></a>
   </div>
 </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./lecture-08.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">The Open Mapping Theorem</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./lecture-09.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">The Closed Graph Theorem and Banach–Steinhaus</span></span></a>
+  </div>
+</li>
     </ul>
     </div>
 </nav>
@@ -1547,6 +1559,7 @@ window.Quarto = {
   <li><a href="#preface" id="toc-preface" class="nav-link active" data-scroll-target="#preface">Preface</a>
   <ul class="collapse">
   <li><a href="#lectures" id="toc-lectures" class="nav-link" data-scroll-target="#lectures">Lectures</a></li>
+  <li><a href="#flashcards" id="toc-flashcards" class="nav-link" data-scroll-target="#flashcards">Flashcards</a></li>
   <li><a href="#notation" id="toc-notation" class="nav-link" data-scroll-target="#notation">Notation</a></li>
   <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
   </ul></li>
@@ -1571,7 +1584,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Last edited</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">November 29, 2026</p>
+      <p class="date">November 30, 2026</p>
     </div>
   </div>
   
@@ -1594,6 +1607,7 @@ window.Quarto = {
 </div>
 <p>Functional analysis extends linear algebra and calculus to infinite-dimensional vector spaces.</p>
 <p>These are notes from the course <strong>Functional Analysis</strong>. They are based on the book <strong><em>Functional Analysis, Spectral Theory, and Applications</em></strong> by Manfred Einsiedler and Thomas Ward <a href="#ref-1">[1]</a>. The notes build on measure and integration theory, and link back to my <a href="../integration-theory/index.html">Integration Theory notes</a> where needed.</p>
+<p>Links into my other notes carry a short prefix: <strong>IT</strong> (<a href="../integration-theory/index.html">Integration Theory</a>), <strong>FA</strong> (<a href="../functional-analysis/index.html">Functional Analysis</a>), <strong>NT</strong> (<a href="../noethers-wonderful-theorem/index.html">Noether’s Wonderful Theorem</a>) and <strong>GC</strong> (<a href="../gravitation-and-cosmology/index.html">Gravitation and Cosmology</a>).</p>
 <section id="lectures" class="level2">
 <h2 class="anchored" data-anchor-id="lectures">Lectures</h2>
 <dl>
@@ -1611,7 +1625,7 @@ Compact metric spaces and separability · The Arzelà–Ascoli theorem · Algebr
 </dd>
 <dt><strong>Lecture 4 — Bounded Linear Maps and Dual Spaces</strong></dt>
 <dd>
-The operator norm · Continuity and boundedness · Dual spaces and the dual of <span class="math inline">\(L^p\)</span> · <span class="math inline">\(B(V, W)\)</span> is Banach
+The operator norm · Continuity and boundedness · Dual spaces and the dual of <span class="math inline">\(L^p\)</span> · <span class="math inline">\(B(V, W)\)</span> is Banach · Differentiation is unbounded
 </dd>
 <dt><strong>Lecture 5 — Inner Product Spaces and Hilbert Spaces</strong></dt>
 <dd>
@@ -1625,8 +1639,35 @@ Unitary operators and the Fourier transform · Riesz–Fischer · Geometric char
 <dd>
 Interior, closure, exterior and boundary · Baire spaces · <span class="math inline">\(\mathbb Q\)</span> is not a Baire space · The Baire category theorem · Nowhere dense and meagre sets
 </dd>
+<dt><strong>Lecture 8 — The Open Mapping Theorem</strong></dt>
+<dd>
+Meagre sets in Baire spaces · Complete spaces without isolated points are uncountable · The open mapping theorem · The bounded inverse theorem · The Volterra operator
+</dd>
+<dt><strong>Lecture 9 — The Closed Graph Theorem and Banach–Steinhaus</strong></dt>
+<dd>
+The closed graph theorem · The graph of differentiation is closed · The uniform boundedness principle · Strong convergence
+</dd>
 </dl>
 <p>More lectures will be added as the course goes on.</p>
+</section>
+<section id="flashcards" class="level2">
+<h2 class="anchored" data-anchor-id="flashcards">Flashcards</h2>
+<p>Every definition, theorem, proposition, lemma, corollary, example and remark in these notes can be downloaded as an <a href="https://apps.ankiweb.net">Anki</a> deck, with one subdeck per lecture. Choose what to include, download the file and open it in Anki. Downloading again later updates the cards you already have and keeps your review history.</p>
+<style>
+#anki-builder { border: 1px solid var(--bs-border-color, #d8cfbd); border-radius: 6px; padding: 0.9rem 1.1rem; margin: 0.5rem 0 1.5rem; }
+#anki-builder .anki-head { font-weight: 600; margin: 0.6rem 0 0.3rem; display: flex; gap: 0.5rem; align-items: center; }
+#anki-builder .anki-head:first-child { margin-top: 0; }
+#anki-builder .anki-row { display: flex; flex-wrap: wrap; gap: 0.25rem 1.1rem; }
+#anki-builder .anki-lectures { display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: 0.15rem 1.1rem; }
+#anki-builder .anki-check { display: flex; gap: 0.35rem; align-items: baseline; cursor: pointer; margin: 0; }
+#anki-builder .anki-count { color: var(--bs-secondary-color, #888); font-size: 0.85em; }
+#anki-builder .anki-small { font-size: 0.8rem; padding: 0 0.5rem; border: 1px solid var(--bs-border-color, #ccc); }
+#anki-builder .anki-foot { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; margin-top: 0.9rem; }
+#anki-builder .anki-download { border: 1px solid currentColor; font-weight: 600; }
+#anki-builder .anki-status { color: var(--bs-secondary-color, #888); font-size: 0.9em; }
+</style>
+<div id="anki-builder"></div>
+<script src="anki-builder.js"></script>
 </section>
 <section id="notation" class="level2">
 <h2 class="anchored" data-anchor-id="notation">Notation</h2>
@@ -1773,6 +1814,34 @@ Interior, closure, exterior and boundary · Baire spaces · <span class="math in
 <tr class="odd">
 <td><span class="math inline">\(G_\delta\)</span>, <span class="math inline">\(\ F_\sigma\)</span></td>
 <td>Countable intersection of open sets, countable union of closed sets</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(B_\varepsilon^X\)</span></td>
+<td>Open ball of radius <span class="math inline">\(\varepsilon\)</span> around <span class="math inline">\(0\)</span> in <span class="math inline">\(X\)</span></td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(x + A\)</span>, <span class="math inline">\(\ A - A\)</span>, <span class="math inline">\(\ nA\)</span></td>
+<td>Translate, difference set <span class="math inline">\(\{a - a' : a, a' \in A\}\)</span>, and dilate of <span class="math inline">\(A\)</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(V\)</span></td>
+<td>Volterra operator, <span class="math inline">\(V(f)(x) = \int_0^x f(t)\, dt\)</span></td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(\lVert (x, y)\rVert = \lVert x\rVert + \lVert y\rVert\)</span></td>
+<td>Norm on <span class="math inline">\(X \times Y\)</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(G_T\)</span></td>
+<td>Graph <span class="math inline">\(\{(x, T(x)) : x \in X\}\)</span> of <span class="math inline">\(T\)</span></td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(D(f) = f'\)</span></td>
+<td>Differentiation operator</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(T_n \to T\)</span> strongly</td>
+<td><span class="math inline">\(T_n(x) \to T(x)\)</span> for every <span class="math inline">\(x\)</span></td>
 </tr>
 </tbody>
 </table>

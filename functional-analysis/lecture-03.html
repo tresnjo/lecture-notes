@@ -50,9 +50,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-6b1cb3dabe498f88a5e087de248f66f6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-8e8c2a361cd118d3511a4c2c93556f82.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-6b1cb3dabe498f88a5e087de248f66f6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-b55601da78de6aa99bfb481e9b682956.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-fe578730f39f51e1e9cc9cc3aa7e5b75.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-b55601da78de6aa99bfb481e9b682956.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -1534,6 +1534,18 @@ window.Quarto = {
  <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">The Baire Category Theorem</span></span></a>
   </div>
 </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./lecture-08.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">The Open Mapping Theorem</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./lecture-09.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">The Closed Graph Theorem and Banach–Steinhaus</span></span></a>
+  </div>
+</li>
     </ul>
     </div>
 </nav>
@@ -1588,7 +1600,7 @@ window.Quarto = {
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Let <span class="math inline">\(B\)</span> be an infinite-dimensional Banach space with norm <span class="math inline">\(\|\cdot\|\)</span>, and choose a Hamel basis <span class="math inline">\((e_j)_{j \in J}\)</span> of <span class="math inline">\(B\)</span> (<a href="./lecture-02.html#r-2-10">Definition 2.10</a>). Every <span class="math inline">\(x \in B\)</span> is then uniquely a finite sum <span class="math inline">\(x = \sum_j x_j e_j\)</span> with scalars <span class="math inline">\(x_j\)</span>.</p>
+<p>Let <span class="math inline">\(B\)</span> be an infinite-dimensional Banach space with norm <span class="math inline">\(\|\cdot\|\)</span>, and choose a Hamel basis <span class="math inline">\((e_j)_{j \in J}\)</span> of <span class="math inline">\(B\)</span> (<a href="./lecture-02.html#r-2-12">Definition 2.12</a>). Every <span class="math inline">\(x \in B\)</span> is then uniquely a finite sum <span class="math inline">\(x = \sum_j x_j e_j\)</span> with scalars <span class="math inline">\(x_j\)</span>.</p>
 <p>Since <span class="math inline">\(J\)</span> is infinite, pick a sequence of distinct indices <span class="math inline">\(j_1, j_2, \dots\)</span> in <span class="math inline">\(J\)</span>, and set <span class="math inline">\(\lambda_{j_k} = k\)</span> and <span class="math inline">\(\lambda_j = 1\)</span> for all other <span class="math inline">\(j\)</span>. So <span class="math inline">\(\lambda_j \geq 1\)</span> for all <span class="math inline">\(j\)</span>, and the <span class="math inline">\(\lambda_j\)</span> are unbounded. Define the linear map <span class="math display">\[\varphi : B \to B, \qquad \varphi\Bigl(\sum_j x_j e_j\Bigr) = \sum_j \lambda_j x_j e_j .\]</span> It is a bijection, with inverse obtained by dividing by <span class="math inline">\(\lambda_j\)</span>, so <span class="math display">\[\|x\|' := \|\varphi(x)\|\]</span> is a norm on <span class="math inline">\(B\)</span>.</p>
 <ul>
 <li><span class="math inline">\((B, \|\cdot\|')\)</span> is complete: by construction, <span class="math inline">\(\varphi : (B, \|\cdot\|') \to (B, \|\cdot\|)\)</span> is a linear bijection that preserves norms, so Cauchy sequences and limits correspond under <span class="math inline">\(\varphi\)</span>.</li>
@@ -1596,7 +1608,7 @@ window.Quarto = {
 </ul>
 </div>
 </div>
-<p>The example is not constructive, since a Hamel basis of an infinite-dimensional Banach space cannot be written down (compare <a href="./lecture-02.html#r-2-11">Remark 2.11</a>).</p>
+<p>The example is not constructive, since a Hamel basis of an infinite-dimensional Banach space cannot be written down (compare <a href="./lecture-02.html#r-2-13">Remark 2.13</a>).</p>
 </section>
 <section id="compactness-in-metric-spaces" class="level2">
 <h2 class="anchored" data-anchor-id="compactness-in-metric-spaces">Compactness in metric spaces</h2>
@@ -1655,7 +1667,7 @@ window.Quarto = {
 <div class="callout-body-container callout-body">
 <ul>
 <li><span class="math inline">\(([0,1], |\cdot|)\)</span> is compact by Heine–Borel, and the rationals <span class="math inline">\(\mathbb Q \cap [0,1]\)</span> are a countable dense subset.</li>
-<li><span class="math inline">\((C([0,1]), \|\cdot\|_\infty)\)</span> is <em>not</em> compact (its unit ball is not even compact, by <a href="./lecture-02.html#r-2-19">Proposition 2.19</a>), but it is still separable: the polynomials with rational coefficients are countable, and they are dense by the <a href="./lecture-02.html#r-2-16">Weierstrass approximation theorem</a>.</li>
+<li><span class="math inline">\((C([0,1]), \|\cdot\|_\infty)\)</span> is <em>not</em> compact (its unit ball is not even compact, by <a href="./lecture-02.html#r-2-21">Proposition 2.21</a>), but it is still separable: the polynomials with rational coefficients are countable, and they are dense by the <a href="./lecture-02.html#r-2-18">Weierstrass approximation theorem</a>.</li>
 </ul>
 </div>
 </div>
@@ -1663,7 +1675,7 @@ window.Quarto = {
 </section>
 <section id="the-arzelàascoli-theorem" class="level2">
 <h2 class="anchored" data-anchor-id="the-arzelàascoli-theorem">The Arzelà–Ascoli theorem</h2>
-<p>Which subsets of <span class="math inline">\(C(X)\)</span> are compact? By <a href="./lecture-02.html#r-2-19">Proposition 2.19</a>, closed and bounded is not enough. The answer needs one more condition, uniform control over how fast the functions vary.</p>
+<p>Which subsets of <span class="math inline">\(C(X)\)</span> are compact? By <a href="./lecture-02.html#r-2-21">Proposition 2.21</a>, closed and bounded is not enough. The answer needs one more condition, uniform control over how fast the functions vary.</p>
 <p>We write <span class="math inline">\(\overline A\)</span> for the <em>closure</em> of a set <span class="math inline">\(A\)</span>, the smallest closed set containing <span class="math inline">\(A\)</span>, and call <span class="math inline">\(A\)</span> <em>relatively compact</em> if <span class="math inline">\(\overline A\)</span> is compact.</p>
 <div id="r-3-5" class="theorem-box callout callout-style-default callout-important no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -1755,7 +1767,7 @@ Figure&nbsp;3.1: The functions <span class="math inline">\(x^n\)</span> are boun
 </section>
 <section id="the-stoneweierstrass-theorem" class="level2">
 <h2 class="anchored" data-anchor-id="the-stoneweierstrass-theorem">The Stone–Weierstrass theorem</h2>
-<p>The Weierstrass approximation theorem (<a href="./lecture-02.html#r-2-16">Theorem 2.16</a>) says that polynomials are dense in <span class="math inline">\(C([a,b])\)</span>. Its far-reaching generalisation replaces polynomials by any algebra of functions that can tell points apart.</p>
+<p>The Weierstrass approximation theorem (<a href="./lecture-02.html#r-2-18">Theorem 2.18</a>) says that polynomials are dense in <span class="math inline">\(C([a,b])\)</span>. Its far-reaching generalisation replaces polynomials by any algebra of functions that can tell points apart.</p>
 <div id="r-3-8" class="definition-box callout callout-style-default callout-note no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">

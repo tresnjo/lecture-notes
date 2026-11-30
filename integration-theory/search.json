@@ -4,7 +4,7 @@
     "href": "index.html",
     "title": "Integration Theory",
     "section": "",
-    "text": "Preface\nThese are my own notes from the course TMV101 / MMA110 Integration Theory, taught by Jeffrey Steif at Gothenburg University in autumn 2026, and they are heavily based on his lecture notes. They cover measure theory, the Lebesgue integral, convergence theorems, and their applications.",
+    "text": "Preface\nThese are my own notes from the course TMV101 / MMA110 Integration Theory, taught by Jeffrey Steif at Gothenburg University in autumn 2026, and they are heavily based on his lecture notes. They cover measure theory, the Lebesgue integral, convergence theorems, and their applications.\nLinks into my other notes carry a short prefix: IT (Integration Theory), FA (Functional Analysis), NT (Noether’s Wonderful Theorem) and GC (Gravitation and Cosmology).",
     "crumbs": [
       "Preface"
     ]
@@ -15,6 +15,16 @@
     "title": "Integration Theory",
     "section": "Course outline",
     "text": "Course outline\nThe notes are organized into three parts:\n\nPart I — Measure Theory (Lectures 1–4)\n\nσ-algebras and the Borel algebra · Carathéodory’s extension theorem · Uniqueness of Lebesgue measure · Premeasures and distribution functions · The Cantor set\n\nPart II — Integration (Lectures 5–9)\n\nMeasurable functions and simple function approximation · The Lebesgue integral · Monotone and Dominated Convergence Theorems · Fatou’s Lemma · Product measures and Fubini–Tonelli · Laws of Large Numbers\n\nPart III — Signed Measures and Differentiation (Lectures 10–15)\n\nSigned measures and Radon–Nikodym · Hardy–Littlewood maximal function · Lebesgue differentiation theorem · Functions of bounded variation · The Fundamental Theorem of Calculus for the Lebesgue integral",
+    "crumbs": [
+      "Preface"
+    ]
+  },
+  {
+    "objectID": "index.html#flashcards",
+    "href": "index.html#flashcards",
+    "title": "Integration Theory",
+    "section": "Flashcards",
+    "text": "Flashcards\nEvery definition, theorem, proposition, lemma, corollary, example and remark in these notes can be downloaded as an Anki deck, with one subdeck per lecture. Choose what to include, download the file and open it in Anki. Downloading again later updates the cards you already have and keeps your review history.",
     "crumbs": [
       "Preface"
     ]
@@ -716,7 +726,7 @@
     "href": "lecture-12.html#the-fundamental-theorem-of-calculus-revisited",
     "title": "12  The 3× Covering Lemma",
     "section": "",
-    "text": "ImportantTheorem 12.1 (Simple theorem).\n\n\n\nLet \\(f: [0,1] \\rightarrow \\mathbb R\\) be monotone, then for a.e. \\(x\\), \\(f\\) is differentiable with a finite derivative.\n\n\n\n\n\n\n\n\nImportantTheorem 12.2 (The fundamental theorem of calculus).\n\n\n\nFirst fundamental theorem of calculus: if \\(f\\) is a continous function on \\([a,b]\\)d \\[F(x) = \\int_a^x f(t) dt\\] then \\[F'(x) = x \\forall x.\\] Second fundamental theorem of calculus: If \\(f\\) is a continuously differentiable function on \\([a,b]\\) then \\[\\int_a^b f'(x) dx = f(b) - f(a)\\]",
+    "text": "ImportantTheorem 12.1 (Simple theorem).\n\n\n\nLet \\(f: [0,1] \\rightarrow \\mathbb R\\) be monotone, then for a.e. \\(x\\), \\(f\\) is differentiable with a finite derivative.\n\n\n\n\n\n\n\n\nImportantTheorem 12.2 (The fundamental theorem of calculus).\n\n\n\nFirst fundamental theorem of calculus: if \\(f\\) is a continous function on \\([a,b]\\) and \\[F(x) = \\int_a^x f(t) dt\\] then \\[F'(x) = f(x) \\quad \\forall x.\\] Second fundamental theorem of calculus: If \\(f\\) is a continuously differentiable function on \\([a,b]\\) then \\[\\int_a^b f'(x) dx = f(b) - f(a)\\]",
     "crumbs": [
       "Signed Measures and Differentiation",
       "<span class='chapter-number'>12</span>  <span class='chapter-title'>The 3× Covering Lemma</span>"
