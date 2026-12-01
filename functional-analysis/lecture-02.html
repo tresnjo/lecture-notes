@@ -50,9 +50,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-b55601da78de6aa99bfb481e9b682956.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-fe578730f39f51e1e9cc9cc3aa7e5b75.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-b55601da78de6aa99bfb481e9b682956.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-6b1cb3dabe498f88a5e087de248f66f6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-8e8c2a361cd118d3511a4c2c93556f82.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-6b1cb3dabe498f88a5e087de248f66f6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -1264,7 +1264,7 @@ window.Quarto = {
 
 </head>
 
-<body class="nav-sidebar docked nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+<body class="nav-sidebar docked nav-fixed slimcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -1569,7 +1569,7 @@ window.Quarto = {
 </nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content" tabindex="-1">
+<main class="content page-columns page-full" id="quarto-document-content" tabindex="-1">
 
 
 <header id="title-block-header" class="quarto-title-block default">
@@ -1806,7 +1806,7 @@ Figure&nbsp;2.1: The truncations of <span class="math inline">\(\sqrt 2\)</span>
 <p>The hypothesis that <span class="math inline">\(W\)</span> is closed cannot be dropped; see <a href="#r-2-19">Example 2.19</a>.</p>
 </section>
 </section>
-<section id="incomplete-spaces-and-completions" class="level2">
+<section id="incomplete-spaces-and-completions" class="level2 page-columns page-full">
 <h2 class="anchored" data-anchor-id="incomplete-spaces-and-completions">Incomplete spaces and completions</h2>
 <p>Many natural normed spaces are not Banach spaces.</p>
 <div id="r-2-11" class="example-box callout callout-style-default callout-caution no-icon callout-titled">
@@ -1931,13 +1931,14 @@ Figure&nbsp;2.2: The function <span class="math inline">\(e^{-|x|}\)</span> (das
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Important</span><strong>Theorem 2.18</strong> (Weierstrass approximation theorem).
+<span class="screen-reader-only">Important</span><strong>Theorem 2.18</strong> (Weierstrass approximation theorem).<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a>
 </div>
 </div>
 <div class="callout-body-container callout-body">
 <p>If <span class="math inline">\(f : [a, b] \to \mathbb R\)</span> is continuous, then <span class="math display">\[\forall \varepsilon &gt; 0\ \exists \text{ a polynomial } p : \quad \|f - p\|_\infty &lt; \varepsilon.\]</span></p>
 </div>
 </div>
+<div class="no-row-height column-margin column-container"><div id="fn1"><p><sup>1</sup>&nbsp;One has to be careful here. The theorem only says that the polynomials are <em>dense</em> in <span class="math inline">\((C[a,b], \|\cdot\|_\infty)\)</span>: every continuous function can be approximated arbitrarily well in the <em>uniform</em> sense, i.e.&nbsp;in the supremum norm. It does not say that any fixed method of approximation works; that has to be shown separately. A common example is the Taylor series: a continuous, nowhere differentiable function has no Taylor series.</p></div></div><p>In <a href="./lecture-03.html">Lecture 3</a>, we generalize this result to the <a href="./lecture-03.html#r-3-10">Stone–Weierstrass theorem</a>.</p>
 <p>So the polynomials are dense in <span class="math inline">\(C([a, b])\)</span>, and the completion of <span class="math inline">\((\mathbb R[x], \|\cdot\|_\infty)\)</span> on <span class="math inline">\([0,1]\)</span> is <span class="math inline">\(C([0,1])\)</span>.</p>
 <div id="r-2-19" class="example-box callout callout-style-default callout-caution no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -1994,6 +1995,7 @@ Figure&nbsp;2.2: The function <span class="math inline">\(e^{-|x|}\)</span> (das
 
 
 </section>
+
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">

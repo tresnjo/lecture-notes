@@ -50,9 +50,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-b55601da78de6aa99bfb481e9b682956.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-fe578730f39f51e1e9cc9cc3aa7e5b75.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-b55601da78de6aa99bfb481e9b682956.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-6b1cb3dabe498f88a5e087de248f66f6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-8e8c2a361cd118d3511a4c2c93556f82.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-6b1cb3dabe498f88a5e087de248f66f6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -2133,7 +2133,7 @@ Figure&nbsp;1.5: The quotient norm in <span class="math inline">\(V = \mathbb R^
 </figure>
 </div>
 </section>
-<section id="lp-spaces" class="level2">
+<section id="lp-spaces" class="level2 page-columns page-full">
 <h2 class="anchored" data-anchor-id="lp-spaces"><span class="math inline">\(L^p\)</span> spaces</h2>
 <p>The construction of <a href="#r-1-17">Example 1.17</a> works for every exponent <span class="math inline">\(p \in [1, \infty)\)</span>.</p>
 <div id="r-1-20" class="definition-box callout callout-style-default callout-note no-icon callout-titled">
@@ -2180,8 +2180,8 @@ Figure&nbsp;1.5: The quotient norm in <span class="math inline">\(V = \mathbb R^
 </div>
 </div>
 </div>
-<p>It is customary to call the elements of <span class="math inline">\(L^p\)</span> functions, although they are equivalence classes. This is no stranger than the rational numbers, which are also equivalence classes. Start with pairs <span class="math inline">\((a, b) \in \mathbb Z \times (\mathbb Z \setminus \{0\})\)</span>, thought of as fractions <span class="math inline">\(a/b\)</span>, and declare <span class="math inline">\((a, b) \sim (c, d)\)</span> if and only if <span class="math inline">\(ad = bc\)</span>; one checks that this is an equivalence relation. Then <span class="math display">\[\mathbb Q = \bigl(\mathbb Z \times (\mathbb Z \setminus \{0\})\bigr)/\sim,\]</span> and we write <span class="math inline">\(\tfrac12\)</span> for the class <span class="math inline">\([(1, 2)] = [(2, 4)] = \cdots\)</span> without thinking of it as a set of pairs. In the same way, we write <span class="math inline">\(f\)</span> for <span class="math inline">\([f]\)</span> and think of it as a function, keeping in mind that it is only determined up to a null set: <span class="math inline">\(f(x)\)</span> at a single point has no meaning, while <span class="math inline">\(\int_X f \, d\mu\)</span> does.</p>
-</section>
+<p>It is customary to call the elements of <span class="math inline">\(L^p\)</span> functions, although they are equivalence classes. This is no stranger than the rational numbers, which are also equivalence classes. Start with pairs <span class="math inline">\((a, b) \in \mathbb Z \times (\mathbb Z \setminus \{0\})\)</span>, thought of as fractions <span class="math inline">\(a/b\)</span>, and declare <span class="math inline">\((a, b) \sim (c, d)\)</span> if and only if <span class="math inline">\(ad = bc\)</span>; one checks that this is an equivalence relation. Then <span class="math display">\[\mathbb Q = \bigl(\mathbb Z \times (\mathbb Z \setminus \{0\})\bigr)/\sim,\]</span> and we write <span class="math inline">\(\tfrac12\)</span> for the class <span class="math inline">\([(1, 2)] = [(2, 4)] = \cdots\)</span> without thinking of it as a set of pairs.<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a> In the same way, we write <span class="math inline">\(f\)</span> for <span class="math inline">\([f]\)</span> and think of it as a function, keeping in mind that it is only determined up to a null set: <span class="math inline">\(f(x)\)</span> at a single point has no meaning, while <span class="math inline">\(\int_X f \, d\mu\)</span> does.</p>
+<div class="no-row-height column-margin column-container"><div id="fn2"><p><sup>2</sup>&nbsp;The real numbers are built from <span class="math inline">\(\mathbb Q\)</span> by the same kind of construction: <span class="math inline">\(\mathbb R\)</span> is the <em>completion</em> of <span class="math inline">\(\mathbb Q\)</span>, which fills in the missing limit points. One takes all Cauchy sequences in <span class="math inline">\(\mathbb Q\)</span> and identifies <span class="math inline">\((x_n) \sim (y_n)\)</span> when <span class="math inline">\(|x_n - y_n| \to 0\)</span>, so that, for example, all rational sequences converging to <span class="math inline">\(\sqrt 2\)</span> become a single number. The same construction, with equivalence classes of Cauchy sequences in a normed space <span class="math inline">\(V\)</span>, gives the Banach space of <a href="./lecture-02.html#r-2-15">Theorem 2.15</a> (existence of a completion). The full construction is carefully outlined in <a href="#ref-3">[3]</a>.</p></div></div></section>
 <section id="strict-sub-additivity" class="level2">
 <h2 class="anchored" data-anchor-id="strict-sub-additivity">Strict sub-additivity</h2>
 <div id="r-1-22" class="definition-box callout callout-style-default callout-note no-icon callout-titled">
@@ -2231,6 +2231,7 @@ Figure&nbsp;1.6: The vectors <span class="math inline">\(v = (1, 0)\)</span> and
 <ol type="1">
 <li><span id="ref-1"></span>M. Einsiedler and T. Ward, <em>Functional Analysis, Spectral Theory, and Applications</em>, Graduate Texts in Mathematics 276, Springer, Cham, 2017. Chapter 2. <a href="https://www.springer.com/978-3-319-58539-0">springer.com</a></li>
 <li><span id="ref-2"></span>Lecture notes on <span class="math inline">\(L^p\)</span> spaces, Louisiana State University, Chapter 9. <a href="https://www.math.lsu.edu/~rich/L_p.pdf">math.lsu.edu</a></li>
+<li><span id="ref-3"></span>E. J. Dansu (Maths with EJD), <em>13. Construction and Completion of Normed Spaces</em>, video lecture. <a href="https://www.youtube.com/watch?v=p_9GiKdO4u8">youtube.com</a></li>
 </ol>
 
 

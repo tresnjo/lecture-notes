@@ -50,9 +50,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-b55601da78de6aa99bfb481e9b682956.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-fe578730f39f51e1e9cc9cc3aa7e5b75.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-b55601da78de6aa99bfb481e9b682956.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-6b1cb3dabe498f88a5e087de248f66f6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-8e8c2a361cd118d3511a4c2c93556f82.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-6b1cb3dabe498f88a5e087de248f66f6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -1264,7 +1264,7 @@ window.Quarto = {
 
 </head>
 
-<body class="nav-sidebar docked nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+<body class="nav-sidebar docked nav-fixed slimcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -1565,7 +1565,7 @@ window.Quarto = {
 </nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content" tabindex="-1">
+<main class="content page-columns page-full" id="quarto-document-content" tabindex="-1">
 
 
 <header id="title-block-header" class="quarto-title-block default">
@@ -1765,7 +1765,7 @@ Figure&nbsp;3.1: The functions <span class="math inline">\(x^n\)</span> are boun
 </div>
 </div>
 </section>
-<section id="the-stoneweierstrass-theorem" class="level2">
+<section id="the-stoneweierstrass-theorem" class="level2 page-columns page-full">
 <h2 class="anchored" data-anchor-id="the-stoneweierstrass-theorem">The Stone–Weierstrass theorem</h2>
 <p>The Weierstrass approximation theorem (<a href="./lecture-02.html#r-2-18">Theorem 2.18</a>) says that polynomials are dense in <span class="math inline">\(C([a,b])\)</span>. Its far-reaching generalisation replaces polynomials by any algebra of functions that can tell points apart.</p>
 <div id="r-3-8" class="definition-box callout callout-style-default callout-note no-icon callout-titled">
@@ -1808,20 +1808,199 @@ Figure&nbsp;3.1: The functions <span class="math inline">\(x^n\)</span> are boun
 <div class="callout-body-container callout-body">
 <p>Let <span class="math inline">\(X\)</span> be a compact metric (or compact Hausdorff) space.</p>
 <ol type="1">
-<li><em>Real version.</em> Let <span class="math inline">\(A \subseteq C(X, \mathbb R)\)</span> be a subalgebra containing the constant functions. Then <span class="math inline">\(A\)</span> is dense in <span class="math inline">\(C(X, \mathbb R)\)</span> if and only if <span class="math inline">\(A\)</span> <em>separates points</em>: for all <span class="math inline">\(x \neq y\)</span> in <span class="math inline">\(X\)</span> there is <span class="math inline">\(f \in A\)</span> with <span class="math inline">\(f(x) \neq f(y)\)</span>.</li>
+<li><em>Real version.</em> Let <span class="math inline">\(A \subseteq C(X, \mathbb R)\)</span> be a subalgebra containing the constant functions.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a> Then <span class="math inline">\(A\)</span> is dense in <span class="math inline">\(C(X, \mathbb R)\)</span> if and only if <span class="math inline">\(A\)</span> <em>separates points</em>: for all <span class="math inline">\(x \neq y\)</span> in <span class="math inline">\(X\)</span> there is <span class="math inline">\(f \in A\)</span> with <span class="math inline">\(f(x) \neq f(y)\)</span>.</li>
 <li><em>Complex version.</em> Let <span class="math inline">\(A \subseteq C(X, \mathbb C)\)</span> be a <span class="math inline">\(*\)</span>-subalgebra (if <span class="math inline">\(f \in A\)</span> then <span class="math inline">\(\overline f \in A\)</span>) containing the constant functions. Then <span class="math inline">\(A\)</span> is dense if and only if <span class="math inline">\(A\)</span> separates points.</li>
 </ol>
 </div>
 </div>
+<div class="no-row-height column-margin column-container"><div id="fn1"><p><sup>1</sup>&nbsp;Equivalently, <span class="math inline">\(A\)</span> is a <em>unital</em> subalgebra, i.e.&nbsp;it contains the identity element <span class="math inline">\(1\)</span> of <span class="math inline">\(C(X, \mathbb R)\)</span>, the constant function <span class="math inline">\(x \mapsto 1\)</span>. Since <span class="math inline">\(A\)</span> is closed under scalar multiplication, it then contains <span class="math inline">\(\lambda \cdot 1\)</span> for every <span class="math inline">\(\lambda\)</span>, which are exactly the constant functions.</p></div></div><div id="r-3-11" class="example-box callout callout-style-default callout-caution no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Caution</span><strong>Example 3.11</strong> (Trigonometric polynomials).
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>On the unit circle <span class="math inline">\(S^1\)</span>, a compact metric space, continuous functions are the continuous <span class="math inline">\(2\pi\)</span>-periodic functions of <span class="math inline">\(\theta\)</span>. The <em>trigonometric polynomials</em> <span class="math display">\[a_0 + \sum_{n=1}^N \bigl(a_n \cos n\theta + b_n \sin n\theta\bigr), \qquad a_0, a_n, b_n \in \mathbb R,\]</span> form a subalgebra, since products reduce to sums by the product-to-sum formulas, e.g.&nbsp;<span class="math inline">\(\cos m\theta \cos n\theta = \tfrac12\bigl(\cos(m+n)\theta + \cos(m-n)\theta\bigr)\)</span> (if <span class="math inline">\(m &lt; n\)</span>, use <span class="math inline">\(\cos(-k\theta) = \cos k\theta\)</span> and <span class="math inline">\(\sin(-k\theta) = -\sin k\theta\)</span>). They contain the constants (<span class="math inline">\(N = 0\)</span>), and they separate points, since a point of <span class="math inline">\(S^1\)</span> is determined by <span class="math inline">\((\cos\theta, \sin\theta)\)</span>. By <a href="#r-3-10">Theorem 3.10</a>, every continuous <span class="math inline">\(2\pi\)</span>-periodic function is a uniform limit of trigonometric polynomials (<a href="#fig-viz-trig-1" class="quarto-xref">Figure&nbsp;<span>3.2</span></a>).</p>
+</div>
+</div>
+<div id="fig-viz-trig-1" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-viz-trig-1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<style>#viz-trig-1 button mjx-container, #viz-trig-1 label mjx-container { pointer-events: none; }
+#viz-trig-1 mjx-container svg { width: auto !important; height: auto !important; max-width: none !important; }
+#viz-trig-1 .live-math, #viz-trig-1 .live-math * { white-space: nowrap !important; }
+#viz-trig-1 .live-math { display: inline-block; flex-shrink: 0; }</style>
+<div id="viz-trig-1" class="viz"></div>
+<script>
+(function() {
+  if (typeof React === 'undefined') return;
+  const { useState, useMemo, useEffect, useRef } = React;
+  function TrigApprox() {
+    const ACCENT = "#b08a1e";
+    const BORDER = "rgba(128,128,128,0.35)";
+    const TEXT = "var(--bs-body-color, #222)";
+    const MUTED = "var(--bs-secondary-color, #777)";
+    const BLUE = "#4a7ab5";
+    const PLUM = "#8e4f86";
+    const el = React.createElement;
+    const FONT = '"Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif';
+    const PI = Math.PI;
+    const wrap = (t) => ((t + PI) % (2 * PI) + 2 * PI) % (2 * PI) - PI;
+    const FUNCS = [
+      { key: "abs-sin", label: "\\(|\\sin\\theta|\\)", f: (t) => Math.abs(Math.sin(t)) },
+      { key: "triangle", label: "\\(|\\theta|\\)", f: (t) => Math.abs(wrap(t)) / PI },
+      { key: "bump", label: "\\((1 - \\tfrac{2}{\\pi}|\\theta|)_+\\)", f: (t) => Math.max(0, 1 - Math.abs(wrap(t)) / (PI / 2)) },
+      { key: "cusp", label: "\\(\\sqrt{|\\sin\\theta|}\\)", f: (t) => Math.sqrt(Math.abs(Math.sin(t))) },
+    ];
+    const [fi, setFi] = useState(0);
+    const [N, setN] = useState(2);
+    const [rot, setRot] = useState(-70);
+    const F = FUNCS[fi];
+    const rowRef = useRef(null);
+    useEffect(() => {
+      // typeset the button labels with MathJax once it has loaded
+      let tries = 0;
+      const go = () => {
+        const MJ = window.MathJax;
+        if (MJ && MJ.typesetPromise && rowRef.current) { MJ.typesetPromise([rowRef.current]).catch(() => {}); return; }
+        if (tries++ < 50) setTimeout(go, 200);
+      };
+      go();
+    }, []);
+    // live maths: N and the error, typeset by MathJax (React leaves these spans' contents alone)
+    const nRef = useRef(null), eRef = useRef(null);
+    const typeset = (node, tex) => {
+      if (!node) return;
+      const MJ = window.MathJax;
+      const conv = MJ && (MJ.tex2svgPromise || MJ.tex2chtmlPromise);
+      if (!conv) { node.textContent = tex; return; }
+      conv.call(MJ, tex, { display: false, em: 16, ex: 7.2, containerWidth: 600 }).then((out) => {
+        node.replaceChildren(out);
+      }).catch(() => { node.textContent = tex; });
+    };
+    const drag = useRef(null);
+    const onDown = (e) => { drag.current = { x: e.clientX, rot: rot }; e.currentTarget.setPointerCapture(e.pointerId); };
+    const onMove = (e) => {
+      if (!drag.current) return;
+      const w = e.currentTarget.getBoundingClientRect().width || 1;
+      setRot(drag.current.rot + (e.clientX - drag.current.x) / w * 360);
+    };
+    const onUp = () => { drag.current = null; };
+
+    // Fourier coefficients by the trapezoidal rule on M equally spaced points
+    const M = 2048;
+    const coef = useMemo(() => {
+      const a = [], b = [];
+      for (let n = 0; n <= 40; n++) {
+        let sa = 0, sb = 0;
+        for (let j = 0; j < M; j++) {
+          const t = -PI + 2 * PI * j / M, v = F.f(t);
+          sa += v * Math.cos(n * t); sb += v * Math.sin(n * t);
+        }
+        a.push(sa * 2 / M); b.push(sb * 2 / M);
+      }
+      a[0] /= 2;
+      return { a, b };
+    }, [fi]);
+    const T = (t) => {
+      let s = coef.a[0];
+      for (let n = 1; n <= N; n++) s += coef.a[n] * Math.cos(n * t) + coef.b[n] * Math.sin(n * t);
+      return s;
+    };
+    const S = 400;
+    const ts = Array.from({ length: S + 1 }, (_, i) => -PI + 2 * PI * i / S);
+    const fv = ts.map(F.f), tv = ts.map(T);
+    let err = 0, arg = 0;
+    fv.forEach((v, i) => { const d = Math.abs(v - tv[i]); if (d > err) { err = d; arg = i; } });
+
+    useEffect(() => {
+      const run = () => {
+        typeset(nRef.current, "{N = " + N + "}");
+        typeset(eRef.current, "{\\|f - T_{" + N + "}\\|_\\infty = " + err.toFixed(4) + "}");
+      };
+      const MJ = window.MathJax;
+      if (MJ && (MJ.tex2svgPromise || MJ.tex2chtmlPromise)) run();
+      else { let k = 0; const w = () => { const M = window.MathJax; if (M && (M.tex2svgPromise || M.tex2chtmlPromise)) run(); else if (k++ < 50) setTimeout(w, 200); }; w(); }
+    }, [N, fi]);
+    // top panel: the circle in perspective, heights above it
+    const W = 560, H1 = 290, R = 190, K = 0.36, HZ = 115, cx = W / 2 - 20, cy = 215;
+    const ph = rot * PI / 180;
+    const P = (t, z) => [cx + R * Math.cos(t + ph), cy - K * R * Math.sin(t + ph) - HZ * z];
+    const path = (vals) => ts.map((t, i) => { const p = P(t, vals[i]); return (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1); }).join(" ");
+    const base = ts.map((t, i) => { const p = P(t, 0); return (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1); }).join(" ") + " Z";
+    const curtains = ts.filter((_, i) => i % 8 === 0).map((t, i) => {
+      const a = P(t, 0), b = P(t, F.f(t));
+      return el("line", { key: "c" + i, x1: a[0], y1: a[1], x2: b[0], y2: b[1], stroke: MUTED, strokeWidth: 0.6, opacity: 0.35 });
+    });
+    const ea = P(ts[arg], fv[arg]), eb = P(ts[arg], tv[arg]);
+
+    // bottom panel: flat graph with the error band
+    const H2 = 215, L = 40, Rr = W - 20, top = 38, bot = H2 - 30;
+    const ymin = -0.25, ymax = 1.25;
+    const X = (t) => L + (t + PI) / (2 * PI) * (Rr - L);
+    const Y = (v) => bot - (v - ymin) / (ymax - ymin) * (bot - top);
+    const flat = (vals) => ts.map((t, i) => (i ? "L" : "M") + X(t).toFixed(1) + " " + Y(vals[i]).toFixed(1)).join(" ");
+    const band = ts.map((t, i) => (i ? "L" : "M") + X(t).toFixed(1) + " " + Y(fv[i] + err).toFixed(1)).join(" ") + " " +
+      ts.slice().reverse().map((t, i) => "L" + X(t).toFixed(1) + " " + Y(fv[S - i] - err).toFixed(1)).join(" ") + " Z";
+
+    const btn = (active) => ({ fontFamily: FONT, fontSize: 15, padding: "3px 12px", borderRadius: 4, cursor: "pointer",
+      background: "transparent", border: "1px solid " + (active ? ACCENT : BORDER), color: active ? ACCENT : TEXT });
+    const lab = { fontSize: 15, display: "flex", alignItems: "center", gap: 8 };
+
+    return el("div", { style: { fontFamily: FONT, color: TEXT } },
+      el("div", { ref: rowRef, style: { display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center", justifyContent: "center", marginBottom: 8 } },
+        FUNCS.map((g, i) => el("button", { key: g.key, onClick: () => setFi(i), style: btn(fi === i) }, g.label))
+      ),
+      el("div", { style: { display: "flex", gap: 24, flexWrap: "wrap", justifyContent: "center", marginBottom: 6 } },
+        el("label", { style: lab }, el("span", { ref: nRef, className: "live-math" }),
+          el("input", { type: "range", min: 0, max: 40, value: N, onChange: (e) => setN(+e.target.value), style: { width: 180, accentColor: ACCENT } }))
+      ),
+      el("div", { style: { fontSize: 16, color: MUTED, minHeight: 26, textAlign: "center" } },
+        el("span", { ref: eRef, className: "live-math" })),
+      el("svg", { width: "100%", viewBox: "0 0 " + W + " " + H1, style: { display: "block", cursor: drag.current ? "grabbing" : "grab", touchAction: "pan-y" }, onPointerDown: onDown, onPointerMove: onMove, onPointerUp: onUp, onPointerCancel: onUp },
+        el("path", { d: base, fill: BLUE, fillOpacity: 0.08, stroke: MUTED, strokeWidth: 1 }),
+        curtains,
+        el("path", { d: path(fv), fill: "none", stroke: TEXT, strokeWidth: 1.4, strokeDasharray: "5 4" }),
+        el("path", { d: path(tv), fill: "none", stroke: ACCENT, strokeWidth: 2.4 }),
+        el("line", { x1: ea[0], y1: ea[1], x2: eb[0], y2: eb[1], stroke: PLUM, strokeWidth: 2 }),
+        el("circle", { cx: eb[0], cy: eb[1], r: 3.5, fill: PLUM }),
+        null
+      ),
+      el("svg", { width: "100%", viewBox: "0 0 " + W + " " + H2, style: { display: "block" } },
+        el("path", { d: band, fill: ACCENT, fillOpacity: 0.16, stroke: "none" }),
+        el("line", { x1: L, y1: Y(0), x2: Rr, y2: Y(0), stroke: BORDER }),
+        [-PI, 0, PI].map((t, i) => el("text", { key: "x" + i, x: X(t), y: H2 - 10, textAnchor: "middle", fontSize: 14, fontStyle: "italic", fontFamily: FONT, fill: MUTED }, ["−π", "0", "π"][i])),
+        el("path", { d: flat(fv), fill: "none", stroke: TEXT, strokeWidth: 1.4, strokeDasharray: "5 4" }),
+        el("path", { d: flat(tv), fill: "none", stroke: ACCENT, strokeWidth: 2.2 }),
+        el("line", { x1: X(ts[arg]), y1: Y(fv[arg]), x2: X(ts[arg]), y2: Y(tv[arg]), stroke: PLUM, strokeWidth: 2 })
+      )
+    );
+  }
+  var el = document.getElementById('viz-trig-1');
+  if (el) ReactDOM.createRoot(el).render(React.createElement(TrigApprox));
+})();
+</script>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-viz-trig-1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3.2: Interactive: uniform approximation on the circle. Top: a continuous function <span class="math inline">\(f\)</span> on <span class="math inline">\(S^1\)</span> drawn as a height above the circle (dashed), and the trigonometric polynomial <span class="math inline">\(T_N\)</span> of degree <span class="math inline">\(N\)</span> obtained from its Fourier coefficients (gold). Drag the circle to rotate it. Bottom: the same functions unrolled over <span class="math inline">\(\theta \in [-\pi, \pi]\)</span>, with the band <span class="math inline">\(f \pm \|f - T_N\|_\infty\)</span> shaded; the plum segment marks where the error is largest. As <span class="math inline">\(N\)</span> grows, the band shrinks uniformly.
+</figcaption>
+</figure>
+</div>
+<p>A full treatment of the theorem, with proofs of both versions and classical corollaries, is given in an eight-part video lecture series by Roland Speicher <a href="#ref-2">[2]</a>.</p>
 </section>
 <section id="references" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="references">References</h2>
 <ol type="1">
 <li><span id="ref-1"></span>M. Einsiedler and T. Ward, <em>Functional Analysis, Spectral Theory, and Applications</em>, Graduate Texts in Mathematics 276, Springer, Cham, 2017. Chapter 2. <a href="https://www.springer.com/978-3-319-58539-0">springer.com</a></li>
+<li><span id="ref-2"></span>R. Speicher (Saarland University), <em>Stone–Weierstrass Theorem</em>, video lecture playlist (8 videos). <a href="https://www.youtube.com/watch?v=1EX3SeFGt_A&amp;list=PLY11JnnnTUCZyxzk3E2BFUIY0boHMvC8L">youtube.com</a></li>
 </ol>
 
 
 </section>
+
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
