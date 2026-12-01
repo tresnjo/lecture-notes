@@ -230,11 +230,13 @@ The polynomials of [Example 2.11](#r-2-11) are completed in the same way, by a c
 
 ::: {#r-2-18 .callout-important .theorem-box}
 
-#### **Theorem 2.18** (Weierstrass approximation theorem).
+#### **Theorem 2.18** (Weierstrass approximation theorem).[^taylor]
 
 If $f : [a, b] \to \mathbb R$ is continuous, then
 $$\forall \varepsilon > 0\ \exists \text{ a polynomial } p : \quad \|f - p\|_\infty < \varepsilon.$$
 :::
+
+In [Lecture 3](lecture-03.qmd), we generalize this result to the [Stone–Weierstrass theorem](lecture-03.qmd#r-3-10).
 
 So the polynomials are dense in $C([a, b])$, and the completion of $(\mathbb R[x], \|\cdot\|_\infty)$ on $[0,1]$ is $C([0,1])$.
 
@@ -267,6 +269,9 @@ This holds for every norm on $V$: all norms on a finite-dimensional space are eq
 
 The closed unit ball $\overline B{}^1_V = \{v \in V \mid \|v\| \leq 1\}$ of an infinite-dimensional normed space $V$ is not compact.
 :::
+
+
+[^taylor]: One has to be careful here. The theorem only says that the polynomials are *dense* in $(C[a,b], \|\cdot\|_\infty)$: every continuous function can be approximated arbitrarily well in the *uniform* sense, i.e. in the supremum norm. It does not say that any fixed method of approximation works; that has to be shown separately. A common example is the Taylor series: a continuous, nowhere differentiable function has no Taylor series.
 
 ## References {.unnumbered}
 

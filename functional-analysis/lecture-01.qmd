@@ -472,7 +472,7 @@ so $f + g \in L^p$. $\square$
 
 It is customary to call the elements of $L^p$ functions, although they are equivalence classes. This is no stranger than the rational numbers, which are also equivalence classes. Start with pairs $(a, b) \in \mathbb Z \times (\mathbb Z \setminus \{0\})$, thought of as fractions $a/b$, and declare $(a, b) \sim (c, d)$ if and only if $ad = bc$; one checks that this is an equivalence relation. Then
 $$\mathbb Q = \bigl(\mathbb Z \times (\mathbb Z \setminus \{0\})\bigr)/\sim,$$
-and we write $\tfrac12$ for the class $[(1, 2)] = [(2, 4)] = \cdots$ without thinking of it as a set of pairs. In the same way, we write $f$ for $[f]$ and think of it as a function, keeping in mind that it is only determined up to a null set: $f(x)$ at a single point has no meaning, while $\int_X f \, d\mu$ does.
+and we write $\tfrac12$ for the class $[(1, 2)] = [(2, 4)] = \cdots$ without thinking of it as a set of pairs.[^reals] In the same way, we write $f$ for $[f]$ and think of it as a function, keeping in mind that it is only determined up to a null set: $f(x)$ at a single point has no meaning, while $\int_X f \, d\mu$ does.
 
 ## Strict sub-additivity
 
@@ -505,7 +505,11 @@ for all $v, w \in V$, except when $v$ and $w$ are both non-negative real multipl
 The vectors $v = (1, 0)$ and $w = (0, 1)$. In $\|\cdot\|_2$ the diagonal is strictly shorter than the two legs; in $\|\cdot\|_1$ it has the same length, as does any staircase path between the endpoints.
 :::
 
+
+[^reals]: The real numbers are built from $\mathbb Q$ by the same kind of construction: $\mathbb R$ is the *completion* of $\mathbb Q$, which fills in the missing limit points. One takes all Cauchy sequences in $\mathbb Q$ and identifies $(x_n) \sim (y_n)$ when $|x_n - y_n| \to 0$, so that, for example, all rational sequences converging to $\sqrt 2$ become a single number. The same construction, with equivalence classes of Cauchy sequences in a normed space $V$, gives the Banach space of [Theorem 2.15](lecture-02.qmd#r-2-15) (existence of a completion). The full construction is carefully outlined in [[3]](#ref-3).
+
 ## References {.unnumbered}
 
 1. []{#ref-1}M. Einsiedler and T. Ward, *Functional Analysis, Spectral Theory, and Applications*, Graduate Texts in Mathematics 276, Springer, Cham, 2017. Chapter 2. [springer.com](https://www.springer.com/978-3-319-58539-0)
 2. []{#ref-2}Lecture notes on $L^p$ spaces, Louisiana State University, Chapter 9. [math.lsu.edu](https://www.math.lsu.edu/~rich/L_p.pdf)
+3. []{#ref-3}E. J. Dansu (Maths with EJD), *13. Construction and Completion of Normed Spaces*, video lecture. [youtube.com](https://www.youtube.com/watch?v=p_9GiKdO4u8)

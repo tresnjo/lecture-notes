@@ -156,10 +156,186 @@ In $C([0,1])$, the polynomials form a subalgebra: sums, multiples and products o
 
 Let $X$ be a compact metric (or compact Hausdorff) space.
 
-1. *Real version.* Let $A \subseteq C(X, \mathbb R)$ be a subalgebra containing the constant functions. Then $A$ is dense in $C(X, \mathbb R)$ if and only if $A$ *separates points*: for all $x \neq y$ in $X$ there is $f \in A$ with $f(x) \neq f(y)$.
+1. *Real version.* Let $A \subseteq C(X, \mathbb R)$ be a subalgebra containing the constant functions.[^unital] Then $A$ is dense in $C(X, \mathbb R)$ if and only if $A$ *separates points*: for all $x \neq y$ in $X$ there is $f \in A$ with $f(x) \neq f(y)$.
 2. *Complex version.* Let $A \subseteq C(X, \mathbb C)$ be a $*$-subalgebra (if $f \in A$ then $\overline f \in A$) containing the constant functions. Then $A$ is dense if and only if $A$ separates points.
 :::
+
+::: {#r-3-11 .callout-caution .example-box}
+
+#### **Example 3.11** (Trigonometric polynomials).
+
+On the unit circle $S^1$, a compact metric space, continuous functions are the continuous $2\pi$-periodic functions of $\theta$. The *trigonometric polynomials*
+$$a_0 + \sum_{n=1}^N \bigl(a_n \cos n\theta + b_n \sin n\theta\bigr), \qquad a_0, a_n, b_n \in \mathbb R,$$
+form a subalgebra, since products reduce to sums by the product-to-sum formulas, e.g. $\cos m\theta \cos n\theta = \tfrac12\bigl(\cos(m+n)\theta + \cos(m-n)\theta\bigr)$ (if $m < n$, use $\cos(-k\theta) = \cos k\theta$ and $\sin(-k\theta) = -\sin k\theta$). They contain the constants ($N = 0$), and they separate points, since a point of $S^1$ is determined by $(\cos\theta, \sin\theta)$. By [Theorem 3.10](#r-3-10), every continuous $2\pi$-periodic function is a uniform limit of trigonometric polynomials ([@fig-viz-trig-1]).
+:::
+
+::: {#fig-viz-trig-1}
+```{=html}
+<style>#viz-trig-1 button mjx-container, #viz-trig-1 label mjx-container { pointer-events: none; }
+#viz-trig-1 mjx-container svg { width: auto !important; height: auto !important; max-width: none !important; }
+#viz-trig-1 .live-math, #viz-trig-1 .live-math * { white-space: nowrap !important; }
+#viz-trig-1 .live-math { display: inline-block; flex-shrink: 0; }</style>
+<div id="viz-trig-1" class="viz"></div>
+<script>
+(function() {
+  if (typeof React === 'undefined') return;
+  const { useState, useMemo, useEffect, useRef } = React;
+  function TrigApprox() {
+    const ACCENT = "#b08a1e";
+    const BORDER = "rgba(128,128,128,0.35)";
+    const TEXT = "var(--bs-body-color, #222)";
+    const MUTED = "var(--bs-secondary-color, #777)";
+    const BLUE = "#4a7ab5";
+    const PLUM = "#8e4f86";
+    const el = React.createElement;
+    const FONT = '"Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif';
+    const PI = Math.PI;
+    const wrap = (t) => ((t + PI) % (2 * PI) + 2 * PI) % (2 * PI) - PI;
+    const FUNCS = [
+      { key: "abs-sin", label: "\\(|\\sin\\theta|\\)", f: (t) => Math.abs(Math.sin(t)) },
+      { key: "triangle", label: "\\(|\\theta|\\)", f: (t) => Math.abs(wrap(t)) / PI },
+      { key: "bump", label: "\\((1 - \\tfrac{2}{\\pi}|\\theta|)_+\\)", f: (t) => Math.max(0, 1 - Math.abs(wrap(t)) / (PI / 2)) },
+      { key: "cusp", label: "\\(\\sqrt{|\\sin\\theta|}\\)", f: (t) => Math.sqrt(Math.abs(Math.sin(t))) },
+    ];
+    const [fi, setFi] = useState(0);
+    const [N, setN] = useState(2);
+    const [rot, setRot] = useState(-70);
+    const F = FUNCS[fi];
+    const rowRef = useRef(null);
+    useEffect(() => {
+      // typeset the button labels with MathJax once it has loaded
+      let tries = 0;
+      const go = () => {
+        const MJ = window.MathJax;
+        if (MJ && MJ.typesetPromise && rowRef.current) { MJ.typesetPromise([rowRef.current]).catch(() => {}); return; }
+        if (tries++ < 50) setTimeout(go, 200);
+      };
+      go();
+    }, []);
+    // live maths: N and the error, typeset by MathJax (React leaves these spans' contents alone)
+    const nRef = useRef(null), eRef = useRef(null);
+    const typeset = (node, tex) => {
+      if (!node) return;
+      const MJ = window.MathJax;
+      const conv = MJ && (MJ.tex2svgPromise || MJ.tex2chtmlPromise);
+      if (!conv) { node.textContent = tex; return; }
+      conv.call(MJ, tex, { display: false, em: 16, ex: 7.2, containerWidth: 600 }).then((out) => {
+        node.replaceChildren(out);
+      }).catch(() => { node.textContent = tex; });
+    };
+    const drag = useRef(null);
+    const onDown = (e) => { drag.current = { x: e.clientX, rot: rot }; e.currentTarget.setPointerCapture(e.pointerId); };
+    const onMove = (e) => {
+      if (!drag.current) return;
+      const w = e.currentTarget.getBoundingClientRect().width || 1;
+      setRot(drag.current.rot + (e.clientX - drag.current.x) / w * 360);
+    };
+    const onUp = () => { drag.current = null; };
+
+    // Fourier coefficients by the trapezoidal rule on M equally spaced points
+    const M = 2048;
+    const coef = useMemo(() => {
+      const a = [], b = [];
+      for (let n = 0; n <= 40; n++) {
+        let sa = 0, sb = 0;
+        for (let j = 0; j < M; j++) {
+          const t = -PI + 2 * PI * j / M, v = F.f(t);
+          sa += v * Math.cos(n * t); sb += v * Math.sin(n * t);
+        }
+        a.push(sa * 2 / M); b.push(sb * 2 / M);
+      }
+      a[0] /= 2;
+      return { a, b };
+    }, [fi]);
+    const T = (t) => {
+      let s = coef.a[0];
+      for (let n = 1; n <= N; n++) s += coef.a[n] * Math.cos(n * t) + coef.b[n] * Math.sin(n * t);
+      return s;
+    };
+    const S = 400;
+    const ts = Array.from({ length: S + 1 }, (_, i) => -PI + 2 * PI * i / S);
+    const fv = ts.map(F.f), tv = ts.map(T);
+    let err = 0, arg = 0;
+    fv.forEach((v, i) => { const d = Math.abs(v - tv[i]); if (d > err) { err = d; arg = i; } });
+
+    useEffect(() => {
+      const run = () => {
+        typeset(nRef.current, "{N = " + N + "}");
+        typeset(eRef.current, "{\\|f - T_{" + N + "}\\|_\\infty = " + err.toFixed(4) + "}");
+      };
+      const MJ = window.MathJax;
+      if (MJ && (MJ.tex2svgPromise || MJ.tex2chtmlPromise)) run();
+      else { let k = 0; const w = () => { const M = window.MathJax; if (M && (M.tex2svgPromise || M.tex2chtmlPromise)) run(); else if (k++ < 50) setTimeout(w, 200); }; w(); }
+    }, [N, fi]);
+    // top panel: the circle in perspective, heights above it
+    const W = 560, H1 = 290, R = 190, K = 0.36, HZ = 115, cx = W / 2 - 20, cy = 215;
+    const ph = rot * PI / 180;
+    const P = (t, z) => [cx + R * Math.cos(t + ph), cy - K * R * Math.sin(t + ph) - HZ * z];
+    const path = (vals) => ts.map((t, i) => { const p = P(t, vals[i]); return (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1); }).join(" ");
+    const base = ts.map((t, i) => { const p = P(t, 0); return (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1); }).join(" ") + " Z";
+    const curtains = ts.filter((_, i) => i % 8 === 0).map((t, i) => {
+      const a = P(t, 0), b = P(t, F.f(t));
+      return el("line", { key: "c" + i, x1: a[0], y1: a[1], x2: b[0], y2: b[1], stroke: MUTED, strokeWidth: 0.6, opacity: 0.35 });
+    });
+    const ea = P(ts[arg], fv[arg]), eb = P(ts[arg], tv[arg]);
+
+    // bottom panel: flat graph with the error band
+    const H2 = 215, L = 40, Rr = W - 20, top = 38, bot = H2 - 30;
+    const ymin = -0.25, ymax = 1.25;
+    const X = (t) => L + (t + PI) / (2 * PI) * (Rr - L);
+    const Y = (v) => bot - (v - ymin) / (ymax - ymin) * (bot - top);
+    const flat = (vals) => ts.map((t, i) => (i ? "L" : "M") + X(t).toFixed(1) + " " + Y(vals[i]).toFixed(1)).join(" ");
+    const band = ts.map((t, i) => (i ? "L" : "M") + X(t).toFixed(1) + " " + Y(fv[i] + err).toFixed(1)).join(" ") + " " +
+      ts.slice().reverse().map((t, i) => "L" + X(t).toFixed(1) + " " + Y(fv[S - i] - err).toFixed(1)).join(" ") + " Z";
+
+    const btn = (active) => ({ fontFamily: FONT, fontSize: 15, padding: "3px 12px", borderRadius: 4, cursor: "pointer",
+      background: "transparent", border: "1px solid " + (active ? ACCENT : BORDER), color: active ? ACCENT : TEXT });
+    const lab = { fontSize: 15, display: "flex", alignItems: "center", gap: 8 };
+
+    return el("div", { style: { fontFamily: FONT, color: TEXT } },
+      el("div", { ref: rowRef, style: { display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center", justifyContent: "center", marginBottom: 8 } },
+        FUNCS.map((g, i) => el("button", { key: g.key, onClick: () => setFi(i), style: btn(fi === i) }, g.label))
+      ),
+      el("div", { style: { display: "flex", gap: 24, flexWrap: "wrap", justifyContent: "center", marginBottom: 6 } },
+        el("label", { style: lab }, el("span", { ref: nRef, className: "live-math" }),
+          el("input", { type: "range", min: 0, max: 40, value: N, onChange: (e) => setN(+e.target.value), style: { width: 180, accentColor: ACCENT } }))
+      ),
+      el("div", { style: { fontSize: 16, color: MUTED, minHeight: 26, textAlign: "center" } },
+        el("span", { ref: eRef, className: "live-math" })),
+      el("svg", { width: "100%", viewBox: "0 0 " + W + " " + H1, style: { display: "block", cursor: drag.current ? "grabbing" : "grab", touchAction: "pan-y" }, onPointerDown: onDown, onPointerMove: onMove, onPointerUp: onUp, onPointerCancel: onUp },
+        el("path", { d: base, fill: BLUE, fillOpacity: 0.08, stroke: MUTED, strokeWidth: 1 }),
+        curtains,
+        el("path", { d: path(fv), fill: "none", stroke: TEXT, strokeWidth: 1.4, strokeDasharray: "5 4" }),
+        el("path", { d: path(tv), fill: "none", stroke: ACCENT, strokeWidth: 2.4 }),
+        el("line", { x1: ea[0], y1: ea[1], x2: eb[0], y2: eb[1], stroke: PLUM, strokeWidth: 2 }),
+        el("circle", { cx: eb[0], cy: eb[1], r: 3.5, fill: PLUM }),
+        null
+      ),
+      el("svg", { width: "100%", viewBox: "0 0 " + W + " " + H2, style: { display: "block" } },
+        el("path", { d: band, fill: ACCENT, fillOpacity: 0.16, stroke: "none" }),
+        el("line", { x1: L, y1: Y(0), x2: Rr, y2: Y(0), stroke: BORDER }),
+        [-PI, 0, PI].map((t, i) => el("text", { key: "x" + i, x: X(t), y: H2 - 10, textAnchor: "middle", fontSize: 14, fontStyle: "italic", fontFamily: FONT, fill: MUTED }, ["−π", "0", "π"][i])),
+        el("path", { d: flat(fv), fill: "none", stroke: TEXT, strokeWidth: 1.4, strokeDasharray: "5 4" }),
+        el("path", { d: flat(tv), fill: "none", stroke: ACCENT, strokeWidth: 2.2 }),
+        el("line", { x1: X(ts[arg]), y1: Y(fv[arg]), x2: X(ts[arg]), y2: Y(tv[arg]), stroke: PLUM, strokeWidth: 2 })
+      )
+    );
+  }
+  var el = document.getElementById('viz-trig-1');
+  if (el) ReactDOM.createRoot(el).render(React.createElement(TrigApprox));
+})();
+</script>
+```
+
+Interactive: uniform approximation on the circle. Top: a continuous function $f$ on $S^1$ drawn as a height above the circle (dashed), and the trigonometric polynomial $T_N$ of degree $N$ obtained from its Fourier coefficients (gold). Drag the circle to rotate it. Bottom: the same functions unrolled over $\theta \in [-\pi, \pi]$, with the band $f \pm \|f - T_N\|_\infty$ shaded; the plum segment marks where the error is largest. As $N$ grows, the band shrinks uniformly.
+:::
+
+A full treatment of the theorem, with proofs of both versions and classical corollaries, is given in an eight-part video lecture series by Roland Speicher [[2]](#ref-2).
+
+
+[^unital]: Equivalently, $A$ is a *unital* subalgebra, i.e. it contains the identity element $1$ of $C(X, \mathbb R)$, the constant function $x \mapsto 1$. Since $A$ is closed under scalar multiplication, it then contains $\lambda \cdot 1$ for every $\lambda$, which are exactly the constant functions.
 
 ## References {.unnumbered}
 
 1. []{#ref-1}M. Einsiedler and T. Ward, *Functional Analysis, Spectral Theory, and Applications*, Graduate Texts in Mathematics 276, Springer, Cham, 2017. Chapter 2. [springer.com](https://www.springer.com/978-3-319-58539-0)
+2. []{#ref-2}R. Speicher (Saarland University), *Stone–Weierstrass Theorem*, video lecture playlist (8 videos). [youtube.com](https://www.youtube.com/watch?v=1EX3SeFGt_A&list=PLY11JnnnTUCZyxzk3E2BFUIY0boHMvC8L)
