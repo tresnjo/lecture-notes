@@ -6,7 +6,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="dcterms.date" content="2026-12-01">
+<meta name="dcterms.date" content="2026-12-03">
 
 <title>Functional Analysis</title>
 <style>
@@ -50,9 +50,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-6b1cb3dabe498f88a5e087de248f66f6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-8e8c2a361cd118d3511a4c2c93556f82.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-6b1cb3dabe498f88a5e087de248f66f6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-b55601da78de6aa99bfb481e9b682956.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-fe578730f39f51e1e9cc9cc3aa7e5b75.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-b55601da78de6aa99bfb481e9b682956.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -257,7 +257,7 @@ ul.task-list li input[type="checkbox"] {
       cx = W / 2; cy = H / 2; R = W * 0.4; anchor = null;
     }
     function radius(b) { return R * zoom * shrink * (0.24 + 0.76 * b.f); }
-    function speed(b) { var x = radius(b) / (R * shrink); return 0.06 * Math.pow(x, -1.5); }                // Kepler-ish
+    function speed(b) { var x = 0.24 + 0.76 * b.f; return 0.06 * Math.pow(x, -1.5); }                // Kepler-ish
     function project(rad, inc, node, a) {
       var x = rad * Math.cos(a), z = rad * Math.sin(a);
       var y1 = -z * Math.sin(inc), z1 = z * Math.cos(inc);
@@ -280,7 +280,7 @@ ul.task-list li input[type="checkbox"] {
     function placeSystems() {
       systems.forEach(function (s) { s.q = { x: cx + (s.slot[0] - 0.5) * W * zoom, y: cy + (s.slot[1] - 0.5) * H * zoom, d: -1, k: 1 }; });
       extBodies.forEach(function (b) {
-        var c = b.s.q, rs = Math.min(W, H) * 0.075 * zoom, a = b.a0 + t * 0.32 / Math.sqrt(zoom);
+        var c = b.s.q, rs = Math.min(W, H) * 0.075 * zoom, a = b.a0 + t * 0.32;
         b.q = { x: c.x + rs * Math.cos(a) + b.off.x, y: c.y + rs * 0.42 * Math.sin(a) + b.off.y, d: c.d + rs * Math.sin(a), k: c.k };
       });
     }
@@ -1584,7 +1584,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Last edited</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">December 1, 2026</p>
+      <p class="date">December 3, 2026</p>
     </div>
   </div>
   
@@ -1728,118 +1728,130 @@ The closed graph theorem · The graph of differentiation is closed · The unifor
 <td><span class="math inline">\(L^p\)</span> space of a measure space <span class="math inline">\((X, \mathcal B, \mu)\)</span> and its norm</td>
 </tr>
 <tr class="even">
+<td><span class="math inline">\(\mathscr L^\infty(X)\)</span></td>
+<td>Bounded measurable functions, with <span class="math inline">\(\lVert\cdot\rVert_\infty\)</span></td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(W_\mu(X)\)</span></td>
+<td>Functions in <span class="math inline">\(\mathscr L^\infty(X)\)</span> vanishing <span class="math inline">\(\mu\)</span>-a.e.</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(L^\infty_\mu(X) = \mathscr L^\infty(X)/W_\mu(X)\)</span></td>
+<td>Essentially bounded functions, with the essential supremum norm</td>
+</tr>
+<tr class="odd">
 <td><span class="math inline">\(\ell^2(\mathbb N)\)</span></td>
 <td>Square-summable sequences</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><span class="math inline">\(C(X)\)</span>, <span class="math inline">\(\ C(X, \mathbb R)\)</span></td>
 <td>Continuous functions on a compact space <span class="math inline">\(X\)</span></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><span class="math inline">\(C_c(\mathbb R)\)</span>, <span class="math inline">\(\ C_0(\mathbb R)\)</span></td>
 <td>Continuous functions with compact support, and vanishing at infinity</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><span class="math inline">\(\mathcal A\)</span></td>
 <td>Subalgebra of <span class="math inline">\(C(X)\)</span> (Stone–Weierstrass)</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><span class="math inline">\(B(V, W)\)</span></td>
 <td>Bounded linear maps <span class="math inline">\(V \to W\)</span></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><span class="math inline">\(\lVert T\rVert_{\mathrm{op}}\)</span></td>
 <td>Operator norm of <span class="math inline">\(T \in B(V, W)\)</span></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><span class="math inline">\(V^* = B(V, \mathbb F)\)</span></td>
 <td>Dual space of <span class="math inline">\(V\)</span></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><span class="math inline">\(\langle \cdot, \cdot \rangle\)</span></td>
 <td>Inner product, linear in the first argument</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><span class="math inline">\(\mathcal H\)</span></td>
 <td>Hilbert space</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><span class="math inline">\(\varphi_w = \langle \cdot, w \rangle\)</span></td>
 <td>Bounded functional induced by <span class="math inline">\(w\)</span></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><span class="math inline">\(\mathcal F f = \hat f\)</span></td>
 <td>Fourier transform</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><span class="math inline">\(A^\perp\)</span></td>
 <td>Orthogonal complement of <span class="math inline">\(A\)</span></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><span class="math inline">\(Y \oplus Y^\perp\)</span></td>
 <td>Orthogonal decomposition</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><span class="math inline">\(P_Y\)</span></td>
 <td>Orthogonal projection onto a closed subspace <span class="math inline">\(Y\)</span></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><span class="math inline">\(\operatorname{dist}(x, K)\)</span></td>
 <td>Distance <span class="math inline">\(\inf_{k \in K} \lVert x - k\rVert\)</span></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><span class="math inline">\((X, \mathcal O)\)</span></td>
 <td>Topological space with open sets <span class="math inline">\(\mathcal O\)</span></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><span class="math inline">\(A^\circ = \operatorname{int}(A)\)</span></td>
 <td>Interior of <span class="math inline">\(A\)</span></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><span class="math inline">\(\overline A\)</span></td>
 <td>Closure of <span class="math inline">\(A\)</span></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><span class="math inline">\(\operatorname{ext}(A)\)</span></td>
 <td>Exterior of <span class="math inline">\(A\)</span>, <span class="math inline">\(\operatorname{int}(A^c)\)</span></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><span class="math inline">\(\partial A\)</span></td>
 <td>Boundary of <span class="math inline">\(A\)</span>, <span class="math inline">\(\overline A \setminus A^\circ\)</span></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><span class="math inline">\(B_r(x)\)</span>, <span class="math inline">\(\ \overline{B_r}(x)\)</span></td>
 <td>Open and closed ball of radius <span class="math inline">\(r\)</span> around <span class="math inline">\(x\)</span></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><span class="math inline">\(G_\delta\)</span>, <span class="math inline">\(\ F_\sigma\)</span></td>
 <td>Countable intersection of open sets, countable union of closed sets</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><span class="math inline">\(B_\varepsilon^X\)</span></td>
 <td>Open ball of radius <span class="math inline">\(\varepsilon\)</span> around <span class="math inline">\(0\)</span> in <span class="math inline">\(X\)</span></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><span class="math inline">\(x + A\)</span>, <span class="math inline">\(\ A - A\)</span>, <span class="math inline">\(\ nA\)</span></td>
 <td>Translate, difference set <span class="math inline">\(\{a - a' : a, a' \in A\}\)</span>, and dilate of <span class="math inline">\(A\)</span></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><span class="math inline">\(V\)</span></td>
 <td>Volterra operator, <span class="math inline">\(V(f)(x) = \int_0^x f(t)\, dt\)</span></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><span class="math inline">\(\lVert (x, y)\rVert = \lVert x\rVert + \lVert y\rVert\)</span></td>
 <td>Norm on <span class="math inline">\(X \times Y\)</span></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><span class="math inline">\(G_T\)</span></td>
 <td>Graph <span class="math inline">\(\{(x, T(x)) : x \in X\}\)</span> of <span class="math inline">\(T\)</span></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><span class="math inline">\(D(f) = f'\)</span></td>
 <td>Differentiation operator</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><span class="math inline">\(T_n \to T\)</span> strongly</td>
 <td><span class="math inline">\(T_n(x) \to T(x)\)</span> for every <span class="math inline">\(x\)</span></td>
 </tr>

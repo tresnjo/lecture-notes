@@ -50,9 +50,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-6b1cb3dabe498f88a5e087de248f66f6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-8e8c2a361cd118d3511a4c2c93556f82.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-6b1cb3dabe498f88a5e087de248f66f6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-b55601da78de6aa99bfb481e9b682956.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-fe578730f39f51e1e9cc9cc3aa7e5b75.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-b55601da78de6aa99bfb481e9b682956.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -257,7 +257,7 @@ ul.task-list li input[type="checkbox"] {
       cx = W / 2; cy = H / 2; R = W * 0.4; anchor = null;
     }
     function radius(b) { return R * zoom * shrink * (0.24 + 0.76 * b.f); }
-    function speed(b) { var x = radius(b) / (R * shrink); return 0.06 * Math.pow(x, -1.5); }                // Kepler-ish
+    function speed(b) { var x = 0.24 + 0.76 * b.f; return 0.06 * Math.pow(x, -1.5); }                // Kepler-ish
     function project(rad, inc, node, a) {
       var x = rad * Math.cos(a), z = rad * Math.sin(a);
       var y1 = -z * Math.sin(inc), z1 = z * Math.cos(inc);
@@ -280,7 +280,7 @@ ul.task-list li input[type="checkbox"] {
     function placeSystems() {
       systems.forEach(function (s) { s.q = { x: cx + (s.slot[0] - 0.5) * W * zoom, y: cy + (s.slot[1] - 0.5) * H * zoom, d: -1, k: 1 }; });
       extBodies.forEach(function (b) {
-        var c = b.s.q, rs = Math.min(W, H) * 0.075 * zoom, a = b.a0 + t * 0.32 / Math.sqrt(zoom);
+        var c = b.s.q, rs = Math.min(W, H) * 0.075 * zoom, a = b.a0 + t * 0.32;
         b.q = { x: c.x + rs * Math.cos(a) + b.off.x, y: c.y + rs * 0.42 * Math.sin(a) + b.off.y, d: c.d + rs * Math.sin(a), k: c.k };
       });
     }
@@ -1264,7 +1264,7 @@ window.Quarto = {
 
 </head>
 
-<body class="nav-sidebar docked nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+<body class="nav-sidebar docked nav-fixed slimcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -1564,7 +1564,7 @@ window.Quarto = {
 </nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content" tabindex="-1">
+<main class="content page-columns page-full" id="quarto-document-content" tabindex="-1">
 
 
 <header id="title-block-header" class="quarto-title-block default">
@@ -1587,7 +1587,7 @@ window.Quarto = {
 
 
 <p>Before we discuss the Baire category theorem, which is concerned with classifying sets as topologically small or large, we first remind the reader of what the interior and closure mean (in a topological sense).</p>
-<section id="interior-closure-and-boundary" class="level2">
+<section id="interior-closure-and-boundary" class="level2 page-columns page-full">
 <h2 class="anchored" data-anchor-id="interior-closure-and-boundary">Interior, closure and boundary</h2>
 <div id="r-7-1" class="definition-box callout callout-style-default callout-note no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -1606,10 +1606,10 @@ window.Quarto = {
 <li><em>Exterior:</em> <span class="math inline">\(\operatorname{ext}(A) = \operatorname{int}(A^c) = (\overline A)^c\)</span>, the interior of the complement.</li>
 <li><em>Boundary:</em> <span class="math inline">\(\partial A = \overline A \setminus A^\circ\)</span>, the points in the closure but not in the interior.</li>
 </ul>
-<p><em>Complement relations:</em> <span class="math display">\[\operatorname{int}(A^c) = (\overline A)^c, \qquad \overline{A^c} = (A^\circ)^c.\]</span> Notice that if <span class="math inline">\(A\)</span> is open in <span class="math inline">\(X\)</span> then <span class="math inline">\(A^\circ = A\)</span>, and similarly if <span class="math inline">\(A\)</span> is closed in <span class="math inline">\(X\)</span> then <span class="math inline">\(\overline A = A\)</span>.</p>
+<p><em>Complement relations:</em><a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a> <span class="math display">\[\operatorname{int}(A^c) = (\overline A)^c, \qquad \overline{A^c} = (A^\circ)^c.\]</span> Notice that if <span class="math inline">\(A\)</span> is open in <span class="math inline">\(X\)</span> then <span class="math inline">\(A^\circ = A\)</span>, and similarly if <span class="math inline">\(A\)</span> is closed in <span class="math inline">\(X\)</span> then <span class="math inline">\(\overline A = A\)</span>.</p>
 </div>
 </div>
-<div id="fig-l07-interior" class="quarto-float quarto-figure quarto-figure-center anchored">
+<div class="no-row-height column-margin column-container"><div id="fn1"><p><sup>1</sup>&nbsp;A way to remember the second relation <span class="math inline">\(\overline{A^c} = (A^\circ)^c\)</span>: both sides take the same two kinds of steps, in opposite order and with closure and interior swapped. On the left we first take the complement and then the closure; on the right we first take the interior and then the complement. This makes sense once we look at <a href="#r-7-2">Example 7.2</a>.</p></div></div><div id="fig-l07-interior" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-l07-interior-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="themed-figure" style="max-width: 440px; margin: 0 auto;"><img src="images/l07-interior-light.svg" class="light-content figure-img" alt="A set A in X with its boundary drawn as an outline; a small ball around an interior point lies in A, a ball around a boundary point meets both A and its complement, and a ball around an exterior point misses A."><img src="images/l07-interior-dark.svg" class="dark-content figure-img" alt="A set A in X with its boundary drawn as an outline; a small ball around an interior point lies in A, a ball around a boundary point meets both A and its complement, and a ball around an exterior point misses A."></div>
@@ -1619,124 +1619,42 @@ Figure&nbsp;7.1: Interior, boundary and exterior of a set <span class="math inli
 </figcaption>
 </figure>
 </div>
-<p>The complement relations can be checked by following the two sides step by step (<a href="#fig-viz-complement-1" class="quarto-xref">Figure&nbsp;<span>7.2</span></a>).</p>
-<div id="fig-viz-complement-1" class="quarto-float quarto-figure quarto-figure-center anchored">
-<figure class="quarto-float quarto-float-fig figure">
-<div aria-describedby="fig-viz-complement-1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div id="viz-complement-1" class="viz"></div>
-<script>
-(function() {
-  if (typeof React === 'undefined') return;
-  const { useState } = React;
-  function ComplementRelations() {
-    const ACCENT = "#b08a1e";
-    const BORDER = "rgba(128,128,128,0.35)";
-    const TEXT = "var(--bs-body-color, #222)";
-    const MUTED = "var(--bs-secondary-color, #777)";
-    const BG = "var(--bs-body-bg, #fff)";
-    const BLUE = "#4a7ab5";
-    const W = 560, H = 270, PW = 250, PH = 190, GAP = 60;
-    const el = React.createElement;
-
-    // A set is described by: region ("in" = inside the ellipse, "out" = outside), which parts of
-    // the ellipse boundary it contains (top / bottom), and whether it contains the puncture p
-    // (a point inside the ellipse) and the isolated point q (outside the ellipse).
-    const A      = { region: "in",  top: true,  bottom: false, p: false, q: true  };
-    const CL_A   = { region: "in",  top: true,  bottom: true,  p: true,  q: true  };
-    const C_CL_A = { region: "out", top: false, bottom: false, p: false, q: false };
-    const AC     = { region: "out", top: false, bottom: true,  p: true,  q: false };
-    const INT_AC = { region: "out", top: false, bottom: false, p: false, q: false };
-    const INT_A  = { region: "in",  top: false, bottom: false, p: false, q: false };
-    const C_INT_A= { region: "out", top: true,  bottom: true,  p: true,  q: true  };
-    const CL_AC  = { region: "out", top: true,  bottom: true,  p: true,  q: true  };
-
-    const RELS = [
-      { name: "int(Aᶜ) = (Ā)ᶜ",
-        left:  [["A", A], ["Ā", CL_A], ["(Ā)ᶜ", C_CL_A]],
-        right: [["A", A], ["Aᶜ", AC], ["int(Aᶜ)", INT_AC]],
-        notes: ["Start from the same set A. The top edge and the point q belong to A; the bottom edge (dashed) and the puncture p do not.",
-                "Left: take the closure, adding the whole edge and p. Right: take the complement.",
-                "Left: complement of the closure. Right: interior of the complement, which drops the bottom edge and p, since every ball around them meets A.",
-                "The two results are the same set: int(Aᶜ) = (Ā)ᶜ."] },
-      { name: "closure(Aᶜ) = (A°)ᶜ",
-        left:  [["A", A], ["A°", INT_A], ["(A°)ᶜ", C_INT_A]],
-        right: [["A", A], ["Aᶜ", AC], ["closure(Aᶜ)", CL_AC]],
-        notes: ["Start from the same set A. The top edge and the point q belong to A; the bottom edge (dashed) and the puncture p do not.",
-                "Left: take the interior, dropping the top edge and q. Right: take the complement.",
-                "Left: complement of the interior. Right: closure of the complement, which adds the top edge and q, since every ball around them meets Aᶜ.",
-                "The two results are the same set: closure(Aᶜ) = (A°)ᶜ."] },
-    ];
-
-    const [rel, setRel] = useState(0);
-    const [step, setStep] = useState(0);
-    const R = RELS[rel];
-    const k = Math.min(step, 2);
-    const equal = step === 3;
-
-    function panel(ox, label, S, key, hl) {
-      const cx = ox + PW / 2, cy = 30 + PH / 2, rx = 78, ry = 52;
-      const px = cx - 18, py = cy + 6;           // puncture p
-      const qx = ox + PW - 34, qy = 30 + 30;     // isolated point q
-      const col = hl ? ACCENT : BLUE;
-      const ell = "M " + (cx - rx) + " " + cy + " A " + rx + " " + ry + " 0 1 0 " + (cx + rx) + " " + cy + " A " + rx + " " + ry + " 0 1 0 " + (cx - rx) + " " + cy + " Z";
-      const rect = "M " + ox + " 30 h " + PW + " v " + PH + " h " + (-PW) + " Z";
-      const topArc = "M " + (cx - rx) + " " + cy + " A " + rx + " " + ry + " 0 0 1 " + (cx + rx) + " " + cy;
-      const botArc = "M " + (cx + rx) + " " + cy + " A " + rx + " " + ry + " 0 0 1 " + (cx - rx) + " " + cy;
-      const edge = (d, on, kk) => el("path", { key: kk, d, fill: "none", stroke: on ? col : MUTED,
-        strokeWidth: on ? 3 : 1.2, strokeDasharray: on ? "none" : "5 4", opacity: on ? 1 : 0.8 });
-      const dot = (x, y, on, name, kk) => [
-        el("circle", { key: kk, cx: x, cy: y, r: 4.5, fill: on ? col : BG, stroke: on ? col : MUTED, strokeWidth: 1.5 }),
-        el("text", { key: kk + "t", x: x + 8, y: y - 6, fontSize: 14, fontStyle: "italic", fontFamily: "inherit", fill: MUTED }, name)
-      ];
-      return el("g", { key },
-        el("path", { d: rect, fill: "none", stroke: BORDER }),
-        el("path", { d: S.region === "in" ? ell : rect + " " + ell, fill: col, fillOpacity: 0.2, fillRule: "evenodd", stroke: "none" }),
-        edge(topArc, S.top, "top"), edge(botArc, S.bottom, "bot"),
-        dot(px, py, S.p, "p", "p"), dot(qx, qy, S.q, "q", "q"),
-        el("text", { x: cx, y: 30 + PH + 26, textAnchor: "middle", fontSize: 17, fontStyle: "italic", fontFamily: "inherit",
-          fill: hl ? ACCENT : TEXT, fontWeight: hl ? 700 : 400 }, label)
-      );
-    }
-
-    const btn = (primary, active) => ({
-      fontFamily: "inherit", fontSize: 15, padding: "3px 12px", borderRadius: 4, cursor: "pointer", background: "transparent",
-      border: "1px solid " + (primary || active ? ACCENT : BORDER), color: primary || active ? ACCENT : TEXT,
-      fontWeight: primary ? 700 : 400, opacity: primary && equal ? 0.45 : 1,
-    });
-
-    const L = R.left[k], Rr = R.right[k];
-    return el("div", { style: { fontFamily: "inherit", color: TEXT } },
-      el("div", { style: { display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center", marginBottom: 6 } },
-        el("button", { onClick: () => setStep(Math.min(3, step + 1)), disabled: equal, style: btn(true) }, "Next step"),
-        el("button", { onClick: () => setStep(0), style: btn(false) }, "Reset"),
-        RELS.map((r, i) => el("button", { key: i, onClick: () => { setRel(i); setStep(0); }, style: btn(false, rel === i) }, r.name))
-      ),
-      el("div", { style: { fontSize: 14, fontStyle: "italic", color: MUTED, minHeight: 44 } }, R.notes[step]),
-      el("svg", { width: "100%", viewBox: "0 0 " + W + " " + H, style: { display: "block", background: "transparent" } },
-        panel(0, L[0], L[1], "L", equal),
-        el("text", { x: W / 2, y: 30 + PH / 2 + 8, textAnchor: "middle", fontSize: 26, fontFamily: "inherit",
-          fill: equal ? ACCENT : MUTED }, equal ? "=" : "·"),
-        panel(PW + GAP, Rr[0], Rr[1], "R", equal)
-      )
-    );
-  }
-  var el = document.getElementById('viz-complement-1');
-  if (el) ReactDOM.createRoot(el).render(React.createElement(ComplementRelations));
-})();
-</script>
-</div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-viz-complement-1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;7.2: Interactive: the complement relations. The set <span class="math inline">\(A\)</span> contains its top edge (solid) but not its bottom edge (dashed), has a missing point <span class="math inline">\(p\)</span> and an isolated point <span class="math inline">\(q\)</span>. Taking the closure and then the complement (left) gives the same set as taking the complement and then the interior (right), and similarly for the second relation.
-</figcaption>
-</figure>
-</div>
-<div id="r-7-2" class="definition-box callout callout-style-default callout-note no-icon callout-titled">
+<div id="r-7-2" class="example-box callout callout-style-default callout-caution no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span><strong>Definition 7.2</strong> (Empty interior).
+<span class="screen-reader-only">Caution</span><strong>Example 7.2</strong> (Deriving the complement relations).
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Derive the complement relations of <a href="#r-7-1">Definition 7.1</a>.</p>
+<div class="proof-box callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>A set <span class="math inline">\(U\)</span> is open with <span class="math inline">\(U \subseteq A^c\)</span> if and only if <span class="math inline">\(F = U^c\)</span> is closed with <span class="math inline">\(F \supseteq A\)</span>. Hence, by de Morgan’s law, <span class="math display">\[\operatorname{int}(A^c) = \bigcup_{\substack{U \text{ open} \\ U \subseteq A^c}} U = \bigcup_{\substack{F \text{ closed} \\ F \supseteq A}} F^c = \Bigl(\bigcap_{\substack{F \text{ closed} \\ F \supseteq A}} F\Bigr)^c = (\overline A)^c.\]</span> The second relation follows from the first applied to <span class="math inline">\(A^c\)</span> instead of <span class="math inline">\(A\)</span>. Since <span class="math inline">\((A^c)^c = A\)</span>, it gives <span class="math display">\[\operatorname{int}(A) = \bigl(\overline{A^c}\bigr)^c.\]</span> Taking complements of both sides gives <span class="math inline">\((A^\circ)^c = \overline{A^c}\)</span>.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div id="r-7-3" class="definition-box callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span><strong>Definition 7.3</strong> (Empty interior).
 </div>
 </div>
 <div class="callout-body-container callout-body">
@@ -1744,13 +1662,13 @@ Figure&nbsp;7.2: Interactive: the complement relations. The set <span class="mat
 </div>
 </div>
 <p>Examples of sets in <span class="math inline">\(\mathbb R\)</span> with empty interior are the rationals <span class="math inline">\(\mathbb Q\)</span>, since any open interval <span class="math inline">\((a, b)\)</span> contains irrationals, so no open interval sits in <span class="math inline">\(\mathbb Q\)</span>. The same holds for the set <span class="math inline">\(\{0\}\)</span>, whereas <span class="math inline">\([0, 1]\)</span> does not have empty interior, since <span class="math inline">\((0, 1) \subseteq [0, 1]\)</span> is open.</p>
-<div id="r-7-3" class="example-box callout callout-style-default callout-caution no-icon callout-titled">
+<div id="r-7-4" class="example-box callout callout-style-default callout-caution no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Caution</span><strong>Example 7.3</strong> (Boundary of an interval).
+<span class="screen-reader-only">Caution</span><strong>Example 7.4</strong> (Boundary of an interval).
 </div>
 </div>
 <div class="callout-body-container callout-body">
@@ -1758,13 +1676,13 @@ Figure&nbsp;7.2: Interactive: the complement relations. The set <span class="mat
 </div>
 </div>
 <p>This is expected and lines up with our intuition. However, for some subsets the boundary can actually be larger than the subset itself!</p>
-<div id="r-7-4" class="example-box callout callout-style-default callout-caution no-icon callout-titled">
+<div id="r-7-5" class="example-box callout callout-style-default callout-caution no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Caution</span><strong>Example 7.4</strong> (Boundary of <span class="math inline">\(\mathbb Q\)</span>).
+<span class="screen-reader-only">Caution</span><strong>Example 7.5</strong> (Boundary of <span class="math inline">\(\mathbb Q\)</span>).
 </div>
 </div>
 <div class="callout-body-container callout-body">
@@ -1774,43 +1692,43 @@ Figure&nbsp;7.2: Interactive: the complement relations. The set <span class="mat
 </section>
 <section id="baire-spaces" class="level2">
 <h2 class="anchored" data-anchor-id="baire-spaces">Baire spaces</h2>
-<div id="r-7-5" class="definition-box callout callout-style-default callout-note no-icon callout-titled">
+<div id="r-7-6" class="definition-box callout callout-style-default callout-note no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span><strong>Definition 7.5</strong> (Baire space).
+<span class="screen-reader-only">Note</span><strong>Definition 7.6</strong> (Baire space).
 </div>
 </div>
 <div class="callout-body-container callout-body">
 <p>A metric (or topological) space <span class="math inline">\(X\)</span> is a <em>Baire space</em> if, given any countable collection of closed sets with empty interior <span class="math inline">\(C_1, C_2, C_3, \ldots \subseteq X\)</span>, the union <span class="math inline">\(\bigcup_{n=1}^\infty C_n\)</span> has empty interior.</p>
 </div>
 </div>
-<p>In other words, in a Baire space, countable unions of “thin” sets (those with empty interior) produce new “thin” sets. This can be motivated by thinking of straight lines in <span class="math inline">\(\mathbb R^2\)</span> as our sets <span class="math inline">\(C_n\)</span>. They are closed, and their interior is empty since no open ball fits around any point of a straight line (<a href="#fig-l07-lines" class="quarto-xref">Figure&nbsp;<span>7.3</span></a>).</p>
+<p>In other words, in a Baire space, countable unions of “thin” sets (those with empty interior) produce new “thin” sets. This can be motivated by thinking of straight lines in <span class="math inline">\(\mathbb R^2\)</span> as our sets <span class="math inline">\(C_n\)</span>. They are closed, and their interior is empty since no open ball fits around any point of a straight line (<a href="#fig-l07-lines" class="quarto-xref">Figure&nbsp;<span>7.2</span></a>).</p>
 <div id="fig-l07-lines" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-l07-lines-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="themed-figure" style="max-width: 520px; margin: 0 auto;"><img src="images/l07-lines-light.svg" class="light-content figure-img" alt="Four straight lines in the plane; small balls around a point on one line and around an intersection point both stick out of the lines."><img src="images/l07-lines-dark.svg" class="dark-content figure-img" alt="Four straight lines in the plane; small balls around a point on one line and around an intersection point both stick out of the lines."></div>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-l07-lines-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;7.3: Straight lines <span class="math inline">\(C_1, \ldots, C_4\)</span> in <span class="math inline">\(\mathbb R^2\)</span>. Every ball around a point <span class="math inline">\(p\)</span> on a line, or even around an intersection point <span class="math inline">\(q\)</span> of two lines, contains points outside all the lines. Adding countably many more lines does not change this, as <span class="math inline">\(\mathbb R^2\)</span> is a Baire space (<a href="#r-7-8">Theorem 7.8</a>).
+Figure&nbsp;7.2: Straight lines <span class="math inline">\(C_1, \ldots, C_4\)</span> in <span class="math inline">\(\mathbb R^2\)</span>. Every ball around a point <span class="math inline">\(p\)</span> on a line, or even around an intersection point <span class="math inline">\(q\)</span> of two lines, contains points outside all the lines. Adding countably many more lines does not change this, as <span class="math inline">\(\mathbb R^2\)</span> is a Baire space (<a href="#r-7-9">Theorem 7.9</a>).
 </figcaption>
 </figure>
 </div>
-<div id="r-7-6" class="example-box callout callout-style-default callout-caution no-icon callout-titled">
+<div id="r-7-7" class="example-box callout callout-style-default callout-caution no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Caution</span><strong>Example 7.6</strong> (<span class="math inline">\(\mathbb Q\)</span> is not a Baire space).
+<span class="screen-reader-only">Caution</span><strong>Example 7.7</strong> (<span class="math inline">\(\mathbb Q\)</span> is not a Baire space).
 </div>
 </div>
 <div class="callout-body-container callout-body">
 <p>Show that <span class="math inline">\(\mathbb Q\)</span>, with the metric <span class="math inline">\(d(x, y) = |x - y|\)</span>, is not a Baire space.</p>
 <div class="proof-box callout callout-style-default callout-note no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
@@ -1819,62 +1737,29 @@ Figure&nbsp;7.3: Straight lines <span class="math inline">\(C_1, \ldots, C_4\)</
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-6" class="callout-6-contents callout-collapse collapse">
+<div id="callout-8" class="callout-8-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>We start by enumerating the rationals <span class="math inline">\(\mathbb Q = \{a_1, a_2, \ldots\}\)</span> and let <span class="math inline">\(C_n = \{a_n\}\)</span>.</p>
 <ul>
 <li><span class="math inline">\(C_n\)</span> is closed (<span class="math inline">\(\overline{C_n} = C_n\)</span>), and <span class="math inline">\(C_n^\circ = \emptyset\)</span> in <span class="math inline">\(\mathbb Q\)</span>: every ball <span class="math inline">\((a_n - \varepsilon, a_n + \varepsilon) \cap \mathbb Q\)</span> contains other rationals, such as <span class="math inline">\(a_n + \frac1k\)</span> for <span class="math inline">\(\frac1k &lt; \varepsilon\)</span>, so no ball fits inside <span class="math inline">\(\{a_n\}\)</span>.</li>
-<li>But <span class="math inline">\(\bigcup_{n=1}^\infty C_n = \mathbb Q\)</span>, and <span class="math inline">\(\mathbb Q^\circ = \mathbb Q \neq \emptyset\)</span>, since the whole space is always open in itself (<a href="#r-7-7">Proposition 7.7</a> below).</li>
+<li>But <span class="math inline">\(\bigcup_{n=1}^\infty C_n = \mathbb Q\)</span>, and <span class="math inline">\(\mathbb Q^\circ = \mathbb Q \neq \emptyset\)</span>, since the whole space is always open in itself (<a href="#r-7-8">Proposition 7.8</a> below).</li>
 </ul>
 </div>
 </div>
 </div>
 </div>
 </div>
-<div id="r-7-7" class="proposition-box callout callout-style-default callout-important no-icon callout-titled">
+<div id="r-7-8" class="proposition-box callout callout-style-default callout-important no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Important</span><strong>Proposition 7.7</strong> (Interior of the full space).
+<span class="screen-reader-only">Important</span><strong>Proposition 7.8</strong> (Interior of the full space).
 </div>
 </div>
 <div class="callout-body-container callout-body">
 <p>For any topological space <span class="math inline">\((X, \mathcal O)\)</span>, the interior of <span class="math inline">\(X\)</span> is <span class="math inline">\(X\)</span> itself: <span class="math display">\[X^\circ = X.\]</span></p>
-<div class="proof-box callout callout-style-default callout-note no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Proof
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-8" class="callout-8-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<p>The interior is the largest open set contained in <span class="math inline">\(X\)</span>. Since <span class="math inline">\(X \in \mathcal O\)</span> (the whole space is always open by the axioms of a topology) and <span class="math inline">\(X \subseteq X\)</span>, we have <span class="math inline">\(X^\circ = X\)</span>. <span class="math inline">\(\square\)</span></p>
-</div>
-</div>
-</div>
-</div>
-</div>
-</section>
-<section id="the-baire-category-theorem" class="level2">
-<h2 class="anchored" data-anchor-id="the-baire-category-theorem">The Baire category theorem</h2>
-<p>We are now ready to state the Baire category theorem, which allows us to decide when a metric space is also a Baire space (it turns out completeness plays an important role!). This theorem is useful in functional analysis, as many infinite-dimensional spaces are complete metric spaces, and as we will see soon, it provides the foundation for a plethora of theorems.</p>
-<div id="r-7-8" class="theorem-box callout callout-style-default callout-important no-icon callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Important</span><strong>Theorem 7.8</strong> (Baire category theorem). <a href="#ref-1">[1, Thm. 4.12]</a>
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Every complete metric space is a Baire space: if <span class="math inline">\(C_1, C_2, \ldots \subseteq X\)</span> are closed with <span class="math inline">\(C_n^\circ = \emptyset\)</span>, then <span class="math display">\[\Bigl(\bigcup_{n=1}^\infty C_n\Bigr)^\circ = \emptyset.\]</span></p>
 <div class="proof-box callout callout-style-default callout-note no-icon callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-10-contents" aria-controls="callout-10" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -1887,8 +1772,41 @@ Figure&nbsp;7.3: Straight lines <span class="math inline">\(C_1, \ldots, C_4\)</
 </div>
 <div id="callout-10" class="callout-10-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
+<p>The interior is the largest open set contained in <span class="math inline">\(X\)</span>. Since <span class="math inline">\(X \in \mathcal O\)</span> (the whole space is always open by the axioms of a topology) and <span class="math inline">\(X \subseteq X\)</span>, we have <span class="math inline">\(X^\circ = X\)</span>. <span class="math inline">\(\square\)</span></p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="the-baire-category-theorem" class="level2">
+<h2 class="anchored" data-anchor-id="the-baire-category-theorem">The Baire category theorem</h2>
+<p>We are now ready to state the Baire category theorem, which allows us to decide when a metric space is also a Baire space (it turns out completeness plays an important role!). This theorem is useful in functional analysis, as many infinite-dimensional spaces are complete metric spaces, and as we will see soon, it provides the foundation for a plethora of theorems.</p>
+<div id="r-7-9" class="theorem-box callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span><strong>Theorem 7.9</strong> (Baire category theorem). <a href="#ref-1">[1, Thm. 4.12]</a>
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Every complete metric space is a Baire space: if <span class="math inline">\(C_1, C_2, \ldots \subseteq X\)</span> are closed with <span class="math inline">\(C_n^\circ = \emptyset\)</span>, then <span class="math display">\[\Bigl(\bigcup_{n=1}^\infty C_n\Bigr)^\circ = \emptyset.\]</span></p>
+<div class="proof-box callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-12-contents" aria-controls="callout-12" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Proof
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-12" class="callout-12-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
 <p>Let <span class="math inline">\(X\)</span> be a complete metric space, and let <span class="math inline">\(C_1, C_2, \ldots \subseteq X\)</span> be closed subsets with empty interior. We need to show that <span class="math inline">\(\bigcup_n C_n\)</span> has empty interior.</p>
-<p>Let <span class="math inline">\(x_0 \in X\)</span> and <span class="math inline">\(\varepsilon &gt; 0\)</span>. We will find <span class="math inline">\(x \in B_\varepsilon(x_0)\)</span> with <span class="math inline">\(x \notin C_n\)</span> for all <span class="math inline">\(n\)</span>. Then <span class="math inline">\(x \in B_\varepsilon(x_0) \setminus \bigcup_n C_n\)</span>, and so <span class="math inline">\(B_\varepsilon(x_0) \not\subseteq \bigcup_n C_n\)</span>. Since <span class="math inline">\(x_0\)</span> and <span class="math inline">\(\varepsilon\)</span> are arbitrary, no open ball is contained in <span class="math inline">\(\bigcup_n C_n\)</span>, meaning it has empty interior.</p>
+<p>Let <span class="math inline">\(x_0 \in X\)</span> and <span class="math inline">\(\varepsilon &gt; 0\)</span>. We will find <span class="math inline">\(x \in B_\varepsilon(x_0)\)</span> with <span class="math inline">\(x \notin C_n\)</span> for all <span class="math inline">\(n\)</span>. Then <span class="math inline">\(x \in B_\varepsilon(x_0) \setminus \bigcup_n C_n\)</span>, so we have found a point in the ball that is not in the union, and thus <span class="math inline">\(B_\varepsilon(x_0)\)</span> cannot be a subset of it: <span class="math inline">\(B_\varepsilon(x_0) \not\subseteq \bigcup_n C_n\)</span>. Since <span class="math inline">\(x_0\)</span> and <span class="math inline">\(\varepsilon\)</span> are arbitrary, no open ball is contained in <span class="math inline">\(\bigcup_n C_n\)</span>, meaning it has empty interior.</p>
 <p><em>Step 1.</em> Since <span class="math inline">\(C_1^\circ = \emptyset\)</span>, we have <span class="math inline">\(B_\varepsilon(x_0) \not\subseteq C_1\)</span>, which allows us to pick <span class="math inline">\(x_1 \in B_\varepsilon(x_0) \setminus C_1\)</span>. Since <span class="math inline">\(B_\varepsilon(x_0) \setminus C_1 = B_\varepsilon(x_0) \cap C_1^c\)</span> is open (an intersection of two open sets, as <span class="math inline">\(C_1\)</span> is closed), by the definition of open sets (<a href="./lecture-01.html#r-1-7">Definition 1.7</a>) we can choose <span class="math inline">\(r_1 &gt; 0\)</span> with <span class="math inline">\(r_1 &lt; 1\)</span> and <span class="math display">\[\overline{B_{r_1}}(x_1) \subseteq B_\varepsilon(x_0) \quad \text{and} \quad \overline{B_{r_1}}(x_1) \cap C_1 = \emptyset.\]</span></p>
 <p><em>Step 2.</em> Since <span class="math inline">\(C_2^\circ = \emptyset\)</span>, we have <span class="math inline">\(B_{r_1}(x_1) \not\subseteq C_2\)</span>, which allows us to pick <span class="math inline">\(x_2 \in B_{r_1}(x_1) \setminus C_2\)</span>. Choose <span class="math inline">\(r_2 &gt; 0\)</span> with <span class="math inline">\(r_2 &lt; \frac12\)</span> and <span class="math display">\[\overline{B_{r_2}}(x_2) \subseteq B_{r_1}(x_1) \quad \text{and} \quad \overline{B_{r_2}}(x_2) \cap C_2 = \emptyset.\]</span></p>
 <p><em>Inductively</em>, pick <span class="math inline">\(x_n \in X\)</span> and <span class="math inline">\(r_n &gt; 0\)</span> with <span class="math inline">\(r_n &lt; \frac{1}{2^{n-1}}\)</span> and <span class="math display">\[B_\varepsilon(x_0) \supseteq \overline{B_{r_1}}(x_1) \supseteq \overline{B_{r_2}}(x_2) \supseteq \cdots \supseteq \overline{B_{r_n}}(x_n) \supseteq \cdots\]</span> and <span class="math inline">\(\overline{B_{r_n}}(x_n) \cap C_n = \emptyset\)</span> for all <span class="math inline">\(n\)</span>.</p>
@@ -1899,7 +1817,7 @@ Figure&nbsp;7.3: Straight lines <span class="math inline">\(C_1, \ldots, C_4\)</
 </div>
 </div>
 </div>
-<p>The interactive figure below walks through the proof, with straight lines as the closed sets <span class="math inline">\(C_n\)</span>. Each new line is chosen to cut through the current ball, which is the hardest case for the construction.</p>
+<p>The interactive figure below walks through the proof in <span class="math inline">\(X = \mathbb R^2\)</span>, with straight lines as the closed sets <span class="math inline">\(C_n\)</span>. All the <span class="math inline">\(C_n\)</span> are given in advance; at step <span class="math inline">\(n\)</span> the proof only deals with <span class="math inline">\(C_n\)</span>, which is highlighted.</p>
 <div id="fig-viz-baire-1" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-viz-baire-1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1923,19 +1841,19 @@ Figure&nbsp;7.3: Straight lines <span class="math inline">\(C_1, \ldots, C_4\)</
 
     function rng(seed) { let s = seed >>> 0; return () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; }
 
-    // Build the whole construction for a seed: x_0, eps, then for each n a line C_n through the
-    // current ball, a point x_n in the current open ball off C_n, and a radius r_n.
-    function build(seed) {
+    // Build the construction for a seed. The lines C_1, ..., C_N are fixed first, independently of
+    // the balls; then for each n a point x_n in the current open ball off C_n, and a radius r_n.
+    function build(seed, ballSeed) {
       const R = rng(seed);
-      const balls = [{ x: 0, y: 0, r: 1 }];       // B_eps(x_0) with eps = 1
       const lines = [];
       for (let n = 1; n <= NMAX; n++) {
-        const prev = balls[n - 1];
-        // line C_n through a point near the centre of the current ball
         const a = R() * Math.PI, ux = Math.cos(a), uy = Math.sin(a);
-        const t = (R() - 0.5) * 0.5 * prev.r, s = (R() - 0.5) * 0.5 * prev.r;
-        const p = { x: prev.x + t * -uy + s * ux, y: prev.y + t * ux + s * uy };
-        const line = { p, ux, uy };
+        lines.push({ p: { x: (R() - 0.5) * 3.2, y: (R() - 0.5) * 2.4 }, ux, uy });
+      }
+      const Q = rng(ballSeed * 7919 + 13);
+      const balls = [{ x: (Q() - 0.5) * 2.2, y: (Q() - 0.5) * 1.6, r: 0.35 + 0.45 * Q() }];   // B_eps(x_0)
+      for (let n = 1; n <= NMAX; n++) {
+        const prev = balls[n - 1], L = lines[n - 1], p = L.p, ux = L.ux, uy = L.uy;
         const dist = (q) => Math.abs((q.x - p.x) * -uy + (q.y - p.y) * ux);
         // pick x_n in the open ball, away from the line
         let q = null;
@@ -1944,19 +1862,23 @@ Figure&nbsp;7.3: Straight lines <span class="math inline">\(C_1, \ldots, C_4\)</
           const c = { x: prev.x + rr * Math.cos(th), y: prev.y + rr * Math.sin(th) };
           if (dist(c) > 0.22 * prev.r) { q = c; break; }
         }
-        if (!q) q = { x: prev.x + 0.5 * prev.r * -uy, y: prev.y + 0.5 * prev.r * ux };
+        if (!q) {
+          const side = ((prev.x - p.x) * -uy + (prev.y - p.y) * ux) >= 0 ? 1 : -1;
+          q = { x: prev.x + side * 0.5 * prev.r * -uy, y: prev.y + side * 0.5 * prev.r * ux };
+        }
         const room = prev.r - Math.hypot(q.x - prev.x, q.y - prev.y);
-        const r = 0.85 * Math.min(dist(q), room, Math.pow(2, -(n - 1)) * 0.999);
-        lines.push(line);
+        const r = 0.85 * Math.min(dist(q), room, balls[0].r * Math.pow(2, -(n - 1)) * 0.999);
         balls.push({ x: q.x, y: q.y, r });
       }
       return { balls, lines };
     }
 
     const [seed, setSeed] = useState(7);
+    const [ballSeed, setBallSeed] = useState(1);
     const [phase, setPhase] = useState(0);   // 0: B_eps(x_0); then 3 phases per n
     const [zoom, setZoom] = useState(true);
-    const data = React.useMemo(() => build(seed), [seed]);
+    const [nonce, setNonce] = useState(0);
+    const data = React.useMemo(() => build(seed, ballSeed), [seed, ballSeed]);
     const PMAX = 3 * NMAX + 1;
     const n = Math.min(NMAX, Math.ceil(phase / 3));
     const sub3 = phase === 0 ? 0 : ((phase - 1) % 3) + 1;   // 1: line, 2: point, 3: ball
@@ -1965,7 +1887,7 @@ Figure&nbsp;7.3: Straight lines <span class="math inline">\(C_1, \ldots, C_4\)</
 
     // target view: centre and half-width in world units
     const focus = data.balls[zoom ? doneBalls : 0];
-    const target = { cx: focus.x, cy: focus.y, hw: zoom ? Math.max(focus.r * 2.6, 1e-9) : 1.6 };
+    const target = { cx: zoom ? focus.x : 0, cy: zoom ? focus.y : 0, hw: zoom ? Math.max(focus.r * 2.6, 1e-9) : 2.0 };
     const [view, setView] = useState(target);
     const viewRef = useRef(view);
     useEffect(() => {
@@ -1980,7 +1902,33 @@ Figure&nbsp;7.3: Straight lines <span class="math inline">\(C_1, \ldots, C_4\)</
       };
       raf = requestAnimationFrame(tick);
       return () => cancelAnimationFrame(raf);
-    }, [target.cx, target.cy, target.hw]);
+    }, [target.cx, target.cy, target.hw, nonce]);
+
+    // manual zoom (wheel, about the cursor) and pan (mouse drag); the buttons re-centre
+    const svgRef = useRef(null), dragRef = useRef(null);
+    const toWorld = (sx, sy, v) => ({ x: v.cx + (sx - W / 2) * v.hw / (H / 2), y: v.cy - (sy - H / 2) * v.hw / (H / 2) });
+    const svgPt = (ev) => { const r = svgRef.current.getBoundingClientRect(); return [(ev.clientX - r.left) * W / r.width, (ev.clientY - r.top) * H / r.height]; };
+    useEffect(() => {
+      const node = svgRef.current; if (!node) return;
+      const onWheel = (ev) => {
+        ev.preventDefault();
+        const v = viewRef.current, [sx, sy] = svgPt(ev), w = toWorld(sx, sy, v);
+        const f = Math.exp(ev.deltaY * (ev.ctrlKey ? 0.01 : 0.0015));
+        const hw = Math.min(50, Math.max(1e-12, v.hw * f));
+        const nv = { cx: w.x - (sx - W / 2) * hw / (H / 2), cy: w.y + (sy - H / 2) * hw / (H / 2), hw };
+        viewRef.current = nv; setView(nv);
+      };
+      node.addEventListener("wheel", onWheel, { passive: false });
+      return () => node.removeEventListener("wheel", onWheel);
+    }, []);
+    const onDown = (ev) => { if (ev.pointerType === "touch") return; dragRef.current = svgPt(ev); ev.currentTarget.setPointerCapture(ev.pointerId); };
+    const onMove = (ev) => {
+      if (!dragRef.current) return;
+      const [sx, sy] = svgPt(ev), [ox, oy] = dragRef.current, v = viewRef.current, k = v.hw / (H / 2);
+      const nv = { cx: v.cx - (sx - ox) * k, cy: v.cy + (sy - oy) * k, hw: v.hw };
+      dragRef.current = [sx, sy]; viewRef.current = nv; setView(nv);
+    };
+    const onUp = () => { dragRef.current = null; };
 
     const S = (H / 2) / view.hw;
     const px = (x) => W / 2 + (x - view.cx) * S, py = (y) => H / 2 - (y - view.cy) * S;
@@ -2006,14 +1954,20 @@ Figure&nbsp;7.3: Straight lines <span class="math inline">\(C_1, \ldots, C_4\)</
     }
     const el = React.createElement;
 
-    const linesShown = data.lines.slice(0, phase === 0 ? 0 : n);
+    const linesShown = data.lines;
     const ballsShown = data.balls.slice(0, doneBalls + 1);
     const pointShown = phase > 0 && (sub3 >= 2 || final);
 
     let status;
-    if (phase === 0) status = "Start with an arbitrary open ball B(x₀, ε). We look for a point in it that lies in no Cₙ.";
+    if (phase === 0) status = "The closed sets C₁, C₂, … are given in advance. Start with an arbitrary open ball B(x₀, ε); we look for a point in it that lies in no Cₙ.";
     else if (final) status = "The radii go to 0, so (xₙ) is Cauchy. By completeness it has a limit x, which lies in every closed ball, hence in no Cₙ, and inside B(x₀, ε).";
-    else if (sub3 === 1) status = "Step " + n + ": the line C" + sub(n) + " has empty interior, so it cannot fill the current ball B(x" + sub(n - 1) + ", r" + sub(n - 1) + ").";
+    else if (sub3 === 1) {
+      const B = data.balls[n - 1], L = data.lines[n - 1];
+      const misses = Math.abs((B.x - L.p.x) * -L.uy + (B.y - L.p.y) * L.ux) >= B.r;
+      status = "Step " + n + ": now consider C" + sub(n) + (misses
+        ? ". It does not even meet the current ball B(x" + sub(n - 1) + ", r" + sub(n - 1) + "), so any point of the ball works."
+        : ". It has empty interior, so it cannot fill the current ball B(x" + sub(n - 1) + ", r" + sub(n - 1) + ").");
+    }
     else if (sub3 === 2) status = "Step " + n + ": pick x" + sub(n) + " in the current ball but off C" + sub(n) + ".";
     else status = "Step " + n + ": since C" + sub(n) + " is closed, a closed ball around x" + sub(n) + " of radius r" + sub(n) + " < 1/2" + sup(n - 1) + " misses C" + sub(n) + " and sits inside the previous ball.";
 
@@ -2034,18 +1988,41 @@ Figure&nbsp;7.3: Straight lines <span class="math inline">\(C_1, \ldots, C_4\)</
         el("button", { onClick: () => setPhase(Math.min(PMAX, phase + 1)), disabled: final, style: btn(true) }, "Next step"),
         el("button", { onClick: () => setPhase(0), style: btn(false) }, "Reset"),
         el("button", { onClick: () => { setSeed(1 + Math.floor(Math.random() * 1e6)); setPhase(0); }, style: btn(false) }, "New sets"),
-        el("button", { onClick: () => setZoom(!zoom), style: btn(false, zoom) }, zoom ? "Zoom: follow ball" : "Zoom: whole picture")
+        el("button", { onClick: () => { setBallSeed(1 + Math.floor(Math.random() * 1e6)); setPhase(0); }, style: btn(false) }, "New ball"),
+        el("button", { onClick: () => { setZoom(!zoom); setNonce(nonce + 1); }, style: btn(false, zoom) }, zoom ? "Zoom: follow ball" : "Zoom: whole picture")
       ),
       el("div", { style: { fontSize: 14, fontStyle: "italic", color: MUTED, minHeight: 44 } }, status),
-      el("svg", { width: "100%", viewBox: "0 0 " + W + " " + H, style: { display: "block", background: "transparent", overflow: "hidden" } },
+      el("svg", { ref: svgRef, width: "100%", viewBox: "0 0 " + W + " " + H, onPointerDown: onDown, onPointerMove: onMove, onPointerUp: onUp, onPointerCancel: onUp,
+        onDoubleClick: () => setNonce(nonce + 1),
+        style: { display: "block", background: "transparent", overflow: "hidden", cursor: "grab", userSelect: "none" } },
         el("defs", null, el("clipPath", { id: "baire-clip" }, el("rect", { x: 0, y: 0, width: W, height: H }))),
         el("g", { clipPath: "url(#baire-clip)" },
+          // R^2: grid and coordinate axes in world coordinates
+          (() => {
+            const hwx = view.hw * W / H, raw = view.hw / 2.5, p10 = Math.pow(10, Math.floor(Math.log10(raw)));
+            const step = [1, 2, 5, 10].map((m) => m * p10).find((v) => v >= raw);
+            const out = [];
+            const x0 = Math.ceil((view.cx - hwx) / step), x1 = Math.floor((view.cx + hwx) / step);
+            const y0 = Math.ceil((view.cy - view.hw) / step), y1 = Math.floor((view.cy + view.hw) / step);
+            for (let k = x0; k <= x1; k++) if (k !== 0) out.push(el("line", { key: "gx" + k, x1: px(k * step), y1: 0, x2: px(k * step), y2: H, stroke: BORDER, strokeWidth: 0.5, opacity: 0.6 }));
+            for (let k = y0; k <= y1; k++) if (k !== 0) out.push(el("line", { key: "gy" + k, x1: 0, y1: py(k * step), x2: W, y2: py(k * step), stroke: BORDER, strokeWidth: 0.5, opacity: 0.6 }));
+            const ax = px(0), ay = py(0);
+            if (ax > -1 && ax < W + 1) out.push(el("line", { key: "ay", x1: ax, y1: 0, x2: ax, y2: H, stroke: MUTED, strokeWidth: 1 }));
+            if (ay > -1 && ay < H + 1) out.push(el("line", { key: "ax", x1: 0, y1: ay, x2: W, y2: ay, stroke: MUTED, strokeWidth: 1 }));
+            const lab = (v) => Math.abs(v) >= 1e-3 && Math.abs(v) < 1e3 ? String(+v.toPrecision(3)) : v.toExponential(0);
+            const ly = Math.min(H - 6, Math.max(14, ay + 14)), lx = Math.min(W - 4, Math.max(4, ax - 5));
+            for (let k = x0; k <= x1; k++) if (k !== 0 && px(k * step) > 20 && px(k * step) < W - 20) out.push(el("text", { key: "tx" + k, x: px(k * step), y: ly, fontSize: 11, textAnchor: "middle", fill: MUTED, fontFamily: "inherit" }, lab(k * step)));
+            for (let k = y0; k <= y1; k++) if (k !== 0 && py(k * step) > 20 && py(k * step) < H - 20) out.push(el("text", { key: "ty" + k, x: lx, y: py(k * step) + 4, fontSize: 11, textAnchor: ax - 5 < 4 ? "start" : "end", fill: MUTED, fontFamily: "inherit" }, lab(k * step)));
+            return out;
+          })(),
           // lines C_1, ..., C_n
           linesShown.map((L, i) => {
-            const [x1, y1, x2, y2] = lineSeg(L), cur = i === n - 1 && !final;
+            const [x1, y1, x2, y2] = lineSeg(L), cur = phase > 0 && i === n - 1 && !final;
+            const future = !final && (phase === 0 || i > n - 1);
             const s = clipSeg(px(x1), py(y1), px(x2), py(y2));
             return s ? el("line", { key: "l" + i, x1: s[0], y1: s[1], x2: s[2], y2: s[3],
-              stroke: PLUM, strokeWidth: cur ? 2.2 : 1.2, opacity: cur ? 1 : 0.45 }) : null;
+              stroke: PLUM, strokeWidth: cur ? 2.4 : 1.1, opacity: cur ? 1 : (future ? 0.5 : 0.3),
+              strokeDasharray: future ? "5 4" : "none" }) : null;
           }),
           // balls: B(x_0, eps) open (dashed, blue); closed balls (gold)
           ballsShown.map((b, i) => {
@@ -2079,7 +2056,7 @@ Figure&nbsp;7.3: Straight lines <span class="math inline">\(C_1, \ldots, C_4\)</
             fontFamily: "inherit", fill: ACCENT, fontWeight: 700 }, "x = lim xₙ") : null
         ),
         el("text", { x: W - 8, y: H - 10, textAnchor: "end", fontSize: 12, fontFamily: "inherit", fill: MUTED },
-          "scale ×" + (1.6 / view.hw).toPrecision(3))
+          "scale ×" + (2.0 / view.hw).toPrecision(3))
       )
     );
   }
@@ -2089,25 +2066,25 @@ Figure&nbsp;7.3: Straight lines <span class="math inline">\(C_1, \ldots, C_4\)</
 </script>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-viz-baire-1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;7.4: Interactive: the proof of the Baire category theorem, step by step. The lines <span class="math inline">\(C_n\)</span> (plum) are closed with empty interior. The nested closed balls (gold) each miss one more line, and their centres <span class="math inline">\(x_n\)</span> converge to a point that lies on none of them.
+Figure&nbsp;7.3: Interactive: the proof of the Baire category theorem, step by step. The lines <span class="math inline">\(C_n\)</span> (plum) are closed with empty interior and fixed in advance; lines not yet dealt with are dashed, the current one is bold. Scroll to zoom, drag to pan, and double-click (or use the zoom button) to re-centre. The nested closed balls (gold) each miss one more line, and their centres <span class="math inline">\(x_n\)</span> converge to a point that lies on none of them.
 </figcaption>
 </figure>
 </div>
-<p>Note that the Baire category theorem is only an implication, so there exist Baire spaces which are not complete metric spaces. For example, any open subset of <span class="math inline">\(\mathbb R^n\)</span>, e.g.&nbsp;<span class="math inline">\((0, 1)\)</span>, is a Baire space but not complete under the Euclidean metric: the sequence <span class="math inline">\((x_n) = (\frac1n)\)</span> is Cauchy but converges to <span class="math inline">\(0 \notin (0, 1)\)</span>.</p>
-<p>The theorem also explains why the example with <span class="math inline">\(\mathbb Q\)</span> failed earlier under the metric <span class="math inline">\(|\cdot|\)</span> (<a href="#r-7-6">Example 7.6</a>): <span class="math inline">\(\mathbb Q\)</span> is not complete (<a href="./lecture-02.html#r-2-2">Example 2.2</a>). However, its completion <span class="math inline">\(\mathbb R\)</span> is complete under the same metric, and thus it is a Baire space. We can also make sense of our example with the lines in <span class="math inline">\(\mathbb R^2\)</span> (<a href="#fig-l07-lines" class="quarto-xref">Figure&nbsp;<span>7.3</span></a>): since <span class="math inline">\(\mathbb R^2\)</span> is complete, one would need an <em>uncountable</em> union of lines, such as all horizontal lines, to get a nonempty interior. We can now combine some results to state the following corollary.</p>
-<div id="r-7-9" class="theorem-box callout callout-style-default callout-important no-icon callout-titled">
+<p>Note that the Baire category theorem is only an implication, so there exist Baire spaces which are not complete metric spaces.</p>
+<p>The theorem also explains why the example with <span class="math inline">\(\mathbb Q\)</span> failed earlier under the metric <span class="math inline">\(|\cdot|\)</span> (<a href="#r-7-7">Example 7.7</a>): <span class="math inline">\(\mathbb Q\)</span> is not complete (<a href="./lecture-02.html#r-2-2">Example 2.2</a>). However, its completion <span class="math inline">\(\mathbb R\)</span> is complete under the same metric, and thus it is a Baire space. We can also make sense of our example with the lines in <span class="math inline">\(\mathbb R^2\)</span> (<a href="#fig-l07-lines" class="quarto-xref">Figure&nbsp;<span>7.2</span></a>): since <span class="math inline">\(\mathbb R^2\)</span> is complete, one would need an <em>uncountable</em> union of lines, such as all horizontal lines, to get a nonempty interior. We can now combine some results to state the following corollary.</p>
+<div id="r-7-10" class="theorem-box callout callout-style-default callout-important no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Important</span><strong>Corollary 7.9</strong> (Every finite-dimensional normed space is Baire).
+<span class="screen-reader-only">Important</span><strong>Corollary 7.10</strong> (Every finite-dimensional normed space is Baire).
 </div>
 </div>
 <div class="callout-body-container callout-body">
 <p>Every finite-dimensional normed space is a Baire space.</p>
 <div class="proof-box callout callout-style-default callout-note no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-12-contents" aria-controls="callout-12" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-14-contents" aria-controls="callout-14" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
@@ -2116,22 +2093,22 @@ Figure&nbsp;7.4: Interactive: the proof of the Baire category theorem, step by s
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-12" class="callout-12-contents callout-collapse collapse">
+<div id="callout-14" class="callout-14-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Every finite-dimensional normed vector space is complete, since all norms on it are equivalent (<a href="./lecture-01.html#r-1-11">Proposition 1.11</a>) and it is isomorphic to <span class="math inline">\(\mathbb R^n\)</span> or <span class="math inline">\(\mathbb C^n\)</span> (<a href="./lecture-01.html#r-1-12">Theorem 1.12</a>), which is complete. So it is a Banach space. Every normed vector space is a metric space with <span class="math inline">\(d(x, y) = \|x - y\|\)</span>, and completeness of the normed space is completeness of this metric space. By the Baire category theorem (<a href="#r-7-8">Theorem 7.8</a>), it is a Baire space. <span class="math inline">\(\square\)</span></p>
+<p>Every finite-dimensional normed vector space is complete, since all norms on it are equivalent (<a href="./lecture-01.html#r-1-11">Proposition 1.11</a>) and it is isomorphic to <span class="math inline">\(\mathbb R^n\)</span> or <span class="math inline">\(\mathbb C^n\)</span> (<a href="./lecture-01.html#r-1-12">Theorem 1.12</a>), which is complete. So it is a Banach space. Every normed vector space is a metric space with <span class="math inline">\(d(x, y) = \|x - y\|\)</span>, and completeness of the normed space is completeness of this metric space. By the Baire category theorem (<a href="#r-7-9">Theorem 7.9</a>), it is a Baire space. <span class="math inline">\(\square\)</span></p>
 </div>
 </div>
 </div>
 </div>
 </div>
 <p>We have seen that we can assign cardinalities to sets, and measures (see my <a href="../integration-theory/index.html">integration theory notes</a>). However, it turns out there is an additional way of assigning sizes to sets which is purely topological. These are referred to as <em>meagre</em> (topologically small) and <em>comeagre</em> (topologically large) sets.</p>
-<div id="r-7-10" class="definition-box callout callout-style-default callout-note no-icon callout-titled">
+<div id="r-7-11" class="definition-box callout callout-style-default callout-note no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span><strong>Definition 7.10</strong> (Nowhere dense, meagre, co-meagre, <span class="math inline">\(G_\delta\)</span>, <span class="math inline">\(F_\sigma\)</span>). <a href="#ref-1">[1, Defs. 4.11, 4.14]</a>
+<span class="screen-reader-only">Note</span><strong>Definition 7.11</strong> (Nowhere dense, meagre, co-meagre, <span class="math inline">\(G_\delta\)</span>, <span class="math inline">\(F_\sigma\)</span>). <a href="#ref-1">[1, Defs. 4.11, 4.14]</a>
 </div>
 </div>
 <div class="callout-body-container callout-body">
@@ -2147,17 +2124,65 @@ Figure&nbsp;7.4: Interactive: the proof of the Baire category theorem, step by s
 </ul>
 </div>
 </div>
-<div id="r-7-11" class="example-box callout callout-style-default callout-caution no-icon callout-titled">
+<div id="r-7-12" class="example-box callout callout-style-default callout-caution no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Caution</span><strong>Example 7.11</strong> (Complements).
+<span class="screen-reader-only">Caution</span><strong>Example 7.12</strong> (Complements).
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>A set <span class="math inline">\(Y \subseteq X\)</span> has a property in the left column if and only if its complement <span class="math inline">\(Y^c\)</span> has the property in the right column.</p>
+<p>A set <span class="math inline">\(Y \subseteq X\)</span> has a property in the left column if and only if its complement <span class="math inline">\(Y^c\)</span> has the property in the right column. Fill in the right column, and say what each equivalence follows from.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;"><span class="math inline">\(Y\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(Y^c\)</span></th>
+<th style="text-align: left;">Follows from</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">open</td>
+<td style="text-align: center;">?</td>
+<td style="text-align: left;">?</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">dense</td>
+<td style="text-align: center;">?</td>
+<td style="text-align: left;">?</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">co-meagre</td>
+<td style="text-align: center;">?</td>
+<td style="text-align: left;">?</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">dense interior</td>
+<td style="text-align: center;">?</td>
+<td style="text-align: left;">?</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(G_\delta\)</span></td>
+<td style="text-align: center;">?</td>
+<td style="text-align: left;">?</td>
+</tr>
+</tbody>
+</table>
+<div class="proof-box callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-17-contents" aria-controls="callout-17" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-17" class="callout-17-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -2180,7 +2205,7 @@ Figure&nbsp;7.4: Interactive: the proof of the Baire category theorem, step by s
 <tr class="odd">
 <td style="text-align: center;">co-meagre</td>
 <td style="text-align: center;">meagre</td>
-<td style="text-align: left;">Definition of co-meagre (<a href="#r-7-10">Definition 7.10</a>)</td>
+<td style="text-align: left;">Definition of co-meagre (<a href="#r-7-11">Definition 7.11</a>)</td>
 </tr>
 <tr class="even">
 <td style="text-align: center;">dense interior</td>
@@ -2196,13 +2221,16 @@ Figure&nbsp;7.4: Interactive: the proof of the Baire category theorem, step by s
 </table>
 </div>
 </div>
-<div id="r-7-12" class="proposition-box callout callout-style-default callout-important no-icon callout-titled">
+</div>
+</div>
+</div>
+<div id="r-7-13" class="proposition-box callout callout-style-default callout-important no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Important</span><strong>Proposition 7.12</strong> (Characterizations of Baire spaces).
+<span class="screen-reader-only">Important</span><strong>Proposition 7.13</strong> (Characterizations of Baire spaces).
 </div>
 </div>
 <div class="callout-body-container callout-body">
@@ -2214,7 +2242,7 @@ Figure&nbsp;7.4: Interactive: the proof of the Baire category theorem, step by s
 <li>If <span class="math inline">\(U_1, U_2, \ldots \subseteq X\)</span> are dense and open, then <span class="math inline">\(\bigcap_n U_n\)</span> is dense.</li>
 </ol>
 <div class="proof-box callout callout-style-default callout-note no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-16-contents" aria-controls="callout-16" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-19-contents" aria-controls="callout-19" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
@@ -2223,31 +2251,30 @@ Figure&nbsp;7.4: Interactive: the proof of the Baire category theorem, step by s
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-16" class="callout-16-contents callout-collapse collapse">
+<div id="callout-19" class="callout-19-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<ol type="1">
-<li><p><span class="math inline">\(\Leftrightarrow\)</span> (4) and (2) <span class="math inline">\(\Leftrightarrow\)</span> (3) follow via complements using de Morgan’s laws, <span class="math inline">\(\bigl(\bigcup_n Y_n\bigr)^c = \bigcap_n Y_n^c\)</span>, etc. Taking complements swaps open/closed, dense/empty interior, and meagre/co-meagre (<a href="#r-7-11">Example 7.11</a>).</p></li>
-<li><p><span class="math inline">\(\Rightarrow\)</span> (2): Let <span class="math inline">\(Y \subseteq X\)</span> be meagre, so <span class="math inline">\(Y = \bigcup_{n=1}^\infty Y_n\)</span> with each <span class="math inline">\(Y_n\)</span> nowhere dense. Set <span class="math inline">\(C_n := \overline{Y_n}\)</span>. Then each <span class="math inline">\(C_n\)</span> is closed, and <span class="math display">\[C_n^\circ = \bigl(\overline{Y_n}\bigr)^\circ = \emptyset,\]</span> since <span class="math inline">\(Y_n\)</span> is nowhere dense. By (1), <span class="math inline">\(\bigl(\bigcup_n C_n\bigr)^\circ = \emptyset\)</span>. Since <span class="math inline">\(Y_n \subseteq C_n\)</span>, <span class="math display">\[\Bigl(\bigcup_n Y_n\Bigr)^\circ \subseteq \Bigl(\bigcup_n C_n\Bigr)^\circ = \emptyset.\]</span> Hence <span class="math inline">\(Y^\circ = \emptyset\)</span>.</p></li>
-<li><p><span class="math inline">\(\Rightarrow\)</span> (1): If each <span class="math inline">\(C_n\)</span> is closed with <span class="math inline">\(C_n^\circ = \emptyset\)</span>, then each <span class="math inline">\(C_n\)</span> is nowhere dense, so <span class="math inline">\(\bigcup_n C_n\)</span> is meagre. By (2), <span class="math inline">\(\bigl(\bigcup_n C_n\bigr)^\circ = \emptyset\)</span>. <span class="math inline">\(\square\)</span></p></li>
-</ol>
+<p><em>(1) <span class="math inline">\(\Leftrightarrow\)</span> (4).</em> Given sets <span class="math inline">\(C_n\)</span>, let <span class="math inline">\(U_n := C_n^c\)</span>. By <a href="#r-7-12">Example 7.12</a>, <span class="math inline">\(C_n\)</span> is closed if and only if <span class="math inline">\(U_n\)</span> is open, and <span class="math inline">\(C_n\)</span> has empty interior if and only if <span class="math inline">\(U_n\)</span> is dense. By de Morgan’s law, <span class="math inline">\(\bigl(\bigcup_n C_n\bigr)^c = \bigcap_n U_n\)</span>, so again by <a href="#r-7-12">Example 7.12</a>, <span class="math inline">\(\bigcup_n C_n\)</span> has empty interior if and only if <span class="math inline">\(\bigcap_n U_n\)</span> is dense. So (1), applied to the closed sets <span class="math inline">\(C_n\)</span>, says exactly (4) for the open sets <span class="math inline">\(U_n\)</span>, and vice versa.</p>
+<p><em>(2) <span class="math inline">\(\Leftrightarrow\)</span> (3).</em> By <a href="#r-7-12">Example 7.12</a>, <span class="math inline">\(Y\)</span> is co-meagre if and only if <span class="math inline">\(Y^c\)</span> is meagre, and <span class="math inline">\(Y\)</span> is dense if and only if <span class="math inline">\(Y^c\)</span> has empty interior. So (2), applied to the meagre set <span class="math inline">\(Y^c\)</span>, says exactly (3) for the co-meagre set <span class="math inline">\(Y\)</span>, and vice versa.</p>
+<p><em>(1) <span class="math inline">\(\Rightarrow\)</span> (2).</em> Let <span class="math inline">\(Y \subseteq X\)</span> be meagre, so <span class="math inline">\(Y = \bigcup_{n=1}^\infty Y_n\)</span> with each <span class="math inline">\(Y_n\)</span> nowhere dense. Set <span class="math inline">\(C_n := \overline{Y_n}\)</span>. Then each <span class="math inline">\(C_n\)</span> is closed, and <span class="math display">\[C_n^\circ = \bigl(\overline{Y_n}\bigr)^\circ = \emptyset,\]</span> since <span class="math inline">\(Y_n\)</span> is nowhere dense. By (1), <span class="math inline">\(\bigl(\bigcup_n C_n\bigr)^\circ = \emptyset\)</span>. Since <span class="math inline">\(Y_n \subseteq C_n\)</span>, <span class="math display">\[\Bigl(\bigcup_n Y_n\Bigr)^\circ \subseteq \Bigl(\bigcup_n C_n\Bigr)^\circ = \emptyset.\]</span> Hence <span class="math inline">\(Y^\circ = \emptyset\)</span>.</p>
+<p><em>(2) <span class="math inline">\(\Rightarrow\)</span> (1).</em> If each <span class="math inline">\(C_n\)</span> is closed with <span class="math inline">\(C_n^\circ = \emptyset\)</span>, then each <span class="math inline">\(C_n\)</span> is nowhere dense, so <span class="math inline">\(\bigcup_n C_n\)</span> is meagre. By (2), <span class="math inline">\(\bigl(\bigcup_n C_n\bigr)^\circ = \emptyset\)</span>. <span class="math inline">\(\square\)</span></p>
 </div>
 </div>
 </div>
 </div>
 </div>
-<div id="r-7-13" class="example-box callout callout-style-default callout-caution no-icon callout-titled">
+<div id="r-7-14" class="example-box callout callout-style-default callout-caution no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Caution</span><strong>Example 7.13</strong> (Meagre and co-meagre at once).
+<span class="screen-reader-only">Caution</span><strong>Example 7.14</strong> (Meagre and co-meagre at once).
 </div>
 </div>
 <div class="callout-body-container callout-body">
 <p>Show that in a nonempty Baire space <span class="math inline">\(X\)</span>, no set <span class="math inline">\(Y \subseteq X\)</span> is both meagre and co-meagre.</p>
 <div class="proof-box callout callout-style-default callout-note no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-18-contents" aria-controls="callout-18" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-21-contents" aria-controls="callout-21" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
@@ -2256,10 +2283,9 @@ Figure&nbsp;7.4: Interactive: the proof of the Baire category theorem, step by s
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-18" class="callout-18-contents callout-collapse collapse">
+<div id="callout-21" class="callout-21-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Suppose <span class="math inline">\(Y\)</span> is meagre and co-meagre, so both <span class="math inline">\(Y = \bigcup_n Y_n\)</span> and <span class="math inline">\(Y^c = \bigcup_n Z_n\)</span> are countable unions of nowhere dense sets. Then <span class="math display">\[X = Y \cup Y^c = \bigcup_n Y_n \cup \bigcup_n Z_n\]</span> is again a countable union of nowhere dense sets, so <span class="math inline">\(X\)</span> is meagre. By <a href="#r-7-12">Proposition 7.12</a> (2), <span class="math inline">\(X^\circ = \emptyset\)</span>. But <span class="math inline">\(X^\circ = X \neq \emptyset\)</span> (<a href="#r-7-7">Proposition 7.7</a>), a contradiction.</p>
-<p>The assumption that <span class="math inline">\(X\)</span> is Baire is needed: in <span class="math inline">\(X = \mathbb Q\)</span>, the set <span class="math inline">\(\mathbb Q\)</span> is meagre (a countable union of singletons, as in <a href="#r-7-6">Example 7.6</a>), and its complement <span class="math inline">\(\emptyset\)</span> is meagre too, so <span class="math inline">\(\mathbb Q\)</span> is both meagre and co-meagre in itself.</p>
+<p>Suppose <span class="math inline">\(Y\)</span> is meagre and co-meagre, so both <span class="math inline">\(Y = \bigcup_n Y_n\)</span> and <span class="math inline">\(Y^c = \bigcup_n Z_n\)</span> are countable unions of nowhere dense sets. Then <span class="math display">\[X = Y \sqcup Y^c = \bigcup_n Y_n \sqcup \bigcup_n Z_n = \bigcup_{k=1}^\infty W_k,\]</span> where <span class="math inline">\(W_{2n-1} := Y_n\)</span> and <span class="math inline">\(W_{2n} := Z_n\)</span> interleave the two sequences as <span class="math inline">\(Y_1, Z_1, Y_2, Z_2, \ldots\)</span>. So <span class="math inline">\(X\)</span> is again a countable union of nowhere dense sets, so <span class="math inline">\(X\)</span> is meagre. By <a href="#r-7-13">Proposition 7.13</a> (2), <span class="math inline">\(X^\circ = \emptyset\)</span>. But <span class="math inline">\(X^\circ = X \neq \emptyset\)</span> (<a href="#r-7-8">Proposition 7.8</a>), a contradiction.</p>
 </div>
 </div>
 </div>
@@ -2274,6 +2300,7 @@ Figure&nbsp;7.4: Interactive: the proof of the Baire category theorem, step by s
 
 
 </section>
+
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">

@@ -50,9 +50,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-6b1cb3dabe498f88a5e087de248f66f6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-8e8c2a361cd118d3511a4c2c93556f82.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-6b1cb3dabe498f88a5e087de248f66f6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-b55601da78de6aa99bfb481e9b682956.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-fe578730f39f51e1e9cc9cc3aa7e5b75.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-b55601da78de6aa99bfb481e9b682956.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -257,7 +257,7 @@ ul.task-list li input[type="checkbox"] {
       cx = W / 2; cy = H / 2; R = W * 0.4; anchor = null;
     }
     function radius(b) { return R * zoom * shrink * (0.24 + 0.76 * b.f); }
-    function speed(b) { var x = radius(b) / (R * shrink); return 0.06 * Math.pow(x, -1.5); }                // Kepler-ish
+    function speed(b) { var x = 0.24 + 0.76 * b.f; return 0.06 * Math.pow(x, -1.5); }                // Kepler-ish
     function project(rad, inc, node, a) {
       var x = rad * Math.cos(a), z = rad * Math.sin(a);
       var y1 = -z * Math.sin(inc), z1 = z * Math.cos(inc);
@@ -280,7 +280,7 @@ ul.task-list li input[type="checkbox"] {
     function placeSystems() {
       systems.forEach(function (s) { s.q = { x: cx + (s.slot[0] - 0.5) * W * zoom, y: cy + (s.slot[1] - 0.5) * H * zoom, d: -1, k: 1 }; });
       extBodies.forEach(function (b) {
-        var c = b.s.q, rs = Math.min(W, H) * 0.075 * zoom, a = b.a0 + t * 0.32 / Math.sqrt(zoom);
+        var c = b.s.q, rs = Math.min(W, H) * 0.075 * zoom, a = b.a0 + t * 0.32;
         b.q = { x: c.x + rs * Math.cos(a) + b.off.x, y: c.y + rs * 0.42 * Math.sin(a) + b.off.y, d: c.d + rs * Math.sin(a), k: c.k };
       });
     }
@@ -1626,7 +1626,7 @@ window.Quarto = {
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Let <span class="math inline">\((X, \mathcal B, \mu)\)</span> be a measure space and <span class="math inline">\(p \in [1, \infty)\)</span>. Then <span class="math inline">\(L^p_\mu(X) = L^p(X, \mathcal B, \mu)\)</span> of <a href="./lecture-01.html#r-1-20">Definition 1.20</a>, with the norm <span class="math inline">\(\|\cdot\|_p\)</span>, is a Banach space. In particular, <span class="math inline">\(L^2_\mu(X)\)</span> is a Hilbert space (<a href="./lecture-05.html#r-5-11">Example 5.11</a>).</p>
+<p>Let <span class="math inline">\((X, \mathcal B, \mu)\)</span> be a measure space and <span class="math inline">\(p \in [1, \infty)\)</span>. Then <span class="math inline">\(L^p_\mu(X) = L^p(X, \mathcal B, \mu)\)</span> of <a href="./lecture-01.html#r-1-20">Definition 1.20</a>, with the norm <span class="math inline">\(\|\cdot\|_p\)</span>, is a Banach space. In particular, <span class="math inline">\(L^2_\mu(X)\)</span> is a Hilbert space (<a href="./lecture-05.html#r-5-10">Example 5.10</a>).</p>
 </div>
 </div>
 </section>
@@ -1660,11 +1660,11 @@ window.Quarto = {
 <div id="callout-4" class="callout-4-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <ol type="a">
-<li><p>For <span class="math inline">\(x, y \in \mathcal H\)</span>, we have <span class="math display">\[\|x + y\|^2 = \langle x + y, x + y \rangle = \|x\|^2 + \langle x, y \rangle + \langle y, x \rangle + \|y\|^2,\]</span> <span class="math display">\[\|x - y\|^2 = \langle x - y, x - y \rangle = \|x\|^2 - \langle x, y \rangle - \langle y, x \rangle + \|y\|^2.\]</span> <em>Adding</em> gives the parallelogram identity (<a href="./lecture-05.html#r-5-6">Proposition 5.6</a>). <em>Subtracting</em> gives <span class="math display">\[\|x + y\|^2 - \|x - y\|^2 = 2\langle x, y \rangle + 2\langle y, x \rangle = 4 \operatorname{Re} \langle x, y \rangle.\]</span> This gives the polarization identity for <span class="math inline">\(\mathbb F = \mathbb R\)</span>. For <span class="math inline">\(\mathbb F = \mathbb C\)</span> we have analogously <span class="math display">\[\begin{aligned}
+<li><p>For <span class="math inline">\(x, y \in \mathcal H\)</span>, we have <span class="math display">\[\|x + y\|^2 = \langle x + y, x + y \rangle = \|x\|^2 + \langle x, y \rangle + \langle y, x \rangle + \|y\|^2,\]</span> <span class="math display">\[\|x - y\|^2 = \langle x - y, x - y \rangle = \|x\|^2 - \langle x, y \rangle - \langle y, x \rangle + \|y\|^2.\]</span> <em>Adding</em> gives the parallelogram identity (<a href="./lecture-05.html#r-5-5">Proposition 5.5</a>). <em>Subtracting</em> gives <span class="math display">\[\|x + y\|^2 - \|x - y\|^2 = 2\langle x, y \rangle + 2\langle y, x \rangle = 4 \operatorname{Re} \langle x, y \rangle.\]</span> This gives the polarization identity for <span class="math inline">\(\mathbb F = \mathbb R\)</span>. For <span class="math inline">\(\mathbb F = \mathbb C\)</span> we have analogously <span class="math display">\[\begin{aligned}
 \|x + iy\|^2 - \|x - iy\|^2 &amp;= \langle x, iy \rangle + \langle iy, x \rangle - \langle x, -iy \rangle - \langle -iy, x \rangle \\
 &amp;= -i\langle x, y \rangle + i\langle y, x \rangle - i\langle x, y \rangle + i\langle y, x \rangle \\
 &amp;= 4 \operatorname{Im} \langle x, y \rangle,
-\end{aligned}\]</span> which gives the polarization identity for <span class="math inline">\(\mathbb F = \mathbb C\)</span> (see also <a href="./lecture-05.html#r-5-14">Example 5.14</a>).</p></li>
+\end{aligned}\]</span> which gives the polarization identity for <span class="math inline">\(\mathbb F = \mathbb C\)</span> (see also <a href="./lecture-05.html#r-5-13">Example 5.13</a>).</p></li>
 <li><p>Left as an exercise. <span class="math inline">\(\square\)</span></p></li>
 </ol>
 </div>
@@ -1700,7 +1700,7 @@ window.Quarto = {
 </div>
 <div id="callout-6" class="callout-6-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Only norm (3) comes from an inner product. It arises from <span class="math display">\[\langle v, w \rangle' = \langle Av, w \rangle, \qquad A = \begin{pmatrix} 2 &amp; 1 \\ 1 &amp; 1 \end{pmatrix} \quad \text{(positive definite).}\]</span> Norms (1) and (2) fail the parallelogram identity: test on <span class="math inline">\(e_1 = (1, 0)\)</span> and <span class="math inline">\(e_2 = (0, 1)\)</span>, as in <a href="./lecture-05.html#r-5-10">Example 5.10</a>.</p>
+<p>Only norm (3) comes from an inner product. It arises from <span class="math display">\[\langle v, w \rangle' = \langle Av, w \rangle, \qquad A = \begin{pmatrix} 2 &amp; 1 \\ 1 &amp; 1 \end{pmatrix} \quad \text{(positive definite).}\]</span> Norms (1) and (2) fail the parallelogram identity: test on <span class="math inline">\(e_1 = (1, 0)\)</span> and <span class="math inline">\(e_2 = (0, 1)\)</span>, as in <a href="./lecture-05.html#r-5-9">Example 5.9</a>.</p>
 </div>
 </div>
 </div>
@@ -1982,7 +1982,7 @@ Figure&nbsp;6.5: The unit ball <span class="math inline">\(K\)</span> (blue) and
 <p>Let <span class="math inline">\(\mathcal H\)</span> be a Hilbert space and <span class="math inline">\(Y \subseteq \mathcal H\)</span> a closed subspace. Then <span class="math inline">\(Y^\perp\)</span> is a closed subspace and <span class="math display">\[\mathcal H = Y \oplus Y^\perp,\]</span> meaning every <span class="math inline">\(h \in \mathcal H\)</span> can be written uniquely as <span class="math inline">\(h = y + z\)</span> with <span class="math inline">\(y \in Y\)</span> and <span class="math inline">\(z \in Y^\perp\)</span>. Moreover:</p>
 <ul>
 <li><span class="math inline">\(Y = Y^{\perp\perp}\)</span>;</li>
-<li><span class="math inline">\(\|h\|^2 = \|y\|^2 + \|z\|^2\)</span> whenever <span class="math inline">\(h = y + z\)</span> with <span class="math inline">\(y \in Y\)</span>, <span class="math inline">\(z \in Y^\perp\)</span> (Pythagoras’ theorem, <a href="./lecture-05.html#r-5-4">Example 5.4</a>).</li>
+<li><span class="math inline">\(\|h\|^2 = \|y\|^2 + \|z\|^2\)</span> whenever <span class="math inline">\(h = y + z\)</span> with <span class="math inline">\(y \in Y\)</span>, <span class="math inline">\(z \in Y^\perp\)</span> (Pythagoras’ theorem, <a href="./lecture-05.html#r-5-3">Example 5.3</a>).</li>
 </ul>
 </div>
 </div>
@@ -2015,7 +2015,7 @@ Figure&nbsp;6.5: The unit ball <span class="math inline">\(K\)</span> (blue) and
 <p>For a Hilbert space <span class="math inline">\(\mathcal H\)</span>, the map <span class="math display">\[h \longmapsto \varphi_h, \quad \varphi_h(x) = \langle x, h \rangle,\]</span> is a linear (resp. conjugate-linear in the complex case) isometric isomorphism between <span class="math inline">\(\mathcal H\)</span> and its dual space <span class="math inline">\(\mathcal H^*\)</span> (<a href="./lecture-04.html#r-4-6">Definition 4.6</a>), where <span class="math display">\[\|\varphi_h\|_{\mathcal H^*} = \sup_{\|x\| = 1} |\langle x, h \rangle| = \|h\|_{\mathcal H}.\]</span></p>
 </div>
 </div>
-<p>Isometric here means <span class="math inline">\(\|\varphi_h\|_{\mathcal H^*} = \|h\|_{\mathcal H}\)</span>, where <span class="math inline">\(\varphi_h \in \mathcal H^* = B(\mathcal H, \mathbb F)\)</span> carries the operator norm <span class="math inline">\(\|\varphi_h\|_{\mathcal H^*} = \sup_{\|x\|_{\mathcal H} = 1} |\varphi_h(x)| = \sup_{\|x\| = 1} |\langle x, h \rangle|\)</span>. That this equals <span class="math inline">\(\|h\|\)</span> is <a href="./lecture-05.html#r-5-7">Proposition 5.7</a>.</p>
+<p>Isometric here means <span class="math inline">\(\|\varphi_h\|_{\mathcal H^*} = \|h\|_{\mathcal H}\)</span>, where <span class="math inline">\(\varphi_h \in \mathcal H^* = B(\mathcal H, \mathbb F)\)</span> carries the operator norm <span class="math inline">\(\|\varphi_h\|_{\mathcal H^*} = \sup_{\|x\|_{\mathcal H} = 1} |\varphi_h(x)| = \sup_{\|x\| = 1} |\langle x, h \rangle|\)</span>. That this equals <span class="math inline">\(\|h\|\)</span> is <a href="./lecture-05.html#r-5-6">Proposition 5.6</a>.</p>
 </section>
 <section id="references" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="references">References</h2>

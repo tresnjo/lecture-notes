@@ -50,9 +50,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-190e1dbcc5994dac110a4145297751ee.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-65b7efa55603f2709c4087aac5a2b1a6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-190e1dbcc5994dac110a4145297751ee.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-c828d826322fc5ec5f8072d901a1c752.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-4a64e1742b019e6af72d78eaa8ea2118.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-c828d826322fc5ec5f8072d901a1c752.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -257,7 +257,7 @@ ul.task-list li input[type="checkbox"] {
       cx = W / 2; cy = H / 2; R = W * 0.4; anchor = null;
     }
     function radius(b) { return R * zoom * shrink * (0.24 + 0.76 * b.f); }
-    function speed(b) { var x = radius(b) / (R * shrink); return 0.06 * Math.pow(x, -1.5); }                // Kepler-ish
+    function speed(b) { var x = 0.24 + 0.76 * b.f; return 0.06 * Math.pow(x, -1.5); }                // Kepler-ish
     function project(rad, inc, node, a) {
       var x = rad * Math.cos(a), z = rad * Math.sin(a);
       var y1 = -z * Math.sin(inc), z1 = z * Math.cos(inc);
@@ -280,7 +280,7 @@ ul.task-list li input[type="checkbox"] {
     function placeSystems() {
       systems.forEach(function (s) { s.q = { x: cx + (s.slot[0] - 0.5) * W * zoom, y: cy + (s.slot[1] - 0.5) * H * zoom, d: -1, k: 1 }; });
       extBodies.forEach(function (b) {
-        var c = b.s.q, rs = Math.min(W, H) * 0.075 * zoom, a = b.a0 + t * 0.32 / Math.sqrt(zoom);
+        var c = b.s.q, rs = Math.min(W, H) * 0.075 * zoom, a = b.a0 + t * 0.32;
         b.q = { x: c.x + rs * Math.cos(a) + b.off.x, y: c.y + rs * 0.42 * Math.sin(a) + b.off.y, d: c.d + rs * Math.sin(a), k: c.k };
       });
     }

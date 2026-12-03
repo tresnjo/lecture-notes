@@ -50,9 +50,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-6b1cb3dabe498f88a5e087de248f66f6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-8e8c2a361cd118d3511a4c2c93556f82.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-6b1cb3dabe498f88a5e087de248f66f6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-b55601da78de6aa99bfb481e9b682956.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-fe578730f39f51e1e9cc9cc3aa7e5b75.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-b55601da78de6aa99bfb481e9b682956.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -257,7 +257,7 @@ ul.task-list li input[type="checkbox"] {
       cx = W / 2; cy = H / 2; R = W * 0.4; anchor = null;
     }
     function radius(b) { return R * zoom * shrink * (0.24 + 0.76 * b.f); }
-    function speed(b) { var x = radius(b) / (R * shrink); return 0.06 * Math.pow(x, -1.5); }                // Kepler-ish
+    function speed(b) { var x = 0.24 + 0.76 * b.f; return 0.06 * Math.pow(x, -1.5); }                // Kepler-ish
     function project(rad, inc, node, a) {
       var x = rad * Math.cos(a), z = rad * Math.sin(a);
       var y1 = -z * Math.sin(inc), z1 = z * Math.cos(inc);
@@ -280,7 +280,7 @@ ul.task-list li input[type="checkbox"] {
     function placeSystems() {
       systems.forEach(function (s) { s.q = { x: cx + (s.slot[0] - 0.5) * W * zoom, y: cy + (s.slot[1] - 0.5) * H * zoom, d: -1, k: 1 }; });
       extBodies.forEach(function (b) {
-        var c = b.s.q, rs = Math.min(W, H) * 0.075 * zoom, a = b.a0 + t * 0.32 / Math.sqrt(zoom);
+        var c = b.s.q, rs = Math.min(W, H) * 0.075 * zoom, a = b.a0 + t * 0.32;
         b.q = { x: c.x + rs * Math.cos(a) + b.off.x, y: c.y + rs * 0.42 * Math.sin(a) + b.off.y, d: c.d + rs * Math.sin(a), k: c.k };
       });
     }
@@ -1609,7 +1609,7 @@ window.Quarto = {
 <p>If strict positivity is weakened to <span class="math inline">\(\langle v, v \rangle \geq 0\)</span> for all <span class="math inline">\(v\)</span>, then <span class="math inline">\(\langle \cdot, \cdot \rangle\)</span> is a <em>semi-inner product</em>.</p>
 </div>
 </div>
-<p>Over <span class="math inline">\(\mathbb R\)</span>, conjugate symmetry is ordinary symmetry, and the inner product is linear in both arguments, that is, <em>bilinear</em>. Over <span class="math inline">\(\mathbb C\)</span>, conjugate symmetry turns linearity in the first argument into <em>conjugate-linearity</em> in the second: <span class="math display">\[\langle v, \alpha_1 w_1 + \alpha_2 w_2 \rangle = \overline{\alpha_1} \langle v, w_1 \rangle + \overline{\alpha_2} \langle v, w_2 \rangle.\]</span></p>
+<p>Over <span class="math inline">\(\mathbb R\)</span>, conjugate symmetry is ordinary symmetry, and the inner product is linear in both arguments, that is, a <em>bilinear form</em>. Over <span class="math inline">\(\mathbb C\)</span>, conjugate symmetry turns linearity in the first argument into <em>conjugate-linearity</em> in the second: <span class="math display">\[\langle v, \alpha_1 w_1 + \alpha_2 w_2 \rangle = \overline{\alpha_1} \langle v, w_1 \rangle + \overline{\alpha_2} \langle v, w_2 \rangle.\]</span></p>
 <div id="r-5-2" class="definition-box callout callout-style-default callout-note no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -1623,27 +1623,14 @@ window.Quarto = {
 <p>A <em>sesquilinear form</em> on a complex vector space <span class="math inline">\(V\)</span> is a map <span class="math inline">\(\langle \cdot, \cdot \rangle : V \times V \to \mathbb C\)</span> that is linear in one argument and conjugate-linear in the other. The name comes from the Latin <em>sesqui</em>, “one and a half”: the form is one and a half times linear. A complex inner product is a positive definite, conjugate symmetric sesquilinear form.</p>
 </div>
 </div>
-<div id="r-5-3" class="remark-box callout callout-style-default callout-tip no-icon callout-titled">
+<p>Given an inner product, <span class="math inline">\(\|v\| = \sqrt{\langle v, v \rangle}\)</span> defines a norm on <span class="math inline">\(V\)</span> (Proposition 5.4 below), so every inner product space is a normed space. Expanding, <span class="math display">\[\|x + y\|^2 = \|x\|^2 + \|y\|^2 + 2 \operatorname{Re} \langle x, y \rangle. \tag{1}\]</span></p>
+<div id="r-5-3" class="example-box callout callout-style-default callout-caution no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span><strong>Remark 5.3</strong> (Conventions).
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Definition 5.1 is linear in the <em>first</em> argument, the usual convention in mathematics. In physics, and in Dirac’s bra–ket notation <span class="math inline">\(\langle \psi | \varphi \rangle\)</span>, the inner product is instead linear in the <em>second</em> argument and conjugate-linear in the first. Over <span class="math inline">\(\mathbb R\)</span> the distinction disappears.</p>
-</div>
-</div>
-<p>Given an inner product, <span class="math inline">\(\|v\| = \sqrt{\langle v, v \rangle}\)</span> defines a norm on <span class="math inline">\(V\)</span> (Proposition 5.5 below), so every inner product space is a normed space. Expanding, <span class="math display">\[\|x + y\|^2 = \|x\|^2 + \|y\|^2 + 2 \operatorname{Re} \langle x, y \rangle. \tag{1}\]</span></p>
-<div id="r-5-4" class="example-box callout callout-style-default callout-caution no-icon callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Caution</span><strong>Example 5.4</strong> (Pythagoras and its converse).
+<span class="screen-reader-only">Caution</span><strong>Example 5.3</strong> (Pythagoras and its converse).
 </div>
 </div>
 <div class="callout-body-container callout-body">
@@ -1653,7 +1640,7 @@ window.Quarto = {
 <li>Conversely, does <span class="math inline">\(\|x + y\|^2 = \|x\|^2 + \|y\|^2\)</span> imply <span class="math inline">\(\langle x, y \rangle = 0\)</span>?</li>
 </ol>
 <div class="proof-box callout callout-style-default callout-note no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
@@ -1662,7 +1649,7 @@ window.Quarto = {
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <ol type="1">
 <li>By (1), <span class="math inline">\(\|x + y\|^2 = \|x\|^2 + \|y\|^2 + 2\operatorname{Re}\langle x, y \rangle = \|x\|^2 + \|y\|^2\)</span>.</li>
@@ -1673,13 +1660,13 @@ window.Quarto = {
 </div>
 </div>
 </div>
-<div id="r-5-5" class="proposition-box callout callout-style-default callout-important no-icon callout-titled">
+<div id="r-5-4" class="proposition-box callout callout-style-default callout-important no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Important</span><strong>Proposition 5.5</strong> (Cauchy–Schwarz). <a href="#ref-1">[1, Prop. 3.2]</a>
+<span class="screen-reader-only">Important</span><strong>Proposition 5.4</strong> (Cauchy–Schwarz). <a href="#ref-1">[1, Prop. 3.2]</a>
 </div>
 </div>
 <div class="callout-body-container callout-body">
@@ -1690,13 +1677,13 @@ window.Quarto = {
 </section>
 <section id="elementary-properties" class="level2">
 <h2 class="anchored" data-anchor-id="elementary-properties">Elementary properties</h2>
-<div id="r-5-6" class="proposition-box callout callout-style-default callout-important no-icon callout-titled">
+<div id="r-5-5" class="proposition-box callout callout-style-default callout-important no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Important</span><strong>Proposition 5.6</strong> (Parallelogram identity).
+<span class="screen-reader-only">Important</span><strong>Proposition 5.5</strong> (Parallelogram identity).
 </div>
 </div>
 <div class="callout-body-container callout-body">
@@ -1714,19 +1701,19 @@ Figure&nbsp;5.1: The parallelogram spanned by <span class="math inline">\(v\)</s
 </figcaption>
 </figure>
 </div>
-<div id="r-5-7" class="proposition-box callout callout-style-default callout-important no-icon callout-titled">
+<div id="r-5-6" class="proposition-box callout callout-style-default callout-important no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Important</span><strong>Proposition 5.7</strong> (Inner products give bounded functionals).
+<span class="screen-reader-only">Important</span><strong>Proposition 5.6</strong> (Inner products give bounded functionals).
 </div>
 </div>
 <div class="callout-body-container callout-body">
 <p>For fixed <span class="math inline">\(w \in V\)</span>, the map <span class="math inline">\(\varphi_w(v) = \langle v, w \rangle\)</span> is a bounded linear functional with operator norm (<a href="./lecture-04.html#r-4-1">Definition 4.1</a>) <span class="math inline">\(\|\varphi_w\| = \|w\|\)</span>.</p>
 <div class="proof-box callout callout-style-default callout-note no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
@@ -1735,7 +1722,7 @@ Figure&nbsp;5.1: The parallelogram spanned by <span class="math inline">\(v\)</s
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-8" class="callout-8-contents callout-collapse collapse">
+<div id="callout-7" class="callout-7-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p><em>Linearity</em> is linearity of <span class="math inline">\(\langle \cdot, \cdot \rangle\)</span> in the first argument.</p>
 <p><em>Boundedness, and <span class="math inline">\(\|\varphi_w\| \leq \|w\|\)</span>.</em> By Cauchy–Schwarz, <span class="math display">\[|\varphi_w(v)| = |\langle v, w \rangle| \leq \|v\|\, \|w\|,\]</span> which is the defining inequality of boundedness with constant <span class="math inline">\(C = \|w\|\)</span>.</p>
@@ -1749,13 +1736,13 @@ Figure&nbsp;5.1: The parallelogram spanned by <span class="math inline">\(v\)</s
 <section id="hilbert-spaces" class="level2">
 <h2 class="anchored" data-anchor-id="hilbert-spaces">Hilbert spaces</h2>
 <p>Just as completing a normed space gives a Banach space, completing an inner product space gives a Hilbert space.</p>
-<div id="r-5-8" class="definition-box callout callout-style-default callout-note no-icon callout-titled">
+<div id="r-5-7" class="definition-box callout callout-style-default callout-note no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span><strong>Definition 5.8</strong> (Hilbert space). <a href="#ref-1">[1]</a>
+<span class="screen-reader-only">Note</span><strong>Definition 5.7</strong> (Hilbert space). <a href="#ref-1">[1]</a>
 </div>
 </div>
 <div class="callout-body-container callout-body">
@@ -1763,17 +1750,30 @@ Figure&nbsp;5.1: The parallelogram spanned by <span class="math inline">\(v\)</s
 </div>
 </div>
 <p>Every Hilbert space is a Banach space: it is a normed space, and complete for that norm. We have the inclusions <span class="math display">\[\text{Hilbert spaces} \subset \text{inner product spaces} \subset \text{normed spaces},\]</span> and to check that an inner product space is a Hilbert space, one checks completeness with respect to the induced norm.</p>
-<div id="r-5-9" class="remark-box callout callout-style-default callout-tip no-icon callout-titled">
+<div id="r-5-8" class="remark-box callout callout-style-default callout-tip no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span><strong>Remark 5.9</strong> (From normed spaces to Hilbert spaces).
+<span class="screen-reader-only">Tip</span><strong>Remark 5.8</strong> (From normed spaces to Hilbert spaces).
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Conversely, a norm comes from an inner product if and only if it satisfies the parallelogram identity. The inner product is then recovered from the norm by the polarization identities of <a href="#r-5-14">Example 5.14</a> below. So a Banach space whose norm satisfies the parallelogram identity is a Hilbert space, with completeness inherited from the Banach space. Likewise, a normed space whose norm satisfies the parallelogram identity is an inner product space, and a Hilbert space if it is moreover complete.</p>
+<p>Conversely, a norm comes from an inner product if and only if it satisfies the parallelogram identity. The inner product is then recovered from the norm by the polarization identities of <a href="#r-5-13">Example 5.13</a> below. So a Banach space whose norm satisfies the parallelogram identity is a Hilbert space, with completeness inherited from the Banach space. Likewise, a normed space whose norm satisfies the parallelogram identity is an inner product space, and a Hilbert space if it is moreover complete.</p>
+</div>
+</div>
+<div id="r-5-9" class="example-box callout callout-style-default callout-caution no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Caution</span><strong>Example 5.9</strong> (Is every finite-dimensional space a Hilbert space?).
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>No.&nbsp;<span class="math inline">\((\mathbb R^2, \|\cdot\|_1)\)</span> is finite-dimensional and complete, but it is not a Hilbert space: for <span class="math inline">\(v = (1, 0)\)</span> and <span class="math inline">\(w = (0, 1)\)</span>, <span class="math display">\[\|v + w\|_1^2 + \|v - w\|_1^2 = 8 \neq 4 = 2\|v\|_1^2 + 2\|w\|_1^2,\]</span> so <span class="math inline">\(\|\cdot\|_1\)</span> fails the parallelogram identity, and no inner product can induce it. However, every finite-dimensional <em>inner product</em> space is a Hilbert space, since every finite-dimensional normed space is complete: all norms on it are equivalent (<a href="./lecture-01.html#r-1-11">Proposition 1.11</a>), and it is complete for the Euclidean norm.</p>
 </div>
 </div>
 <div id="r-5-10" class="example-box callout callout-style-default callout-caution no-icon callout-titled">
@@ -1782,20 +1782,7 @@ Figure&nbsp;5.1: The parallelogram spanned by <span class="math inline">\(v\)</s
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Caution</span><strong>Example 5.10</strong> (Is every finite-dimensional space a Hilbert space?).
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>No.&nbsp;<span class="math inline">\((\mathbb R^2, \|\cdot\|_1)\)</span> is finite-dimensional and complete, but it is not a Hilbert space: for <span class="math inline">\(v = (1, 0)\)</span> and <span class="math inline">\(w = (0, 1)\)</span>, <span class="math display">\[\|v + w\|_1^2 + \|v - w\|_1^2 = 8 \neq 4 = 2\|v\|_1^2 + 2\|w\|_1^2,\]</span> so <span class="math inline">\(\|\cdot\|_1\)</span> fails the parallelogram identity, and no inner product can induce it. However, every finite-dimensional <em>inner product</em> space is a Hilbert space, since every finite-dimensional normed space is complete: all norms on it are equivalent (<a href="./lecture-01.html#r-1-11">Proposition 1.11</a>), and it is complete for the Euclidean norm.</p>
-</div>
-</div>
-<div id="r-5-11" class="example-box callout callout-style-default callout-caution no-icon callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Caution</span><strong>Example 5.11</strong> (Hilbert spaces). <a href="#ref-1">[1, Ex. 3.6]</a>
+<span class="screen-reader-only">Caution</span><strong>Example 5.10</strong> (Hilbert spaces). <a href="#ref-1">[1, Ex. 3.6]</a>
 </div>
 </div>
 <div class="callout-body-container callout-body">
@@ -1806,26 +1793,26 @@ Figure&nbsp;5.1: The parallelogram spanned by <span class="math inline">\(v\)</s
 </ol>
 </div>
 </div>
-<div id="r-5-12" class="example-box callout callout-style-default callout-caution no-icon callout-titled">
+<div id="r-5-11" class="example-box callout callout-style-default callout-caution no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Caution</span><strong>Example 5.12</strong> (Among the <span class="math inline">\(L^p\)</span> spaces, only <span class="math inline">\(L^2\)</span> is a Hilbert space).
+<span class="screen-reader-only">Caution</span><strong>Example 5.11</strong> (Among the <span class="math inline">\(L^p\)</span> spaces, only <span class="math inline">\(L^2\)</span> is a Hilbert space).
 </div>
 </div>
 <div class="callout-body-container callout-body">
 <p><span class="math inline">\(L^p_\mu(X)\)</span> is a Banach space for all <span class="math inline">\(1 \leq p \leq \infty\)</span>, but only <span class="math inline">\(L^2_\mu(X)\)</span> is a Hilbert space: for <span class="math inline">\(p \neq 2\)</span> the <span class="math inline">\(L^p\)</span> norm fails the parallelogram identity. Take <span class="math inline">\(f = \mathbf 1_{[0,1]}\)</span> and <span class="math inline">\(g = \mathbf 1_{[1,2]}\)</span> on <span class="math inline">\(\mathbb R\)</span> with Lebesgue measure. Their supports overlap only in a null set, so <span class="math inline">\(\|f \pm g\|_p = 2^{1/p}\)</span> and <span class="math inline">\(\|f\|_p = \|g\|_p = 1\)</span>, and <span class="math display">\[\|f + g\|_p^2 + \|f - g\|_p^2 = 2^{1 + 2/p}, \qquad 2\|f\|_p^2 + 2\|g\|_p^2 = 4.\]</span> These agree only when <span class="math inline">\(1 + 2/p = 2\)</span>, that is, <span class="math inline">\(p = 2\)</span> (and for <span class="math inline">\(p = \infty\)</span> the left-hand side is <span class="math inline">\(2\)</span>).</p>
 </div>
 </div>
-<div id="r-5-13" class="remark-box callout callout-style-default callout-tip no-icon callout-titled">
+<div id="r-5-12" class="remark-box callout callout-style-default callout-tip no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span><strong>Remark 5.13</strong> (<span class="math inline">\(L^2\)</span> in quantum mechanics).
+<span class="screen-reader-only">Tip</span><strong>Remark 5.12</strong> (<span class="math inline">\(L^2\)</span> in quantum mechanics).
 </div>
 </div>
 <div class="callout-body-container callout-body">
@@ -1835,13 +1822,13 @@ Figure&nbsp;5.1: The parallelogram spanned by <span class="math inline">\(v\)</s
 </section>
 <section id="polarization" class="level2">
 <h2 class="anchored" data-anchor-id="polarization">Polarization</h2>
-<div id="r-5-14" class="example-box callout callout-style-default callout-caution no-icon callout-titled">
+<div id="r-5-13" class="example-box callout callout-style-default callout-caution no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Caution</span><strong>Example 5.14</strong> (Polarization identities). <a href="#ref-1">[1, Ex. 3.5]</a>
+<span class="screen-reader-only">Caution</span><strong>Example 5.13</strong> (Polarization identities). <a href="#ref-1">[1, Ex. 3.5]</a>
 </div>
 </div>
 <div class="callout-body-container callout-body">
@@ -1851,7 +1838,7 @@ Figure&nbsp;5.1: The parallelogram spanned by <span class="math inline">\(v\)</s
 </ol>
 </div>
 </div>
-<p>In both cases the inner product is determined by the norm alone. This is the inner product used in Remark 5.9.</p>
+<p>In both cases the inner product is determined by the norm alone. This is the inner product used in Remark 5.8.</p>
 </section>
 <section id="references" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="references">References</h2>

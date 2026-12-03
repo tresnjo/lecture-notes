@@ -50,9 +50,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-6b1cb3dabe498f88a5e087de248f66f6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-8e8c2a361cd118d3511a4c2c93556f82.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-6b1cb3dabe498f88a5e087de248f66f6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-b55601da78de6aa99bfb481e9b682956.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-fe578730f39f51e1e9cc9cc3aa7e5b75.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-b55601da78de6aa99bfb481e9b682956.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -257,7 +257,7 @@ ul.task-list li input[type="checkbox"] {
       cx = W / 2; cy = H / 2; R = W * 0.4; anchor = null;
     }
     function radius(b) { return R * zoom * shrink * (0.24 + 0.76 * b.f); }
-    function speed(b) { var x = radius(b) / (R * shrink); return 0.06 * Math.pow(x, -1.5); }                // Kepler-ish
+    function speed(b) { var x = 0.24 + 0.76 * b.f; return 0.06 * Math.pow(x, -1.5); }                // Kepler-ish
     function project(rad, inc, node, a) {
       var x = rad * Math.cos(a), z = rad * Math.sin(a);
       var y1 = -z * Math.sin(inc), z1 = z * Math.cos(inc);
@@ -280,7 +280,7 @@ ul.task-list li input[type="checkbox"] {
     function placeSystems() {
       systems.forEach(function (s) { s.q = { x: cx + (s.slot[0] - 0.5) * W * zoom, y: cy + (s.slot[1] - 0.5) * H * zoom, d: -1, k: 1 }; });
       extBodies.forEach(function (b) {
-        var c = b.s.q, rs = Math.min(W, H) * 0.075 * zoom, a = b.a0 + t * 0.32 / Math.sqrt(zoom);
+        var c = b.s.q, rs = Math.min(W, H) * 0.075 * zoom, a = b.a0 + t * 0.32;
         b.q = { x: c.x + rs * Math.cos(a) + b.off.x, y: c.y + rs * 0.42 * Math.sin(a) + b.off.y, d: c.d + rs * Math.sin(a), k: c.k };
       });
     }
@@ -1667,7 +1667,7 @@ window.Quarto = {
 <div class="callout-body-container callout-body">
 <ul>
 <li><span class="math inline">\(([0,1], |\cdot|)\)</span> is compact by Heine–Borel, and the rationals <span class="math inline">\(\mathbb Q \cap [0,1]\)</span> are a countable dense subset.</li>
-<li><span class="math inline">\((C([0,1]), \|\cdot\|_\infty)\)</span> is <em>not</em> compact (its unit ball is not even compact, by <a href="./lecture-02.html#r-2-21">Proposition 2.21</a>), but it is still separable: the polynomials with rational coefficients are countable, and they are dense by the <a href="./lecture-02.html#r-2-18">Weierstrass approximation theorem</a>.</li>
+<li><span class="math inline">\((C([0,1]), \|\cdot\|_\infty)\)</span> is <em>not</em> compact (its unit ball is not even compact, by <a href="./lecture-02.html#r-2-22">Proposition 2.22</a>), but it is still separable: the polynomials with rational coefficients are countable, and they are dense by the <a href="./lecture-02.html#r-2-18">Weierstrass approximation theorem</a>.</li>
 </ul>
 </div>
 </div>
@@ -1675,7 +1675,7 @@ window.Quarto = {
 </section>
 <section id="the-arzelàascoli-theorem" class="level2">
 <h2 class="anchored" data-anchor-id="the-arzelàascoli-theorem">The Arzelà–Ascoli theorem</h2>
-<p>Which subsets of <span class="math inline">\(C(X)\)</span> are compact? By <a href="./lecture-02.html#r-2-21">Proposition 2.21</a>, closed and bounded is not enough. The answer needs one more condition, uniform control over how fast the functions vary.</p>
+<p>Which subsets of <span class="math inline">\(C(X)\)</span> are compact? By <a href="./lecture-02.html#r-2-22">Proposition 2.22</a>, closed and bounded is not enough. The answer needs one more condition, uniform control over how fast the functions vary.</p>
 <p>We write <span class="math inline">\(\overline A\)</span> for the <em>closure</em> of a set <span class="math inline">\(A\)</span>, the smallest closed set containing <span class="math inline">\(A\)</span>, and call <span class="math inline">\(A\)</span> <em>relatively compact</em> if <span class="math inline">\(\overline A\)</span> is compact.</p>
 <div id="r-3-5" class="theorem-box callout callout-style-default callout-important no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -1767,7 +1767,7 @@ Figure&nbsp;3.1: The functions <span class="math inline">\(x^n\)</span> are boun
 </section>
 <section id="the-stoneweierstrass-theorem" class="level2 page-columns page-full">
 <h2 class="anchored" data-anchor-id="the-stoneweierstrass-theorem">The Stone–Weierstrass theorem</h2>
-<p>The Weierstrass approximation theorem (<a href="./lecture-02.html#r-2-18">Theorem 2.18</a>) says that polynomials are dense in <span class="math inline">\(C([a,b])\)</span>. Its far-reaching generalisation replaces polynomials by any algebra of functions that can tell points apart.</p>
+<p>The Weierstrass approximation theorem (<a href="./lecture-02.html#r-2-19">Theorem 2.19</a>) says that polynomials are dense in <span class="math inline">\(C([a,b])\)</span>. Its far-reaching generalisation replaces polynomials by any algebra of functions that can tell points apart.</p>
 <div id="r-3-8" class="definition-box callout callout-style-default callout-note no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -1796,34 +1796,47 @@ Figure&nbsp;3.1: The functions <span class="math inline">\(x^n\)</span> are boun
 </div>
 </div>
 <p>In <span class="math inline">\(C([0,1])\)</span>, the polynomials form a subalgebra: sums, multiples and products of polynomials are polynomials. The polynomials of degree at most <span class="math inline">\(2\)</span> form a vector subspace but not a subalgebra, since <span class="math inline">\(x^2 \cdot x^2 = x^4\)</span> is missing.</p>
-<div id="r-3-10" class="theorem-box callout callout-style-default callout-important no-icon callout-titled">
+<div id="r-3-10" class="definition-box callout callout-style-default callout-note no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Important</span><strong>Theorem 3.10</strong> (Stone–Weierstrass). <a href="#ref-1">[1, Thm. 2.40]</a>
+<span class="screen-reader-only">Note</span><strong>Definition 3.10</strong> (Separating points).
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A set <span class="math inline">\(A\)</span> of functions on <span class="math inline">\(X\)</span> <em>separates points</em> if for all <span class="math inline">\(x \neq y\)</span> in <span class="math inline">\(X\)</span> there is <span class="math inline">\(f \in A\)</span> with <span class="math inline">\(f(x) \neq f(y)\)</span>.</p>
+</div>
+</div>
+<div id="r-3-11" class="theorem-box callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span><strong>Theorem 3.11</strong> (Stone–Weierstrass). <a href="#ref-1">[1, Thm. 2.40]</a>
 </div>
 </div>
 <div class="callout-body-container callout-body">
 <p>Let <span class="math inline">\(X\)</span> be a compact metric (or compact Hausdorff) space.</p>
 <ol type="1">
-<li><em>Real version.</em> Let <span class="math inline">\(A \subseteq C(X, \mathbb R)\)</span> be a subalgebra containing the constant functions.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a> Then <span class="math inline">\(A\)</span> is dense in <span class="math inline">\(C(X, \mathbb R)\)</span> if and only if <span class="math inline">\(A\)</span> <em>separates points</em>: for all <span class="math inline">\(x \neq y\)</span> in <span class="math inline">\(X\)</span> there is <span class="math inline">\(f \in A\)</span> with <span class="math inline">\(f(x) \neq f(y)\)</span>.</li>
-<li><em>Complex version.</em> Let <span class="math inline">\(A \subseteq C(X, \mathbb C)\)</span> be a <span class="math inline">\(*\)</span>-subalgebra (if <span class="math inline">\(f \in A\)</span> then <span class="math inline">\(\overline f \in A\)</span>) containing the constant functions. Then <span class="math inline">\(A\)</span> is dense if and only if <span class="math inline">\(A\)</span> separates points.</li>
+<li><em>Real version.</em> Let <span class="math inline">\(A \subseteq C(X, \mathbb R)\)</span> be a unital subalgebra.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a> Then <span class="math inline">\(A\)</span> is dense in <span class="math inline">\(C(X, \mathbb R)\)</span> if and only if <span class="math inline">\(A\)</span> separates points.</li>
+<li><em>Complex version.</em> Let <span class="math inline">\(A \subseteq C(X, \mathbb C)\)</span> be a unital <span class="math inline">\(*\)</span>-subalgebra (if <span class="math inline">\(f \in A\)</span> then <span class="math inline">\(\overline f \in A\)</span>). Then <span class="math inline">\(A\)</span> is dense if and only if <span class="math inline">\(A\)</span> separates points.</li>
 </ol>
 </div>
 </div>
-<div class="no-row-height column-margin column-container"><div id="fn1"><p><sup>1</sup>&nbsp;Equivalently, <span class="math inline">\(A\)</span> is a <em>unital</em> subalgebra, i.e.&nbsp;it contains the identity element <span class="math inline">\(1\)</span> of <span class="math inline">\(C(X, \mathbb R)\)</span>, the constant function <span class="math inline">\(x \mapsto 1\)</span>. Since <span class="math inline">\(A\)</span> is closed under scalar multiplication, it then contains <span class="math inline">\(\lambda \cdot 1\)</span> for every <span class="math inline">\(\lambda\)</span>, which are exactly the constant functions.</p></div></div><div id="r-3-11" class="example-box callout callout-style-default callout-caution no-icon callout-titled">
+<div class="no-row-height column-margin column-container"><div id="fn1"><p><sup>1</sup>&nbsp;This is equivalent to <span class="math inline">\(A\)</span> containing all constant functions, since <span class="math inline">\(A\)</span> is closed under scalar multiplication.</p></div></div><div id="r-3-12" class="example-box callout callout-style-default callout-caution no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Caution</span><strong>Example 3.11</strong> (Trigonometric polynomials).
+<span class="screen-reader-only">Caution</span><strong>Example 3.12</strong> (Trigonometric polynomials).
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>On the unit circle <span class="math inline">\(S^1\)</span>, a compact metric space, continuous functions are the continuous <span class="math inline">\(2\pi\)</span>-periodic functions of <span class="math inline">\(\theta\)</span>. The <em>trigonometric polynomials</em> <span class="math display">\[a_0 + \sum_{n=1}^N \bigl(a_n \cos n\theta + b_n \sin n\theta\bigr), \qquad a_0, a_n, b_n \in \mathbb R,\]</span> form a subalgebra, since products reduce to sums by the product-to-sum formulas, e.g.&nbsp;<span class="math inline">\(\cos m\theta \cos n\theta = \tfrac12\bigl(\cos(m+n)\theta + \cos(m-n)\theta\bigr)\)</span> (if <span class="math inline">\(m &lt; n\)</span>, use <span class="math inline">\(\cos(-k\theta) = \cos k\theta\)</span> and <span class="math inline">\(\sin(-k\theta) = -\sin k\theta\)</span>). They contain the constants (<span class="math inline">\(N = 0\)</span>), and they separate points, since a point of <span class="math inline">\(S^1\)</span> is determined by <span class="math inline">\((\cos\theta, \sin\theta)\)</span>. By <a href="#r-3-10">Theorem 3.10</a>, every continuous <span class="math inline">\(2\pi\)</span>-periodic function is a uniform limit of trigonometric polynomials (<a href="#fig-viz-trig-1" class="quarto-xref">Figure&nbsp;<span>3.2</span></a>).</p>
+<p>On the unit circle <span class="math inline">\(S^1\)</span>, a compact metric space, continuous functions are the continuous <span class="math inline">\(2\pi\)</span>-periodic functions of <span class="math inline">\(\theta\)</span>. The <em>trigonometric polynomials</em> <span class="math display">\[a_0 + \sum_{n=1}^N \bigl(a_n \cos n\theta + b_n \sin n\theta\bigr), \qquad a_0, a_n, b_n \in \mathbb R,\]</span> form a subalgebra, since products reduce to sums by the product-to-sum formulas, e.g.&nbsp;<span class="math inline">\(\cos m\theta \cos n\theta = \tfrac12\bigl(\cos(m+n)\theta + \cos(m-n)\theta\bigr)\)</span> (if <span class="math inline">\(m &lt; n\)</span>, use <span class="math inline">\(\cos(-k\theta) = \cos k\theta\)</span> and <span class="math inline">\(\sin(-k\theta) = -\sin k\theta\)</span>). They contain the constants (<span class="math inline">\(N = 0\)</span>), and they separate points, since a point of <span class="math inline">\(S^1\)</span> is determined by <span class="math inline">\((\cos\theta, \sin\theta)\)</span>. By <a href="#r-3-11">Theorem 3.11</a>, every continuous <span class="math inline">\(2\pi\)</span>-periodic function is a uniform limit of trigonometric polynomials (<a href="#fig-viz-trig-1" class="quarto-xref">Figure&nbsp;<span>3.2</span></a>).</p>
 </div>
 </div>
 <div id="fig-viz-trig-1" class="quarto-float quarto-figure quarto-figure-center anchored">

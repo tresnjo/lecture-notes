@@ -49,9 +49,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-6b1cb3dabe498f88a5e087de248f66f6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-8e8c2a361cd118d3511a4c2c93556f82.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-6b1cb3dabe498f88a5e087de248f66f6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-b55601da78de6aa99bfb481e9b682956.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-fe578730f39f51e1e9cc9cc3aa7e5b75.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-b55601da78de6aa99bfb481e9b682956.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -256,7 +256,7 @@ ul.task-list li input[type="checkbox"] {
       cx = W / 2; cy = H / 2; R = W * 0.4; anchor = null;
     }
     function radius(b) { return R * zoom * shrink * (0.24 + 0.76 * b.f); }
-    function speed(b) { var x = radius(b) / (R * shrink); return 0.06 * Math.pow(x, -1.5); }                // Kepler-ish
+    function speed(b) { var x = 0.24 + 0.76 * b.f; return 0.06 * Math.pow(x, -1.5); }                // Kepler-ish
     function project(rad, inc, node, a) {
       var x = rad * Math.cos(a), z = rad * Math.sin(a);
       var y1 = -z * Math.sin(inc), z1 = z * Math.cos(inc);
@@ -279,7 +279,7 @@ ul.task-list li input[type="checkbox"] {
     function placeSystems() {
       systems.forEach(function (s) { s.q = { x: cx + (s.slot[0] - 0.5) * W * zoom, y: cy + (s.slot[1] - 0.5) * H * zoom, d: -1, k: 1 }; });
       extBodies.forEach(function (b) {
-        var c = b.s.q, rs = Math.min(W, H) * 0.075 * zoom, a = b.a0 + t * 0.32 / Math.sqrt(zoom);
+        var c = b.s.q, rs = Math.min(W, H) * 0.075 * zoom, a = b.a0 + t * 0.32;
         b.q = { x: c.x + rs * Math.cos(a) + b.off.x, y: c.y + rs * 0.42 * Math.sin(a) + b.off.y, d: c.d + rs * Math.sin(a), k: c.k };
       });
     }
@@ -1686,7 +1686,7 @@ Figure&nbsp;9.1: The closed graph condition, drawn schematically in <span class=
 <div class="callout-body-container callout-body">
 <p>For <span class="math inline">\(n \in \mathbb N\)</span> set <span class="math display">\[X_n := \Bigl\{x \in X : \sup_{\alpha \in A} \|T_\alpha(x)\| \leq n\Bigr\}.\]</span></p>
 <p><em>Why is <span class="math inline">\(X_n\)</span> closed?</em> The norm <span class="math inline">\(\|\cdot\|_Y\)</span> is continuous: this follows from the reverse triangle inequality, <span class="math inline">\(\bigl|\|y_1\| - \|y_2\|\bigr| \leq \|y_1 - y_2\|\)</span>, so <span class="math inline">\(\|\cdot\|_Y : Y \to \mathbb R\)</span> is (Lipschitz) continuous. For fixed <span class="math inline">\(\alpha \in A\)</span>, since <span class="math inline">\(T_\alpha\)</span> is bounded (hence continuous) and <span class="math inline">\(\|\cdot\|_Y\)</span> is continuous, the composition <span class="math inline">\(x \mapsto \|T_\alpha(x)\|\)</span> is continuous <span class="math inline">\(X \to \mathbb R\)</span>. So <span class="math display">\[C_{\alpha, n} := \{x \in X : \|T_\alpha(x)\| \leq n\}\]</span> is closed, being the preimage of the closed set <span class="math inline">\([0, n]\)</span> under a continuous map. Since <span class="math inline">\(\sup_{\alpha \in A} \|T_\alpha(x)\| \leq n \iff \|T_\alpha(x)\| \leq n\)</span> for all <span class="math inline">\(\alpha \in A\)</span>, we have <span class="math display">\[X_n = \bigcap_{\alpha \in A} C_{\alpha, n},\]</span> an intersection of closed sets, hence closed.</p>
-<p>By assumption, we have <span class="math inline">\(X = \bigcup_{n=1}^\infty X_n\)</span>. Since <span class="math inline">\(X\)</span> is complete, it is a Baire space (<a href="./lecture-07.html#r-7-8">Theorem 7.8</a>), and <span class="math inline">\(X^\circ = X \neq \emptyset\)</span>, so the closed sets <span class="math inline">\(X_n\)</span> cannot all have empty interior: there is <span class="math inline">\(m \in \mathbb N\)</span> such that <span class="math inline">\(X_m^\circ \neq \emptyset\)</span>.</p>
+<p>By assumption, we have <span class="math inline">\(X = \bigcup_{n=1}^\infty X_n\)</span>. Since <span class="math inline">\(X\)</span> is complete, it is a Baire space (<a href="./lecture-07.html#r-7-9">Theorem 7.9</a>), and <span class="math inline">\(X^\circ = X \neq \emptyset\)</span>, so the closed sets <span class="math inline">\(X_n\)</span> cannot all have empty interior: there is <span class="math inline">\(m \in \mathbb N\)</span> such that <span class="math inline">\(X_m^\circ \neq \emptyset\)</span>.</p>
 <p>Choose <span class="math inline">\(x_0 \in X\)</span> and <span class="math inline">\(\varepsilon &gt; 0\)</span> such that <span class="math inline">\(\overline B_\varepsilon(x_0) \subseteq X_m\)</span>. We show <span class="math inline">\(\|T_\alpha\| \leq \frac{2m}{\varepsilon}\)</span> for all <span class="math inline">\(\alpha \in A\)</span>. Let <span class="math inline">\(\alpha \in A\)</span> and <span class="math inline">\(x \in \overline B_1^X\)</span>. Then <span class="math display">\[\|T_\alpha(x)\| = \frac1\varepsilon \|T_\alpha(\varepsilon x)\| = \frac1\varepsilon \bigl\|T_\alpha(x_0 + \varepsilon x) - T_\alpha(x_0)\bigr\|,\]</span> where <span class="math inline">\(x_0 + \varepsilon x \in \overline B_\varepsilon(x_0) \subseteq X_m\)</span> and <span class="math inline">\(x_0 \in \overline B_\varepsilon(x_0) \subseteq X_m\)</span>.</p>
 <p><em>Why is <span class="math inline">\(x_0 + \varepsilon x \in \overline B_\varepsilon(x_0)\)</span>?</em> This is forced by <span class="math inline">\(\|x\| \leq 1\)</span>, not a free choice. Recall <span class="math inline">\(\overline B_\varepsilon(x_0) = \{y \in X : \|y - x_0\| \leq \varepsilon\}\)</span>. Setting <span class="math inline">\(y = x_0 + \varepsilon x\)</span>, <span class="math display">\[\|y - x_0\| = \|\varepsilon x\| = \varepsilon \|x\| \leq \varepsilon.\]</span> So <span class="math inline">\(y = x_0 + \varepsilon x\)</span> automatically lies in <span class="math inline">\(\overline B_\varepsilon(x_0)\)</span>. The map <span class="math inline">\(x \mapsto x_0 + \varepsilon x\)</span> sends the unit ball <span class="math inline">\(\overline B_1^X\)</span> onto <span class="math inline">\(\overline B_\varepsilon(x_0)\)</span>: the real freedom is in choosing <span class="math inline">\(x \in \overline B_1^X\)</span>, and this affine map carries it into the ball contained in <span class="math inline">\(X_m\)</span>.</p>
 <p>Hence <span class="math display">\[\|T_\alpha(x)\| \leq \frac1\varepsilon (m + m) = \frac{2m}{\varepsilon}.\]</span> Taking the supremum over <span class="math inline">\(x \in \overline B_1^X\)</span> gives <span class="math inline">\(\|T_\alpha\| \leq \frac{2m}{\varepsilon}\)</span> for all <span class="math inline">\(\alpha \in A\)</span>. <span class="math inline">\(\square\)</span></p>

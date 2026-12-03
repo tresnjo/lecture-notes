@@ -50,9 +50,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-6b1cb3dabe498f88a5e087de248f66f6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-8e8c2a361cd118d3511a4c2c93556f82.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-6b1cb3dabe498f88a5e087de248f66f6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-b55601da78de6aa99bfb481e9b682956.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-fe578730f39f51e1e9cc9cc3aa7e5b75.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-b55601da78de6aa99bfb481e9b682956.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -257,7 +257,7 @@ ul.task-list li input[type="checkbox"] {
       cx = W / 2; cy = H / 2; R = W * 0.4; anchor = null;
     }
     function radius(b) { return R * zoom * shrink * (0.24 + 0.76 * b.f); }
-    function speed(b) { var x = radius(b) / (R * shrink); return 0.06 * Math.pow(x, -1.5); }                // Kepler-ish
+    function speed(b) { var x = 0.24 + 0.76 * b.f; return 0.06 * Math.pow(x, -1.5); }                // Kepler-ish
     function project(rad, inc, node, a) {
       var x = rad * Math.cos(a), z = rad * Math.sin(a);
       var y1 = -z * Math.sin(inc), z1 = z * Math.cos(inc);
@@ -280,7 +280,7 @@ ul.task-list li input[type="checkbox"] {
     function placeSystems() {
       systems.forEach(function (s) { s.q = { x: cx + (s.slot[0] - 0.5) * W * zoom, y: cy + (s.slot[1] - 0.5) * H * zoom, d: -1, k: 1 }; });
       extBodies.forEach(function (b) {
-        var c = b.s.q, rs = Math.min(W, H) * 0.075 * zoom, a = b.a0 + t * 0.32 / Math.sqrt(zoom);
+        var c = b.s.q, rs = Math.min(W, H) * 0.075 * zoom, a = b.a0 + t * 0.32;
         b.q = { x: c.x + rs * Math.cos(a) + b.off.x, y: c.y + rs * 0.42 * Math.sin(a) + b.off.y, d: c.d + rs * Math.sin(a), k: c.k };
       });
     }
@@ -1655,10 +1655,8 @@ window.Quarto = {
 </div>
 <div id="callout-4" class="callout-4-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Let <span class="math inline">\(B = \{C \geq 0 : \|L(v)\|_W \leq C \|v\|_V \text{ for all } v \in V\}\)</span>.</p>
-<p><em>If <span class="math inline">\(C \in B\)</span>, then <span class="math inline">\(\|L\| \leq C\)</span></em>, and hence <span class="math inline">\(\|L\| \leq \inf B\)</span>: <span class="math display">\[\|L\| = \sup_{\|v\| \leq 1} \|L(v)\|_W \leq C \sup_{\|v\| \leq 1} \|v\|_V = C.\]</span></p>
-<p><em><span class="math inline">\(\|L\| \in B\)</span></em>, and hence <span class="math inline">\(\|L\| \geq \inf B\)</span>: for <span class="math inline">\(v \neq 0\)</span>, let <span class="math inline">\(w = v/\|v\|\)</span>. Then <span class="math inline">\(\|w\| = 1\)</span>, so <span class="math display">\[\frac{1}{\|v\|}\, \|L(v)\| = \|L(w)\| \leq \|L\|,\]</span> that is, <span class="math inline">\(\|L(v)\| \leq \|L\|\, \|v\|\)</span>. For <span class="math inline">\(v = 0\)</span>, <span class="math inline">\(L(0) = 0\)</span> by linearity, so the inequality holds trivially.</p>
-<p>Combining the two, <span class="math inline">\(\|L\| = \inf B\)</span>. <span class="math inline">\(\square\)</span></p>
+<p>Let <span class="math inline">\(\mathcal C = \{C \geq 0 : \|L(v)\|_W \leq C \|v\|_V \text{ for all } v \in V\}\)</span>, and let <span class="math inline">\(C \in \mathcal C\)</span> be arbitrary. Then <span class="math display">\[\|L\| = \sup_{\|v\| \leq 1} \|L(v)\|_W \leq C \sup_{\|v\| \leq 1} \|v\|_V = C.\]</span> Since this holds for all <span class="math inline">\(C \in \mathcal C\)</span>, it also holds for the infimum, so <span class="math inline">\(\|L\| \leq \inf \mathcal C\)</span>.</p>
+<p>It remains to check that <span class="math inline">\(\|L\| \in \mathcal C\)</span>. For <span class="math inline">\(v \neq 0\)</span>, let <span class="math inline">\(w = v/\|v\|\)</span>. Then <span class="math inline">\(\|w\| = 1\)</span>, so <span class="math inline">\(w\)</span> lies in the unit ball over which the supremum defining <span class="math inline">\(\|L\|\)</span> is taken, and hence <span class="math display">\[\frac{1}{\|v\|}\, \|L(v)\| = \|L(w)\| \leq \|L\|,\]</span> that is, <span class="math inline">\(\|L(v)\| \leq \|L\|\, \|v\|\)</span>. For <span class="math inline">\(v = 0\)</span>, <span class="math inline">\(L(0) = 0\)</span> by linearity, so the inequality holds trivially. Thus <span class="math inline">\(\|L\| \in \mathcal C\)</span>, so <span class="math inline">\(\|L\| \geq \inf \mathcal C\)</span>, meaning <span class="math inline">\(\|L\| = \inf \mathcal C\)</span> is attained in <span class="math inline">\(\mathcal C\)</span>. <span class="math inline">\(\square\)</span></p>
 </div>
 </div>
 </div>
@@ -1697,7 +1695,7 @@ window.Quarto = {
 <div id="callout-6" class="callout-6-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p><em>(1) <span class="math inline">\(\Rightarrow\)</span> (2).</em> Let <span class="math inline">\(x_n \to x\)</span> in <span class="math inline">\(V\)</span>. Then <span class="math inline">\(x_n - x \to 0\)</span>, so by assumption <span class="math inline">\(L(x_n - x) \to L(0) = 0\)</span>. By linearity <span class="math inline">\(L(x_n - x) = L(x_n) - L(x)\)</span>, so <span class="math inline">\(L(x_n) \to L(x)\)</span>.</p>
-<p><em>(2) <span class="math inline">\(\Rightarrow\)</span> (3).</em> Since <span class="math inline">\(L\)</span> is continuous, the preimage <span class="math inline">\(L^{-1}(B^W_1)\)</span> of the open unit ball of <span class="math inline">\(W\)</span> is open in <span class="math inline">\(V\)</span>, and it contains <span class="math inline">\(0\)</span>. So there is <span class="math inline">\(\delta &gt; 0\)</span> with <span class="math inline">\(B^V_\delta \subseteq L^{-1}(B^W_1)\)</span>, that is, <span class="math display">\[\|x\|_V &lt; \delta \implies \|L(x)\|_W &lt; 1.\]</span> We show <span class="math inline">\(\|L(x)\|_W \leq \frac2\delta \|x\|_V\)</span> for all <span class="math inline">\(x \in V\)</span>. This is clear for <span class="math inline">\(x = 0\)</span>. For <span class="math inline">\(x \neq 0\)</span>, let <span class="math inline">\(y = \frac\delta2 \frac{x}{\|x\|}\)</span>. Then <span class="math inline">\(\|y\| = \frac\delta2 &lt; \delta\)</span>, so <span class="math inline">\(\|L(y)\|_W &lt; 1\)</span>, and by linearity <span class="math display">\[\frac\delta2\, \frac{1}{\|x\|_V}\, \|L(x)\|_W = \|L(y)\|_W &lt; 1.\]</span> Hence <span class="math inline">\(\|L(x)\| \leq \frac2\delta \|x\|\)</span>, and <span class="math inline">\(L\)</span> is bounded with <span class="math inline">\(\|L\| \leq \frac2\delta\)</span>.</p>
+<p><em>(2) <span class="math inline">\(\Rightarrow\)</span> (3).</em> Since <span class="math inline">\(L\)</span> is continuous, the preimage <span class="math inline">\(L^{-1}(B^W_1)\)</span> of the open unit ball of <span class="math inline">\(W\)</span> is open in <span class="math inline">\(V\)</span>, and it contains <span class="math inline">\(0\)</span> since <span class="math inline">\(L(0) = 0\)</span>. We work with a ball around <span class="math inline">\(0\)</span> because boundedness, <span class="math inline">\(\|L(x)\| \leq C\|x\|\)</span>, compares <span class="math inline">\(L(x)\)</span> with the distance from <span class="math inline">\(x\)</span> to <span class="math inline">\(0\)</span>, and by linearity a bound on a small ball around <span class="math inline">\(0\)</span> rescales to all of <span class="math inline">\(V\)</span>. So there is <span class="math inline">\(\delta &gt; 0\)</span> with <span class="math inline">\(B^V_\delta \subseteq L^{-1}(B^W_1)\)</span>, that is, <span class="math display">\[\|x\|_V &lt; \delta \implies \|L(x)\|_W &lt; 1.\]</span> We show <span class="math inline">\(\|L(x)\|_W \leq \frac2\delta \|x\|_V\)</span> for all <span class="math inline">\(x \in V\)</span>. This is clear for <span class="math inline">\(x = 0\)</span>. For <span class="math inline">\(x \neq 0\)</span>, let <span class="math inline">\(y = \frac\delta2 \frac{x}{\|x\|}\)</span>. Then <span class="math inline">\(\|y\| = \frac\delta2 &lt; \delta\)</span>, so <span class="math inline">\(\|L(y)\|_W &lt; 1\)</span>, and by linearity <span class="math display">\[\frac\delta2\, \frac{1}{\|x\|_V}\, \|L(x)\|_W = \|L(y)\|_W &lt; 1.\]</span> Hence <span class="math inline">\(\|L(x)\| \leq \frac2\delta \|x\|\)</span>, and <span class="math inline">\(L\)</span> is bounded with <span class="math inline">\(\|L\| \leq \frac2\delta\)</span>.</p>
 <p><em>(3) <span class="math inline">\(\Rightarrow\)</span> (1).</em> There is <span class="math inline">\(C \geq 0\)</span> with <span class="math inline">\(\|L(x)\| \leq C\|x\|\)</span> for all <span class="math inline">\(x\)</span>. If <span class="math inline">\(x_n \to 0\)</span>, then <span class="math inline">\(\|L(x_n)\| \leq C\|x_n\| \to 0\)</span>, so <span class="math inline">\(L(x_n) \to 0 = L(0)\)</span>. <span class="math inline">\(\square\)</span></p>
 </div>
 </div>
@@ -1714,7 +1712,7 @@ window.Quarto = {
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Let <span class="math inline">\(X\)</span> be a Banach space and <span class="math inline">\(T : X \to Y\)</span> a bounded linear operator. Then <span class="math inline">\(\ker T\)</span> is a closed subspace of <span class="math inline">\(X\)</span>, and hence a Banach space by <a href="./lecture-02.html#r-2-6">Proposition 2.6</a>.</p>
+<p>Let <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> be normed spaces and <span class="math inline">\(T : X \to Y\)</span> a bounded linear operator. Then <span class="math inline">\(\ker T\)</span> is a closed subspace of <span class="math inline">\(X\)</span>. Had <span class="math inline">\(X\)</span> been a Banach space, <span class="math inline">\(\ker T\)</span> would also be a Banach space, as a closed subspace of a Banach space (<a href="./lecture-02.html#r-2-6">Proposition 2.6</a>).</p>
 <p><em>Linear subspace.</em> If <span class="math inline">\(Tx = Ty = 0\)</span>, then <span class="math inline">\(T(ax + by) = aTx + bTy = 0\)</span>.</p>
 <p><em>Closed.</em> Let <span class="math inline">\((x_n) \subseteq \ker T\)</span> with <span class="math inline">\(x_n \to x\)</span> in <span class="math inline">\(X\)</span>. Since <span class="math inline">\(T\)</span> is continuous by <a href="#r-4-4">Lemma 4.4</a>, <span class="math display">\[Tx = T\Bigl(\lim_{n \to \infty} x_n\Bigr) = \lim_{n \to \infty} Tx_n = \lim_{n \to \infty} 0 = 0,\]</span> so <span class="math inline">\(x \in \ker T\)</span>. The key step, pulling the limit through <span class="math inline">\(T\)</span>, is exactly where continuity is used.</p>
 </div>
@@ -1803,7 +1801,7 @@ window.Quarto = {
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Equip <span class="math inline">\(C^1[0,1]\)</span> and <span class="math inline">\(C[0,1]\)</span> with <span class="math inline">\(\|\cdot\|_\infty\)</span>, and let <span class="math inline">\(D : C^1[0,1] \to C[0,1]\)</span>, <span class="math inline">\(D(f) = f'\)</span>. Then <span class="math inline">\(D\)</span> is linear but not bounded. Take <span class="math inline">\(f_n(x) = \sin(nx)\)</span>. Then <span class="math inline">\(\|f_n\|_\infty \leq 1\)</span>, while <span class="math display">\[\|D(f_n)\|_\infty = \sup_{x \in [0,1]} |n \cos(nx)| = n,\]</span> attained at <span class="math inline">\(x = 0\)</span>. So <span class="math inline">\(\|D\| \geq \|D(f_n)\|_\infty / \|f_n\|_\infty \geq n\)</span> for every <span class="math inline">\(n\)</span>, and <span class="math inline">\(D\)</span> is unbounded.</p>
+<p>Equip <span class="math inline">\(C^1[0,1]\)</span> and <span class="math inline">\(C[0,1]\)</span> with <span class="math inline">\(\|\cdot\|_\infty\)</span>, and let <span class="math inline">\(D : C^1[0,1] \to C[0,1]\)</span>, <span class="math inline">\(D(f) = f'\)</span>. Then <span class="math inline">\(D\)</span> is linear but not bounded. Take <span class="math inline">\(f_n(x) = \sin(2\pi n x)\)</span>. Then <span class="math inline">\(\|f_n\|_\infty = 1\)</span>, while <span class="math display">\[\|D(f_n)\|_\infty = \sup_{x \in [0,1]} |2\pi n \cos(2\pi n x)| = 2\pi n,\]</span> attained at <span class="math inline">\(x = 0\)</span>. Since <span class="math inline">\(f_n/\|f_n\|_\infty\)</span> is one particular element of the unit sphere, <a href="#r-4-2">Lemma 4.2</a> gives <span class="math display">\[\|D\| = \sup_{\|g\|_\infty = 1} \|D(g)\|_\infty \geq \bigl\|D\bigl(f_n/\|f_n\|_\infty\bigr)\bigr\|_\infty = \|D(f_n)\|_\infty = 2\pi n,\]</span> where we used <span class="math inline">\(\|f_n\|_\infty = 1\)</span>. This holds for every <span class="math inline">\(n\)</span>, so <span class="math inline">\(D\)</span> is unbounded.</p>
 </div>
 </div>
 </section>
