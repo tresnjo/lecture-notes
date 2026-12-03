@@ -25,7 +25,7 @@ Then $F$ is $F_\sigma$ (a countable union of closed sets), and $Y \subseteq F$. 
 $$\bigl(\overline{Y_n}\bigr)^\circ \subseteq C_n^\circ \subseteq \Bigl(\bigcup_n C_n\Bigr)^\circ = \emptyset,$$
 and each $Y_n$ is nowhere dense. Since $Y = \bigcup_n Y_n$, $Y$ is meagre.
 
-*2.* Follows from 1 by taking complements: $Y$ co-meagre $\iff$ $X \setminus Y$ meagre $\iff$ $X \setminus Y \subseteq F$ for some $F_\sigma$-set $F$ with empty interior $\iff$ $Y \supseteq X \setminus F$, where $X \setminus F$ is a $G_\delta$-set, and dense since $F^\circ = \emptyset$ ([Example 7.11](lecture-07.qmd#r-7-11)). $\square$
+*2.* Follows from 1 by taking complements: $Y$ co-meagre $\iff$ $X \setminus Y$ meagre $\iff$ $X \setminus Y \subseteq F$ for some $F_\sigma$-set $F$ with empty interior $\iff$ $Y \supseteq X \setminus F$, where $X \setminus F$ is a $G_\delta$-set, and dense since $F^\circ = \emptyset$ ([Example 7.12](lecture-07.qmd#r-7-12)). $\square$
 :::
 :::
 
@@ -39,7 +39,7 @@ Let $X$ be a nonempty complete metric space without isolated points. Then $X$ is
 
 #### Proof
 
-Assume by contradiction that $X$ is countable, $X = \{x_1, x_2, \ldots\}$. Each singleton $\{x_n\}$ is closed. Since $X$ has no isolated points, there is no $\varepsilon > 0$ with $B(x_n, \varepsilon) \subseteq \{x_n\}$, so the interior of $\overline{\{x_n\}} = \{x_n\}$ is empty, i.e. each singleton is nowhere dense. So $X = \bigcup_{n=1}^\infty \{x_n\}$ is a countable union of closed nowhere dense sets, which means $X$ is meagre. But $X$ is a complete metric space, and thus a Baire space ([Theorem 7.8](lecture-07.qmd#r-7-8)), so its interior is empty by [Proposition 7.12](lecture-07.qmd#r-7-12) (2). Since $X^\circ = X \neq \emptyset$ ([Proposition 7.7](lecture-07.qmd#r-7-7)), this is a contradiction. $\square$
+Assume by contradiction that $X$ is countable, $X = \{x_1, x_2, \ldots\}$. Each singleton $\{x_n\}$ is closed. Since $X$ has no isolated points, there is no $\varepsilon > 0$ with $B(x_n, \varepsilon) \subseteq \{x_n\}$, so the interior of $\overline{\{x_n\}} = \{x_n\}$ is empty, i.e. each singleton is nowhere dense. So $X = \bigcup_{n=1}^\infty \{x_n\}$ is a countable union of closed nowhere dense sets, which means $X$ is meagre. But $X$ is a complete metric space, and thus a Baire space ([Theorem 7.9](lecture-07.qmd#r-7-9)), so its interior is empty by [Proposition 7.13](lecture-07.qmd#r-7-13) (2). Since $X^\circ = X \neq \emptyset$ ([Proposition 7.8](lecture-07.qmd#r-7-8)), this is a contradiction. $\square$
 :::
 :::
 
@@ -90,7 +90,7 @@ $$\overline{T(B_\varepsilon^X)} \supseteq B_\delta^Y.$$
 *Step 1: cover $Y$.* Fix $\varepsilon > 0$. Since $X = \bigcup_{n=1}^\infty n B_\varepsilon^X$, surjectivity gives
 $$Y = T(X) = \bigcup_{n=1}^\infty n \cdot T(B_\varepsilon^X) \subseteq \bigcup_{n=1}^\infty n \cdot \overline{T(B_\varepsilon^X)}.$$
 
-*Step 2: apply Baire to $Y$.* $Y$ is Banach, hence a Baire space ([Theorem 7.8](lecture-07.qmd#r-7-8)). Since $Y^\circ = Y \neq \emptyset$, the closed sets $n \cdot \overline{T(B_\varepsilon^X)}$ cannot all have empty interior. So for some $n$, the closed set $n \cdot \overline{T(B_\varepsilon^X)}$ has nonempty interior: there exist $z \in Y$ and $r > 0$ with
+*Step 2: apply Baire to $Y$.* $Y$ is Banach, hence a Baire space ([Theorem 7.9](lecture-07.qmd#r-7-9)). Since $Y^\circ = Y \neq \emptyset$, the closed sets $n \cdot \overline{T(B_\varepsilon^X)}$ cannot all have empty interior. So for some $n$, the closed set $n \cdot \overline{T(B_\varepsilon^X)}$ has nonempty interior: there exist $z \in Y$ and $r > 0$ with
 $$B_r^Y(z) \subseteq n \cdot \overline{T(B_\varepsilon^X)}.$$
 
 *Step 3: scale down.* Dividing by $n$, with $\delta := r/n$,

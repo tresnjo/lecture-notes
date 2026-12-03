@@ -19,7 +19,7 @@ An *inner product space*, or *pre-Hilbert space*, is a vector space $V$ over $\m
 If strict positivity is weakened to $\langle v, v \rangle \geq 0$ for all $v$, then $\langle \cdot, \cdot \rangle$ is a *semi-inner product*.
 :::
 
-Over $\mathbb R$, conjugate symmetry is ordinary symmetry, and the inner product is linear in both arguments, that is, *bilinear*. Over $\mathbb C$, conjugate symmetry turns linearity in the first argument into *conjugate-linearity* in the second:
+Over $\mathbb R$, conjugate symmetry is ordinary symmetry, and the inner product is linear in both arguments, that is, a *bilinear form*. Over $\mathbb C$, conjugate symmetry turns linearity in the first argument into *conjugate-linearity* in the second:
 $$\langle v, \alpha_1 w_1 + \alpha_2 w_2 \rangle = \overline{\alpha_1} \langle v, w_1 \rangle + \overline{\alpha_2} \langle v, w_2 \rangle.$$
 
 ::: {#r-5-2 .callout-note .definition-box}
@@ -29,19 +29,12 @@ $$\langle v, \alpha_1 w_1 + \alpha_2 w_2 \rangle = \overline{\alpha_1} \langle v
 A *sesquilinear form* on a complex vector space $V$ is a map $\langle \cdot, \cdot \rangle : V \times V \to \mathbb C$ that is linear in one argument and conjugate-linear in the other. The name comes from the Latin *sesqui*, "one and a half": the form is one and a half times linear. A complex inner product is a positive definite, conjugate symmetric sesquilinear form.
 :::
 
-::: {#r-5-3 .callout-tip .remark-box}
-
-#### **Remark 5.3** (Conventions).
-
-Definition 5.1 is linear in the *first* argument, the usual convention in mathematics. In physics, and in Dirac's bra–ket notation $\langle \psi | \varphi \rangle$, the inner product is instead linear in the *second* argument and conjugate-linear in the first. Over $\mathbb R$ the distinction disappears.
-:::
-
-Given an inner product, $\|v\| = \sqrt{\langle v, v \rangle}$ defines a norm on $V$ (Proposition 5.5 below), so every inner product space is a normed space. Expanding,
+Given an inner product, $\|v\| = \sqrt{\langle v, v \rangle}$ defines a norm on $V$ (Proposition 5.4 below), so every inner product space is a normed space. Expanding,
 $$\|x + y\|^2 = \|x\|^2 + \|y\|^2 + 2 \operatorname{Re} \langle x, y \rangle. \tag{1}$$
 
-::: {#r-5-4 .callout-caution .example-box}
+::: {#r-5-3 .callout-caution .example-box}
 
-#### **Example 5.4** (Pythagoras and its converse).
+#### **Example 5.3** (Pythagoras and its converse).
 
 Let $H$ be an $\mathbb F$-vector space with an inner product.
 
@@ -57,9 +50,9 @@ Let $H$ be an $\mathbb F$-vector space with an inner product.
 :::
 :::
 
-::: {#r-5-5 .callout-important .proposition-box}
+::: {#r-5-4 .callout-important .proposition-box}
 
-#### **Proposition 5.5** (Cauchy–Schwarz). [[1, Prop. 3.2]](#ref-1)
+#### **Proposition 5.4** (Cauchy–Schwarz). [[1, Prop. 3.2]](#ref-1)
 
 Let $(V, \langle \cdot, \cdot \rangle)$ be an inner product space. Then
 $$|\langle v, w \rangle| \leq \|v\|\, \|w\|,$$
@@ -70,9 +63,9 @@ If $\langle \cdot, \cdot \rangle$ is only a semi-inner product, then $\|v\| = \s
 
 ## Elementary properties
 
-::: {#r-5-6 .callout-important .proposition-box}
+::: {#r-5-5 .callout-important .proposition-box}
 
-#### **Proposition 5.6** (Parallelogram identity).
+#### **Proposition 5.5** (Parallelogram identity).
 
 For all $v, w$ in an inner product space,
 $$\|v + w\|^2 + \|v - w\|^2 = 2\|v\|^2 + 2\|w\|^2.$$
@@ -88,9 +81,9 @@ It follows by adding (1) for $x = v, y = w$ and for $x = v, y = -w$. Geometrical
 The parallelogram spanned by $v$ and $w$. Its diagonals are $v + w$ and $v - w$, and the parallelogram identity says that their squared lengths add up to those of the four sides.
 :::
 
-::: {#r-5-7 .callout-important .proposition-box}
+::: {#r-5-6 .callout-important .proposition-box}
 
-#### **Proposition 5.7** (Inner products give bounded functionals).
+#### **Proposition 5.6** (Inner products give bounded functionals).
 
 For fixed $w \in V$, the map $\varphi_w(v) = \langle v, w \rangle$ is a bounded linear functional with operator norm ([Definition 4.1](lecture-04.qmd#r-4-1)) $\|\varphi_w\| = \|w\|$.
 
@@ -114,9 +107,9 @@ so by [Lemma 4.2](lecture-04.qmd#r-4-2), $\|\varphi_w\| = \sup_{\|v\| = 1} |\var
 
 Just as completing a normed space gives a Banach space, completing an inner product space gives a Hilbert space.
 
-::: {#r-5-8 .callout-note .definition-box}
+::: {#r-5-7 .callout-note .definition-box}
 
-#### **Definition 5.8** (Hilbert space). [[1]](#ref-1)
+#### **Definition 5.7** (Hilbert space). [[1]](#ref-1)
 
 A *Hilbert space* is an inner product space $(\mathcal H, \langle \cdot, \cdot \rangle)$ that is complete with respect to the norm $\|v\| = \sqrt{\langle v, v \rangle}$ induced by the inner product.
 :::
@@ -125,25 +118,25 @@ Every Hilbert space is a Banach space: it is a normed space, and complete for th
 $$\text{Hilbert spaces} \subset \text{inner product spaces} \subset \text{normed spaces},$$
 and to check that an inner product space is a Hilbert space, one checks completeness with respect to the induced norm.
 
-::: {#r-5-9 .callout-tip .remark-box}
+::: {#r-5-8 .callout-tip .remark-box}
 
-#### **Remark 5.9** (From normed spaces to Hilbert spaces).
+#### **Remark 5.8** (From normed spaces to Hilbert spaces).
 
-Conversely, a norm comes from an inner product if and only if it satisfies the parallelogram identity. The inner product is then recovered from the norm by the polarization identities of [Example 5.14](#r-5-14) below. So a Banach space whose norm satisfies the parallelogram identity is a Hilbert space, with completeness inherited from the Banach space. Likewise, a normed space whose norm satisfies the parallelogram identity is an inner product space, and a Hilbert space if it is moreover complete.
+Conversely, a norm comes from an inner product if and only if it satisfies the parallelogram identity. The inner product is then recovered from the norm by the polarization identities of [Example 5.13](#r-5-13) below. So a Banach space whose norm satisfies the parallelogram identity is a Hilbert space, with completeness inherited from the Banach space. Likewise, a normed space whose norm satisfies the parallelogram identity is an inner product space, and a Hilbert space if it is moreover complete.
 :::
 
-::: {#r-5-10 .callout-caution .example-box}
+::: {#r-5-9 .callout-caution .example-box}
 
-#### **Example 5.10** (Is every finite-dimensional space a Hilbert space?).
+#### **Example 5.9** (Is every finite-dimensional space a Hilbert space?).
 
 No. $(\mathbb R^2, \|\cdot\|_1)$ is finite-dimensional and complete, but it is not a Hilbert space: for $v = (1, 0)$ and $w = (0, 1)$,
 $$\|v + w\|_1^2 + \|v - w\|_1^2 = 8 \neq 4 = 2\|v\|_1^2 + 2\|w\|_1^2,$$
 so $\|\cdot\|_1$ fails the parallelogram identity, and no inner product can induce it. However, every finite-dimensional *inner product* space is a Hilbert space, since every finite-dimensional normed space is complete: all norms on it are equivalent ([Proposition 1.11](lecture-01.qmd#r-1-11)), and it is complete for the Euclidean norm.
 :::
 
-::: {#r-5-11 .callout-caution .example-box}
+::: {#r-5-10 .callout-caution .example-box}
 
-#### **Example 5.11** (Hilbert spaces). [[1, Ex. 3.6]](#ref-1)
+#### **Example 5.10** (Hilbert spaces). [[1, Ex. 3.6]](#ref-1)
 
 1. $\mathbb R^d$ or $\mathbb C^d$ with the canonical inner product
 $$\langle v, w \rangle = \sum_{i=1}^d v_i \overline{w_i}, \qquad \|v\|_2 = \Bigl(\sum_{i=1}^d |v_i|^2\Bigr)^{1/2}.$$
@@ -155,27 +148,27 @@ The inner product is well defined: $(|f| - |g|)^2 \geq 0$ gives $2|f||g| \leq |f
 $$\int_X |f \overline g| \, d\mu \leq \frac12 \int_X |f|^2 \, d\mu + \frac12 \int_X |g|^2 \, d\mu < \infty.$$
 :::
 
-::: {#r-5-12 .callout-caution .example-box}
+::: {#r-5-11 .callout-caution .example-box}
 
-#### **Example 5.12** (Among the $L^p$ spaces, only $L^2$ is a Hilbert space).
+#### **Example 5.11** (Among the $L^p$ spaces, only $L^2$ is a Hilbert space).
 
 $L^p_\mu(X)$ is a Banach space for all $1 \leq p \leq \infty$, but only $L^2_\mu(X)$ is a Hilbert space: for $p \neq 2$ the $L^p$ norm fails the parallelogram identity. Take $f = \mathbf 1_{[0,1]}$ and $g = \mathbf 1_{[1,2]}$ on $\mathbb R$ with Lebesgue measure. Their supports overlap only in a null set, so $\|f \pm g\|_p = 2^{1/p}$ and $\|f\|_p = \|g\|_p = 1$, and
 $$\|f + g\|_p^2 + \|f - g\|_p^2 = 2^{1 + 2/p}, \qquad 2\|f\|_p^2 + 2\|g\|_p^2 = 4.$$
 These agree only when $1 + 2/p = 2$, that is, $p = 2$ (and for $p = \infty$ the left-hand side is $2$).
 :::
 
-::: {#r-5-13 .callout-tip .remark-box}
+::: {#r-5-12 .callout-tip .remark-box}
 
-#### **Remark 5.13** ($L^2$ in quantum mechanics).
+#### **Remark 5.12** ($L^2$ in quantum mechanics).
 
 In quantum mechanics, the wavefunction of a particle is an element of $L^2(\mathbb R^3)$, normalised so that $\|\psi\|_2 = 1$: physical states lie on the unit sphere of $L^2(\mathbb R^3)$, and $|\psi(x)|^2$ is a probability density. Being a Hilbert space is the most obvious reason for this choice; other reasons are discussed in [[2]](#ref-2).
 :::
 
 ## Polarization
 
-::: {#r-5-14 .callout-caution .example-box}
+::: {#r-5-13 .callout-caution .example-box}
 
-#### **Example 5.14** (Polarization identities). [[1, Ex. 3.5]](#ref-1)
+#### **Example 5.13** (Polarization identities). [[1, Ex. 3.5]](#ref-1)
 
 1. *Real case.* Every real inner product space satisfies
 $$\langle x, y \rangle = \frac14\bigl(\|x + y\|^2 - \|x - y\|^2\bigr).$$
@@ -186,7 +179,7 @@ and combining the two gives the complex polarization identity
 $$\langle x, y \rangle = \frac14\bigl(\|x + y\|^2 - \|x - y\|^2 + i\|x + iy\|^2 - i\|x - iy\|^2\bigr) = \frac14 \sum_{k=0}^3 i^k\, \|x + i^k y\|^2.$$
 :::
 
-In both cases the inner product is determined by the norm alone. This is the inner product used in Remark 5.9.
+In both cases the inner product is determined by the norm alone. This is the inner product used in Remark 5.8.
 
 ## References {.unnumbered}
 

@@ -47,16 +47,13 @@ In particular, $\|L(v)\|_W \leq \|L\|\, \|v\|_V$ for all $v \in V$.
 
 #### Proof
 
-Let $B = \{C \geq 0 : \|L(v)\|_W \leq C \|v\|_V \text{ for all } v \in V\}$.
-
-*If $C \in B$, then $\|L\| \leq C$*, and hence $\|L\| \leq \inf B$:
+Let $\mathcal C = \{C \geq 0 : \|L(v)\|_W \leq C \|v\|_V \text{ for all } v \in V\}$, and let $C \in \mathcal C$ be arbitrary. Then
 $$\|L\| = \sup_{\|v\| \leq 1} \|L(v)\|_W \leq C \sup_{\|v\| \leq 1} \|v\|_V = C.$$
+Since this holds for all $C \in \mathcal C$, it also holds for the infimum, so $\|L\| \leq \inf \mathcal C$.
 
-*$\|L\| \in B$*, and hence $\|L\| \geq \inf B$: for $v \neq 0$, let $w = v/\|v\|$. Then $\|w\| = 1$, so
+It remains to check that $\|L\| \in \mathcal C$. For $v \neq 0$, let $w = v/\|v\|$. Then $\|w\| = 1$, so $w$ lies in the unit ball over which the supremum defining $\|L\|$ is taken, and hence
 $$\frac{1}{\|v\|}\, \|L(v)\| = \|L(w)\| \leq \|L\|,$$
-that is, $\|L(v)\| \leq \|L\|\, \|v\|$. For $v = 0$, $L(0) = 0$ by linearity, so the inequality holds trivially.
-
-Combining the two, $\|L\| = \inf B$. $\square$
+that is, $\|L(v)\| \leq \|L\|\, \|v\|$. For $v = 0$, $L(0) = 0$ by linearity, so the inequality holds trivially. Thus $\|L\| \in \mathcal C$, so $\|L\| \geq \inf \mathcal C$, meaning $\|L\| = \inf \mathcal C$ is attained in $\mathcal C$. $\square$
 :::
 :::
 
@@ -80,7 +77,7 @@ Let $L : V \to W$ be a linear map between normed spaces. The following are equiv
 
 *(1) $\Rightarrow$ (2).* Let $x_n \to x$ in $V$. Then $x_n - x \to 0$, so by assumption $L(x_n - x) \to L(0) = 0$. By linearity $L(x_n - x) = L(x_n) - L(x)$, so $L(x_n) \to L(x)$.
 
-*(2) $\Rightarrow$ (3).* Since $L$ is continuous, the preimage $L^{-1}(B^W_1)$ of the open unit ball of $W$ is open in $V$, and it contains $0$. So there is $\delta > 0$ with $B^V_\delta \subseteq L^{-1}(B^W_1)$, that is,
+*(2) $\Rightarrow$ (3).* Since $L$ is continuous, the preimage $L^{-1}(B^W_1)$ of the open unit ball of $W$ is open in $V$, and it contains $0$ since $L(0) = 0$. We work with a ball around $0$ because boundedness, $\|L(x)\| \leq C\|x\|$, compares $L(x)$ with the distance from $x$ to $0$, and by linearity a bound on a small ball around $0$ rescales to all of $V$. So there is $\delta > 0$ with $B^V_\delta \subseteq L^{-1}(B^W_1)$, that is,
 $$\|x\|_V < \delta \implies \|L(x)\|_W < 1.$$
 We show $\|L(x)\|_W \leq \frac2\delta \|x\|_V$ for all $x \in V$. This is clear for $x = 0$. For $x \neq 0$, let $y = \frac\delta2 \frac{x}{\|x\|}$. Then $\|y\| = \frac\delta2 < \delta$, so $\|L(y)\|_W < 1$, and by linearity
 $$\frac\delta2\, \frac{1}{\|x\|_V}\, \|L(x)\|_W = \|L(y)\|_W < 1.$$
@@ -94,7 +91,7 @@ Hence $\|L(x)\| \leq \frac2\delta \|x\|$, and $L$ is bounded with $\|L\| \leq \f
 
 #### **Example 4.5** (The kernel of a bounded operator).
 
-Let $X$ be a Banach space and $T : X \to Y$ a bounded linear operator. Then $\ker T$ is a closed subspace of $X$, and hence a Banach space by [Proposition 2.6](lecture-02.qmd#r-2-6).
+Let $X$ and $Y$ be normed spaces and $T : X \to Y$ a bounded linear operator. Then $\ker T$ is a closed subspace of $X$. Had $X$ been a Banach space, $\ker T$ would also be a Banach space, as a closed subspace of a Banach space ([Proposition 2.6](lecture-02.qmd#r-2-6)).
 
 *Linear subspace.* If $Tx = Ty = 0$, then $T(ax + by) = aTx + bTy = 0$.
 
@@ -153,9 +150,11 @@ Let $L : \mathbb R^2 \to \mathbb R$, $L(x, y) = x + y$. We compute $\|L\|_{\math
 
 #### **Example 4.11** (Differentiation is not bounded).
 
-Equip $C^1[0,1]$ and $C[0,1]$ with $\|\cdot\|_\infty$, and let $D : C^1[0,1] \to C[0,1]$, $D(f) = f'$. Then $D$ is linear but not bounded. Take $f_n(x) = \sin(nx)$. Then $\|f_n\|_\infty \leq 1$, while
-$$\|D(f_n)\|_\infty = \sup_{x \in [0,1]} |n \cos(nx)| = n,$$
-attained at $x = 0$. So $\|D\| \geq \|D(f_n)\|_\infty / \|f_n\|_\infty \geq n$ for every $n$, and $D$ is unbounded.
+Equip $C^1[0,1]$ and $C[0,1]$ with $\|\cdot\|_\infty$, and let $D : C^1[0,1] \to C[0,1]$, $D(f) = f'$. Then $D$ is linear but not bounded. Take $f_n(x) = \sin(2\pi n x)$. Then $\|f_n\|_\infty = 1$, while
+$$\|D(f_n)\|_\infty = \sup_{x \in [0,1]} |2\pi n \cos(2\pi n x)| = 2\pi n,$$
+attained at $x = 0$. Since $f_n/\|f_n\|_\infty$ is one particular element of the unit sphere, [Lemma 4.2](#r-4-2) gives
+$$\|D\| = \sup_{\|g\|_\infty = 1} \|D(g)\|_\infty \geq \bigl\|D\bigl(f_n/\|f_n\|_\infty\bigr)\bigr\|_\infty = \|D(f_n)\|_\infty = 2\pi n,$$
+where we used $\|f_n\|_\infty = 1$. This holds for every $n$, so $D$ is unbounded.
 :::
 
 ## References {.unnumbered}

@@ -25,6 +25,8 @@ In words, the line segment between any two points of $K$ stays inside $K$ ([@fig
 Left: a convex set contains the whole segment from $k_1$ to $k_2$. Right: in a non-convex set the segment can leave the set.
 :::
 
+Every linear subspace $W \subseteq V$ is convex: if $k_1, k_2 \in W$ and $t \in [0,1]$, then $(1-t)k_1 + t k_2 \in W$, since $W$ is closed under linear combinations. The converse fails: a disc in $\mathbb R^2$ is convex but not a subspace.
+
 ::: {#r-1-2 .callout-note .definition-box}
 
 #### **Definition 1.2** (Norm and normed vector space). [[1, Def. 2.1]](#ref-1)

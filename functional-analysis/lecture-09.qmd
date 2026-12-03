@@ -79,7 +79,7 @@ is closed, being the preimage of the closed set $[0, n]$ under a continuous map.
 $$X_n = \bigcap_{\alpha \in A} C_{\alpha, n},$$
 an intersection of closed sets, hence closed.
 
-By assumption, we have $X = \bigcup_{n=1}^\infty X_n$. Since $X$ is complete, it is a Baire space ([Theorem 7.8](lecture-07.qmd#r-7-8)), and $X^\circ = X \neq \emptyset$, so the closed sets $X_n$ cannot all have empty interior: there is $m \in \mathbb N$ such that $X_m^\circ \neq \emptyset$.
+By assumption, we have $X = \bigcup_{n=1}^\infty X_n$. Since $X$ is complete, it is a Baire space ([Theorem 7.9](lecture-07.qmd#r-7-9)), and $X^\circ = X \neq \emptyset$, so the closed sets $X_n$ cannot all have empty interior: there is $m \in \mathbb N$ such that $X_m^\circ \neq \emptyset$.
 
 Choose $x_0 \in X$ and $\varepsilon > 0$ such that $\overline B_\varepsilon(x_0) \subseteq X_m$. We show $\|T_\alpha\| \leq \frac{2m}{\varepsilon}$ for all $\alpha \in A$. Let $\alpha \in A$ and $x \in \overline B_1^X$. Then
 $$\|T_\alpha(x)\| = \frac1\varepsilon \|T_\alpha(\varepsilon x)\| = \frac1\varepsilon \bigl\|T_\alpha(x_0 + \varepsilon x) - T_\alpha(x_0)\bigr\|,$$

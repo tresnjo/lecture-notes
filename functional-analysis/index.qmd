@@ -46,6 +46,7 @@ Links into my other notes carry a short prefix: **IT** ([Integration Theory](../
 **Lecture 9 — The Closed Graph Theorem and Banach–Steinhaus**
 : The closed graph theorem · The graph of differentiation is closed · The uniform boundedness principle · Strong convergence
 
+
 More lectures will be added as the course goes on.
 
 ## Flashcards
@@ -85,6 +86,9 @@ Every definition, theorem, proposition, lemma, corollary, example and remark in 
 | $\mathbb F$ | The field $\mathbb R$ or $\mathbb C$ |
 | $\overline B_1$ | Closed unit ball $\{v : \lVert v\rVert \leq 1\}$ |
 | $L^p_\mu(X)$, $\ \lVert f\rVert_p$ | $L^p$ space of a measure space $(X, \mathcal B, \mu)$ and its norm |
+| $\mathscr L^\infty(X)$ | Bounded measurable functions, with $\lVert\cdot\rVert_\infty$ |
+| $W_\mu(X)$ | Functions in $\mathscr L^\infty(X)$ vanishing $\mu$-a.e. |
+| $L^\infty_\mu(X) = \mathscr L^\infty(X)/W_\mu(X)$ | Essentially bounded functions, with the essential supremum norm |
 | $\ell^2(\mathbb N)$ | Square-summable sequences |
 | $C(X)$, $\ C(X, \mathbb R)$ | Continuous functions on a compact space $X$ |
 | $C_c(\mathbb R)$, $\ C_0(\mathbb R)$ | Continuous functions with compact support, and vanishing at infinity |

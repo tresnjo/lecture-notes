@@ -56,14 +56,14 @@ Then $D = \bigcup_{m \in \mathbb N} D_m$ is countable, as a countable union of f
 #### **Example 3.4** (Separable spaces).
 
 - $([0,1], |\cdot|)$ is compact by Heine–Borel, and the rationals $\mathbb Q \cap [0,1]$ are a countable dense subset.
-- $(C([0,1]), \|\cdot\|_\infty)$ is *not* compact (its unit ball is not even compact, by [Proposition 2.21](lecture-02.qmd#r-2-21)), but it is still separable: the polynomials with rational coefficients are countable, and they are dense by the [Weierstrass approximation theorem](lecture-02.qmd#r-2-18).
+- $(C([0,1]), \|\cdot\|_\infty)$ is *not* compact (its unit ball is not even compact, by [Proposition 2.22](lecture-02.qmd#r-2-22)), but it is still separable: the polynomials with rational coefficients are countable, and they are dense by the [Weierstrass approximation theorem](lecture-02.qmd#r-2-18).
 :::
 
 So separability does not require compactness; Lemma 3.3 only says that compactness is one way to get it.
 
 ## The Arzelà–Ascoli theorem
 
-Which subsets of $C(X)$ are compact? By [Proposition 2.21](lecture-02.qmd#r-2-21), closed and bounded is not enough. The answer needs one more condition, uniform control over how fast the functions vary.
+Which subsets of $C(X)$ are compact? By [Proposition 2.22](lecture-02.qmd#r-2-22), closed and bounded is not enough. The answer needs one more condition, uniform control over how fast the functions vary.
 
 We write $\overline A$ for the *closure* of a set $A$, the smallest closed set containing $A$, and call $A$ *relatively compact* if $\overline A$ is compact.
 
@@ -126,7 +126,7 @@ for every $n$ at once. Given $\varepsilon > 0$, $\delta = \varepsilon / c$ works
 
 ## The Stone–Weierstrass theorem
 
-The Weierstrass approximation theorem ([Theorem 2.18](lecture-02.qmd#r-2-18)) says that polynomials are dense in $C([a,b])$. Its far-reaching generalisation replaces polynomials by any algebra of functions that can tell points apart.
+The Weierstrass approximation theorem ([Theorem 2.19](lecture-02.qmd#r-2-19)) says that polynomials are dense in $C([a,b])$. Its far-reaching generalisation replaces polynomials by any algebra of functions that can tell points apart.
 
 ::: {#r-3-8 .callout-note .definition-box}
 
@@ -150,23 +150,30 @@ That is, $B$ is a vector subspace that is also closed under multiplication, and 
 
 In $C([0,1])$, the polynomials form a subalgebra: sums, multiples and products of polynomials are polynomials. The polynomials of degree at most $2$ form a vector subspace but not a subalgebra, since $x^2 \cdot x^2 = x^4$ is missing.
 
-::: {#r-3-10 .callout-important .theorem-box}
+::: {#r-3-10 .callout-note .definition-box}
 
-#### **Theorem 3.10** (Stone–Weierstrass). [[1, Thm. 2.40]](#ref-1)
+#### **Definition 3.10** (Separating points).
+
+A set $A$ of functions on $X$ *separates points* if for all $x \neq y$ in $X$ there is $f \in A$ with $f(x) \neq f(y)$.
+:::
+
+::: {#r-3-11 .callout-important .theorem-box}
+
+#### **Theorem 3.11** (Stone–Weierstrass). [[1, Thm. 2.40]](#ref-1)
 
 Let $X$ be a compact metric (or compact Hausdorff) space.
 
-1. *Real version.* Let $A \subseteq C(X, \mathbb R)$ be a subalgebra containing the constant functions.[^unital] Then $A$ is dense in $C(X, \mathbb R)$ if and only if $A$ *separates points*: for all $x \neq y$ in $X$ there is $f \in A$ with $f(x) \neq f(y)$.
-2. *Complex version.* Let $A \subseteq C(X, \mathbb C)$ be a $*$-subalgebra (if $f \in A$ then $\overline f \in A$) containing the constant functions. Then $A$ is dense if and only if $A$ separates points.
+1. *Real version.* Let $A \subseteq C(X, \mathbb R)$ be a unital subalgebra.[^unital] Then $A$ is dense in $C(X, \mathbb R)$ if and only if $A$ separates points.
+2. *Complex version.* Let $A \subseteq C(X, \mathbb C)$ be a unital $*$-subalgebra (if $f \in A$ then $\overline f \in A$). Then $A$ is dense if and only if $A$ separates points.
 :::
 
-::: {#r-3-11 .callout-caution .example-box}
+::: {#r-3-12 .callout-caution .example-box}
 
-#### **Example 3.11** (Trigonometric polynomials).
+#### **Example 3.12** (Trigonometric polynomials).
 
 On the unit circle $S^1$, a compact metric space, continuous functions are the continuous $2\pi$-periodic functions of $\theta$. The *trigonometric polynomials*
 $$a_0 + \sum_{n=1}^N \bigl(a_n \cos n\theta + b_n \sin n\theta\bigr), \qquad a_0, a_n, b_n \in \mathbb R,$$
-form a subalgebra, since products reduce to sums by the product-to-sum formulas, e.g. $\cos m\theta \cos n\theta = \tfrac12\bigl(\cos(m+n)\theta + \cos(m-n)\theta\bigr)$ (if $m < n$, use $\cos(-k\theta) = \cos k\theta$ and $\sin(-k\theta) = -\sin k\theta$). They contain the constants ($N = 0$), and they separate points, since a point of $S^1$ is determined by $(\cos\theta, \sin\theta)$. By [Theorem 3.10](#r-3-10), every continuous $2\pi$-periodic function is a uniform limit of trigonometric polynomials ([@fig-viz-trig-1]).
+form a subalgebra, since products reduce to sums by the product-to-sum formulas, e.g. $\cos m\theta \cos n\theta = \tfrac12\bigl(\cos(m+n)\theta + \cos(m-n)\theta\bigr)$ (if $m < n$, use $\cos(-k\theta) = \cos k\theta$ and $\sin(-k\theta) = -\sin k\theta$). They contain the constants ($N = 0$), and they separate points, since a point of $S^1$ is determined by $(\cos\theta, \sin\theta)$. By [Theorem 3.11](#r-3-11), every continuous $2\pi$-periodic function is a uniform limit of trigonometric polynomials ([@fig-viz-trig-1]).
 :::
 
 ::: {#fig-viz-trig-1}
@@ -333,7 +340,7 @@ Interactive: uniform approximation on the circle. Top: a continuous function $f$
 A full treatment of the theorem, with proofs of both versions and classical corollaries, is given in an eight-part video lecture series by Roland Speicher [[2]](#ref-2).
 
 
-[^unital]: Equivalently, $A$ is a *unital* subalgebra, i.e. it contains the identity element $1$ of $C(X, \mathbb R)$, the constant function $x \mapsto 1$. Since $A$ is closed under scalar multiplication, it then contains $\lambda \cdot 1$ for every $\lambda$, which are exactly the constant functions.
+[^unital]: This is equivalent to $A$ containing all constant functions, since $A$ is closed under scalar multiplication.
 
 ## References {.unnumbered}
 
