@@ -167,9 +167,27 @@ Since $T^{-1}$ is linear and continuous, it is bounded ([Lemma 4.4](lecture-04.q
 :::
 :::
 
-::: {#r-8-9 .callout-caution .example-box}
+The bounded inverse theorem is analogous to the following proposition from topology.
 
-#### **Example 8.9** (The Volterra operator).
+::: {#r-8-9 .callout-important .proposition-box}
+
+#### **Proposition 8.9** (Continuous bijections of compact spaces).
+
+Let $X, Y$ be compact metric spaces and $f : X \to Y$ a continuous bijection. Then $f^{-1} : Y \to X$ is continuous, so $f$ is a homeomorphism.
+
+::: {.callout-note .proof-box collapse="true"}
+
+#### Proof
+
+We show that $f$ maps closed sets to closed sets. Then for every closed $C \subseteq X$, the preimage $(f^{-1})^{-1}(C) = f(C)$ is closed, so $f^{-1}$ is continuous.
+
+Let $C \subseteq X$ be closed. Then $C$ is compact: given an open cover of $C$, adding the open set $X \setminus C$ gives an open cover of $X$, which has a finite subcover. Since $f$ is continuous, $f(C)$ is compact. A compact subset of a metric space is closed, so $f(C) \subseteq Y$ is closed. $\square$
+:::
+:::
+
+::: {#r-8-10 .callout-caution .example-box}
+
+#### **Example 8.10** (The Volterra operator).
 
 Let $V : C[0,1] \to C[0,1]$ be the *Volterra operator*
 $$V(f)(x) = \int_0^x f(t)\, dt,$$

@@ -207,6 +207,26 @@ Unit balls of $\|\cdot\|_1$, $\|\cdot\|_2$ and $\|\cdot\|_\infty$ in $\mathbb R^
 
 Let $(V, \|\cdot\|)$ be a Banach space with a uniformly convex norm, let $K \subseteq V$ be a non-empty closed convex subset, and let $v_0 \in V$. Then there exists a *unique* element $w \in K$ closest to $v_0$:
 $$\|w - v_0\| = \inf_{k \in K} \|k - v_0\|.$$
+
+::: {.callout-note .proof-box collapse="true"}
+
+#### Proof
+
+Translating $v_0$ and $K$, we may assume $v_0 = 0$: replacing $K$ by $K - v_0$ keeps it non-empty, closed and convex, and shifts closest points accordingly. Set
+$$s := \inf_{k \in K} \|k\|.$$
+*The case $s = 0$.* There is a sequence $(k_n)$ in $K$ with $\|k_n\| \to 0$, so $k_n \to 0$. Since $K$ is closed, $0 \in K$, and $w = 0$ is the unique element of $K$ with $\|w\| = 0 = s$.
+
+*The case $s > 0$.* Replacing $K$ by $\frac1s K$, we may assume $s = 1$.
+
+- *Existence.* Pick $(k_n)$ in $K$ with $a_n := \|k_n\| \to 1$; note $a_n \geq 1$. Put $x_n = k_n / a_n \in \overline B_1$, so $\|k_n - x_n\| = a_n - 1$. By convexity, $\frac{k_m + k_n}{2} \in K$, hence $\bigl\|\frac{k_m + k_n}{2}\bigr\| \geq 1$, and so
+$$\Bigl\|\frac{x_m + x_n}{2}\Bigr\| \geq 1 - \delta_{mn},$$
+where $\delta_{mn} := \tfrac12 (a_m - 1) + \tfrac12 (a_n - 1) \to 0$.
+By uniform convexity, $\eta(\|x_m - x_n\|) \leq \delta_{mn}$. Given $r > 0$, choose $N$ with $\delta_{mn} < \eta(r)$ for $m, n \geq N$. Then $\eta(\|x_m - x_n\|) < \eta(r)$, and since $\eta$ is increasing, $\|x_m - x_n\| < r$. Thus $(x_n)$ is Cauchy, and so is $(k_n)$, since $\|k_n - x_n\| \to 0$. Since $V$ is complete and $K$ is closed, $k_n \to w$ for some $w \in K$, and
+$$\|w\| = \lim_n \|k_n\| = 1 = \inf_{k \in K} \|k\|.$$
+- *Uniqueness.* If $w_1, w_2 \in K$ with $\|w_1\| = \|w_2\| = 1$, then $\frac{w_1 + w_2}{2} \in K$ by convexity, so
+$$1 \leq \Bigl\|\frac{w_1 + w_2}{2}\Bigr\| \leq 1 - \eta(\|w_1 - w_2\|).$$
+Hence $\eta(\|w_1 - w_2\|) \leq 0$. Since $\eta(r) > 0$ for $r > 0$, we get $\|w_1 - w_2\| = 0$, that is, $w_1 = w_2$. $\square$
+:::
 :::
 
 Since all Hilbert spaces are Banach spaces, and every Hilbert space is uniformly convex ([Lemma 6.10](#r-6-10)), Theorem 6.12 can always be applied in Hilbert spaces for any subset $K$ that is non-empty, closed and convex. Note that the infimum is always defined, but it is not necessarily attained by any point, which is why closedness is needed. Take for example the open unit ball in $\mathbb R^2$ with any norm and $x_0 = (2, 0)$: the infimum distance is $1$, but no point of the open ball attains it ([@fig-l06-openball]).
@@ -228,6 +248,13 @@ Still, closedness does not suffice. The parabola $P = \{(x, x^2) : x \in \mathbb
 
 The parabola $P$ and the point $(0, 1)$. The distance $\sqrt3/2$ is attained at the two points $\bigl(\pm\frac{1}{\sqrt2}, \frac12\bigr)$, where the circle of radius $\sqrt3/2$ around $(0, 1)$ touches $P$.
 :::
+
+Two related facts [[1, Sec. 3.2]](#ref-1):
+
+- If $K$ is a *compact* subset of any normed space $V$, then for every $v_0 \in V$ a closest point $w \in K$ exists, since $k \mapsto \|k - v_0\|$ is continuous ([Lemma 1.4](lecture-01.qmd#r-1-4)) and so attains its infimum on $K$. Uniqueness may fail, see [Example 6.14](#r-6-14).
+- If $K \subseteq V$ is a *closed linear subspace* of a uniformly convex Banach space, Theorem 6.12 gives for every $v_0 \in V$ a unique closest point $w \in K$, and since $-K = K$,
+$$\|w - v_0\| = \inf_{k \in K} \|v_0 - k\| = \inf_{k \in K} \|v_0 + k\| = \|v_0 + K\|_{V/K},$$
+the quotient norm of [Lemma 1.19](lecture-01.qmd#r-1-19). We think of $w$ as the *projection* of $v_0$ onto $K$. [@fig-viz-quotient] shows this quantity $\|v + W\|_{V/W}$, the distance from $v$ to $W$, in $\mathbb R^2$.
 
 ::: {#r-6-13 .callout-caution .example-box}
 
@@ -257,6 +284,8 @@ Both are unique, since the ambient norm $\|\cdot\|_2$ is uniformly convex (Theor
 
 Both failures stem from $\|\cdot\|_1$ and $\|\cdot\|_\infty$ not being uniformly convex ([@fig-l06-nonunique]).
 
+You can try this for yourself in [@fig-viz-quotient]. There, the coset $v + W$ is a closed convex set, and the shaded ball shows its closest point to $0$. With $\|\cdot\|_1$ or $\|\cdot\|_\infty$, rotate $W$ until the coset is parallel to an edge of the ball: the ball then touches the coset along a whole segment, so the closest point is not unique. With $\|\cdot\|_2$, the ball always touches the coset at a single point.
+
 ::: {#fig-l06-nonunique}
 ```{=html}
 <div class="themed-figure" style="max-width: 520px; margin: 0 auto;"><img src="images/l06-nonunique-light.svg" class="light-content figure-img" alt="Left: the 1-norm unit ball and the 1-norm sphere of radius 1 around (1,1) touch along a whole edge. Right: the sup-norm unit ball and the sup-norm sphere of radius 1 around (0,2) touch along the top edge."><img src="images/l06-nonunique-dark.svg" class="dark-content figure-img" alt="Left: the 1-norm unit ball and the 1-norm sphere of radius 1 around (1,1) touch along a whole edge. Right: the sup-norm unit ball and the sup-norm sphere of radius 1 around (0,2) touch along the top edge."></div>
@@ -284,6 +313,30 @@ meaning every $h \in \mathcal H$ can be written uniquely as $h = y + z$ with $y 
 
 - $Y = Y^{\perp\perp}$;
 - $\|h\|^2 = \|y\|^2 + \|z\|^2$ whenever $h = y + z$ with $y \in Y$, $z \in Y^\perp$ (Pythagoras' theorem, [Example 5.3](lecture-05.qmd#r-5-3)).
+
+::: {.callout-note .proof-box collapse="true"}
+
+#### Proof
+
+*$Y^\perp$ is a closed subspace.* For each $y \in Y$, the map $\varphi_y : \mathcal H \to \mathbb F$, $h \mapsto \langle h, y \rangle$, is a bounded linear functional ([Proposition 5.6](lecture-05.qmd#r-5-6)), so $\{y\}^\perp = \ker \varphi_y$ is a closed subspace ([Example 4.5](lecture-04.qmd#r-4-5)). Then $Y^\perp = \bigcap_{y \in Y} \{y\}^\perp$ is a closed subspace as well.
+
+*Uniqueness of the decomposition.* If $h \in Y \cap Y^\perp$, then $\langle h, h \rangle = 0$ and so $h = 0$. If $h = y + z = y' + z'$ with $y, y' \in Y$ and $z, z' \in Y^\perp$, then $y - y' = z' - z \in Y \cap Y^\perp = \{0\}$.
+
+*Existence of the decomposition.* Let $h \in \mathcal H$. Since $\mathcal H$ is uniformly convex ([Lemma 6.10](#r-6-10)) and $Y$ is non-empty, closed and convex, [Theorem 6.12](#r-6-12) gives a unique $y_0 \in Y$ with
+$$\|h - y_0\| = \inf_{y \in Y} \|h - y\|.$$
+Set $z := h - y_0$. We show $z \in Y^\perp$. Take any $v \in Y$ and consider
+$$\begin{aligned} f(t) &= \|h - (y_0 + tv)\|^2 = \|z - tv\|^2 \\ &= \|z\|^2 - 2t \operatorname{Re} \langle z, v \rangle + t^2 \|v\|^2 \qquad (t \in \mathbb R). \end{aligned}$$
+Since $y_0 + tv \in Y$ and $y_0$ is the closest point to $h$ in $Y$, this quadratic polynomial has its minimum at $t = 0$, so
+$$0 = f'(0) = -2 \operatorname{Re} \langle z, v \rangle.$$
+If $\mathbb F = \mathbb R$, this gives $\langle z, v \rangle = 0$. If $\mathbb F = \mathbb C$, the same argument with $iv$ in place of $v$ gives $\operatorname{Re} \langle z, iv \rangle = \operatorname{Im} \langle z, v \rangle = 0$, hence $\langle z, v \rangle = 0$. So $h = y_0 + z$ with $y_0 \in Y$ and $z \in Y^\perp$.
+
+*Pythagoras.* If $h = y + z$ with $y \in Y$ and $z \in Y^\perp$, then
+$$\|h\|^2 = \langle y, y \rangle + \underbrace{\langle y, z \rangle}_{0} + \underbrace{\langle z, y \rangle}_{0} + \langle z, z \rangle = \|y\|^2 + \|z\|^2.$$
+
+*$Y = Y^{\perp\perp}$.* Clearly $Y \subseteq Y^{\perp\perp}$. Let $h \in Y^{\perp\perp}$, and write $h = y + z$ with $y \in Y$ and $z \in Y^\perp$. We want to show $z = 0$. Since $h \in Y^{\perp\perp}$ and $z \in Y^\perp$,
+$$0 = \langle h, z \rangle = \langle y + z, z \rangle = \underbrace{\langle y, z \rangle}_{0} + \langle z, z \rangle,$$
+and so $z = 0$, that is, $h = y \in Y$. $\square$
+:::
 :::
 
 We now discuss the form of $y, z$ given the closed subspace $Y$. This involves a projection operator splitting any vector into a part in $Y$ and one orthogonal to it.

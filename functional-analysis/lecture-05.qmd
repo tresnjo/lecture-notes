@@ -54,12 +54,39 @@ Let $H$ be an $\mathbb F$-vector space with an inner product.
 
 #### **Proposition 5.4** (Cauchy–Schwarz). [[1, Prop. 3.2]](#ref-1)
 
-Let $(V, \langle \cdot, \cdot \rangle)$ be an inner product space. Then
-$$|\langle v, w \rangle| \leq \|v\|\, \|w\|,$$
-with equality if and only if $v$ and $w$ are linearly dependent. Moreover, $\|v\| = \sqrt{\langle v, v \rangle}$ defines a norm on $V$.
-:::
+Let $\langle \cdot, \cdot \rangle$ be a semi-inner product on an $\mathbb F$-vector space $V$. Then $\|v\| := \sqrt{\langle v, v \rangle}$ defines a semi-norm on $V$, and we have the *Cauchy–Schwarz inequality*
+$$|\langle v, w \rangle| \leq \|v\|\, \|w\| \qquad \text{for all } v, w \in V.$$
+If $\langle \cdot, \cdot \rangle$ is an inner product, then $\|\cdot\|$ is a norm, and for $v, w \in V$,
+$$|\langle v, w \rangle| = \|v\|\, \|w\| \iff v \text{ and } w \text{ are linearly dependent}.$$
 
-If $\langle \cdot, \cdot \rangle$ is only a semi-inner product, then $\|v\| = \sqrt{\langle v, v \rangle}$ is a semi-norm ([Definition 1.13](lecture-01.qmd#r-1-13)), and the Cauchy–Schwarz inequality still holds.
+::: {.callout-note .proof-box collapse="true"}
+
+#### Proof
+
+For $v, w \in V$ and $t \in \mathbb F$,
+$$\begin{aligned} 0 &\leq \langle v + tw, v + tw \rangle \\ &= \langle v, v \rangle + t \langle w, v \rangle + \bar t \langle v, w \rangle + |t|^2 \langle w, w \rangle. \end{aligned} \tag{$*$}$$
+
+*(a) The case $\langle w, w \rangle = 0$.* We show $\langle v, w \rangle = 0$, so the inequality holds. For a semi-inner product, $\langle w, w \rangle = 0$ does not imply $w = 0$. So we cannot simply argue $\langle v, w \rangle = \langle v, 0 \rangle = 0$, and have to be more careful. Assume $\langle v, w \rangle \neq 0$, and put $t = r \frac{\langle v, w \rangle}{|\langle v, w \rangle|}$ with $r \in \mathbb R$ in $(*)$. Then $t \langle w, v \rangle = \bar t \langle v, w \rangle = r |\langle v, w \rangle|$, and so
+$$0 \leq \langle v, v \rangle + 2r\, |\langle v, w \rangle|,$$
+which fails for $r \to -\infty$. Thus $\langle v, w \rangle = 0$.
+
+*(b) The case $\langle w, w \rangle \neq 0$.* Put $t = -\frac{\langle v, w \rangle}{\|w\|^2}$ in $(*)$. Then $t \langle w, v \rangle = \bar t \langle v, w \rangle = -\frac{|\langle v, w \rangle|^2}{\|w\|^2}$ and $|t|^2 \|w\|^2 = \frac{|\langle v, w \rangle|^2}{\|w\|^2}$, so
+$$0 \leq \|v\|^2 - \frac{|\langle v, w \rangle|^2}{\|w\|^2}, \qquad \text{that is,} \qquad |\langle v, w \rangle|^2 \leq \|v\|^2 \|w\|^2.$$
+
+*(c) $\|\cdot\|$ is a semi-norm.* It is positive (and strictly positive if $\langle \cdot, \cdot \rangle$ is an inner product, in which case $\|\cdot\|$ is a norm). It is homogeneous, since $\|\lambda v\|^2 = \langle \lambda v, \lambda v \rangle = |\lambda|^2 \|v\|^2$. For the triangle inequality,
+$$\begin{aligned} \|v + w\|^2 &= \|v\|^2 + 2 \operatorname{Re} \langle v, w \rangle + \|w\|^2 \\ &\leq \|v\|^2 + 2 \|v\|\, \|w\| + \|w\|^2 = (\|v\| + \|w\|)^2, \end{aligned}$$
+using $\operatorname{Re} z \leq |z|$ and Cauchy–Schwarz.
+
+*(d) Equality.* Assume $\langle \cdot, \cdot \rangle$ is an inner product.
+
+- If $v = \lambda w$ for some $\lambda \in \mathbb F$, then
+$$|\langle v, w \rangle| = |\langle \lambda w, w \rangle| = |\lambda|\, \|w\|^2 = \|v\|\, \|w\|$$
+(similarly if $w = \lambda v$).
+- Conversely, assume $|\langle v, w \rangle| = \|v\|\, \|w\|$, and assume $v \neq 0$, $w \neq 0$ (otherwise $v$ and $w$ are trivially linearly dependent). Arguing "backwards" in the second case, we get
+$$\Bigl\langle v - \frac{\langle v, w \rangle}{\|w\|^2} w,\ v - \frac{\langle v, w \rangle}{\|w\|^2} w \Bigr\rangle = \|v\|^2 - \frac{|\langle v, w \rangle|^2}{\|w\|^2} = 0,$$
+that is, $\langle u, u \rangle = 0$ for $u = v - \frac{\langle v, w \rangle}{\|w\|^2} w$. Since $\langle \cdot, \cdot \rangle$ is an inner product, $\langle u, u \rangle = 0$ if and only if $u = 0$, and so $v = \dfrac{\langle v, w \rangle}{\|w\|^2} \cdot w$. $\square$
+:::
+:::
 
 ## Elementary properties
 

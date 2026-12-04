@@ -20,7 +20,7 @@ Links into my other notes carry a short prefix: **IT** ([Integration Theory](../
 ## Lectures
 
 **Lecture 1 — Norms**
-: Norms and normed vector spaces · The induced metric and topology · Continuous maps · Equivalence of norms · Semi-norms and Hausdorff spaces · The quotient norm · $L^p$ spaces · Strict sub-additivity
+: Norms and normed vector spaces · The induced metric and topology · Continuous maps · Equivalence of norms · Semi-norms and Hausdorff spaces · The quotient norm · $L^p$ spaces · Strict sub-additivity · Bolzano–Weierstrass
 
 **Lecture 2 — Banach Spaces**
 : Cauchy sequences and completeness · Closed subspaces and quotients · Hamel and Schauder bases · Completion · Heine–Borel in infinite dimensions
@@ -41,7 +41,7 @@ Links into my other notes carry a short prefix: **IT** ([Integration Theory](../
 : Interior, closure, exterior and boundary · Baire spaces · $\mathbb Q$ is not a Baire space · The Baire category theorem · Nowhere dense and meagre sets
 
 **Lecture 8 — The Open Mapping Theorem**
-: Meagre sets in Baire spaces · Complete spaces without isolated points are uncountable · The open mapping theorem · The bounded inverse theorem · The Volterra operator
+: Meagre sets in Baire spaces · Complete spaces without isolated points are uncountable · The open mapping theorem · The bounded inverse theorem · Continuous bijections of compact spaces · The Volterra operator
 
 **Lecture 9 — The Closed Graph Theorem and Banach–Steinhaus**
 : The closed graph theorem · The graph of differentiation is closed · The uniform boundedness principle · Strong convergence

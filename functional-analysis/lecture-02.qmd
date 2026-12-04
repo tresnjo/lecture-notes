@@ -96,6 +96,8 @@ We first prove the forward direction. Start with a sequence $(y_n) \subseteq Y$ 
 
 To prove the reverse, start with $(y_n)$ a Cauchy sequence in $Y$. Since $Y \subseteq X$ and $X$ is complete, it converges to some $x \in X$, and $Y$ being closed and $y_n \in Y$, we must have $x \in Y$. Thus every Cauchy sequence in $Y$ converges to a point in $Y$, and $Y$ is complete.
 :::
+
+Note that the forward direction does not use completeness of $X$: in *any* metric space, a complete subset is closed. Without completeness of $X$ the equivalence fails. For example, $Y = X = \mathbb Q$ is closed in $X$ but not complete.
 :::
 
 ::: {#r-2-8 .callout-caution .example-box}
@@ -103,7 +105,7 @@ To prove the reverse, start with $(y_n)$ a Cauchy sequence in $Y$. Since $Y \sub
 #### **Example 2.8** (Banach spaces). [[1, Ex. 2.24]](#ref-1)
 
 1. *Bounded functions.* For any set $X$, the space $B(X) = \{f : X \to \mathbb R \mid f \text{ bounded}\}$ with $\|f\|_\infty = \sup_{x \in X} |f(x)|$ is a Banach space, by the argument of [Example 2.4](#r-2-4) without the continuity step.
-2. *Bounded continuous functions.* If $X$ is a topological space, $C_b(X) = \{f \in B(X) \mid f \text{ continuous}\}$ is a closed subspace of $B(X)$, since uniform limits of continuous functions are continuous. By [Proposition 2.6](#r-2-6) it is a Banach space.
+2. *Bounded continuous functions.* If $X$ is a topological space, $C_b(X) = \{f \in B(X) \mid f \text{ continuous}\}$ is a closed subspace of $B(X)$, since uniform limits of continuous functions are continuous. By [Proposition 2.6](#r-2-6) it is a Banach space. If $X$ is compact, every continuous $f : X \to \mathbb R$ is bounded, since $|f|$ attains its maximum on $X$; so then $C(X) = C_b(X)$, and $C(X)$ with $\|\cdot\|_\infty$ is a Banach space.
 3. *Continuously differentiable functions.* $C^1([0,1])$ with $\|f\|_{C^1} = \max\{\|f\|_\infty, \|f'\|_\infty\}$ is a Banach space.
 4. *$L^p$ spaces.* For $p \in [1, \infty)$ and a measure space $(X, \mathcal A, \mu)$, the space $L^p(X, \mathcal A, \mu)$ of [Definition 1.20](lecture-01.qmd#r-1-20) is a Banach space [[3, Ch. 9]](#ref-3).
 5. *Essentially bounded functions.* Let $(X, \mathcal B, \mu)$ be a measure space. Set
@@ -115,6 +117,23 @@ $$L^\infty_\mu(X) := \mathscr L^\infty(X) / W_\mu(X).$$
 Then $W_\mu(X)$ is a closed subspace of $\mathscr L^\infty(X)$, and thus $L^\infty_\mu(X)$ is a Banach space by [Lemma 2.10](#r-2-10). The quotient norm is
 $$\begin{aligned} \|f\|_{L^\infty_\mu(X)} &= \|f + W_\mu(X)\|_{\mathscr L^\infty(X)/W_\mu(X)} \\ &= \inf\{\alpha \geq 0 : |f| \leq \alpha\ \mu\text{-a.e.}\}. \end{aligned}$$
 This is called the *essential supremum norm*.
+
+::: {.callout-note .proof-box collapse="true"}
+
+#### Proof of (3) and (5)
+
+*(3).* Let $(f_n)$ be Cauchy for $\|\cdot\|_{C^1}$. Since the $C^1$ norm bounds both sup norms,
+$$\|f_n - f_m\|_\infty \leq \|f_n - f_m\|_{C^1}, \qquad \|f_n' - f_m'\|_\infty \leq \|f_n - f_m\|_{C^1},$$
+the sequences $(f_n)$ and $(f_n')$ are Cauchy for $\|\cdot\|_\infty$ too, so by [Example 2.4](#r-2-4) there are $f, g \in C([0,1])$ with $\|f_n - f\|_\infty \to 0$ and $\|f_n' - g\|_\infty \to 0$. By the fundamental theorem of calculus ([IT Theorem 12.2](../integration-theory/lecture-12.html#r-12-2)),
+$$f_n(x) = f_n(0) + \int_0^x f_n'(t)\, dt.$$
+Since $\bigl|\int_0^x (f_n'(t) - g(t))\, dt\bigr| \leq \|f_n' - g\|_\infty \to 0$, letting $n \to \infty$ gives
+$$f(x) = f(0) + \int_0^x g(t)\, dt.$$
+As $g$ is continuous, the fundamental theorem of calculus ([IT Theorem 12.2](../integration-theory/lecture-12.html#r-12-2)) shows that $x \mapsto \int_0^x g(t)\, dt$ is differentiable with derivative $g$. Hence $f \in C^1([0,1])$ with $f' = g$. Both parts of the $C^1$ norm now tend to $0$:
+$$\|f_n - f\|_{C^1} = \max\bigl\{\underbrace{\|f_n - f\|_\infty}_{\to\, 0},\ \underbrace{\|f_n' - g\|_\infty}_{\to\, 0}\bigr\} \to 0,$$
+so $f_n \to f$ in $C^1([0,1])$.
+
+*(5), $W_\mu(X)$ is a closed subspace.* If $f, g \in W_\mu(X)$ and $\alpha \in \mathbb R$, then $\{\alpha f + g \neq 0\} \subseteq \{f \neq 0\} \cup \{g \neq 0\}$ is a null set, so $W_\mu(X)$ is a subspace. Let $f_n \in W_\mu(X)$ with $\|f_n - f\|_\infty \to 0$. The set $N = \bigcup_n \{f_n \neq 0\}$ is a countable union of null sets, hence a null set. For $x \notin N$, $f_n(x) = 0$ for all $n$, and so $f(x) = \lim_n f_n(x) = 0$. Thus $f = 0$ $\mu$-a.e., that is, $f \in W_\mu(X)$. $\square$
+:::
 :::
 
 ::: {#r-2-9 .callout-caution .example-box}
@@ -179,7 +198,7 @@ This is the notion of basis from linear algebra, used for instance in [Theorem 1
 
 #### **Remark 2.13** (Hamel bases and completeness).
 
-The polynomials have the countable Hamel basis $\{1, x, x^2, \dots\}$, since every polynomial is a finite linear combination of monomials. This is no coincidence. An infinite-dimensional Banach space never has a countable Hamel basis, a consequence of the Baire category theorem that we return to later. So *no* norm can make $\mathbb R[x]$ complete, and the failure in [Example 2.11](#r-2-11) is unavoidable. In infinite-dimensional Banach spaces one therefore works with other notions of basis, in which infinite sums $\sum_k v_k e_k$ converging in norm are allowed.
+The polynomials have the countable Hamel basis $\{1, x, x^2, \dots\}$, since every polynomial is a finite linear combination of monomials. This is no coincidence. An infinite-dimensional Banach space never has a countable Hamel basis, a consequence of the Baire category theorem that we return to later. So *no* norm can make $\mathbb R[x]$ complete, and the failure in [Example 2.11](#r-2-11) is unavoidable.
 :::
 
 ::: {#r-2-14 .callout-note .definition-box}
@@ -290,6 +309,23 @@ This holds for every norm on $V$: all norms on a finite-dimensional space are eq
 #### **Proposition 2.22** (Non-compactness of the unit ball). [[1, Prop. 2.35]](#ref-1)
 
 The closed unit ball $\overline B{}^1_V = \{v \in V \mid \|v\| \leq 1\}$ of an infinite-dimensional normed space $V$ is not compact.
+
+::: {.callout-note .proof-box collapse="true"}
+
+#### Proof
+
+We construct a sequence $(v_n)$ in $\overline B{}^1_V$ with
+$$\|v_n - v_m\| \geq \tfrac12 \qquad \text{for all } n \neq m.$$
+Such a sequence has no convergent subsequence, since no subsequence is Cauchy, so $\overline B{}^1_V$ is not (sequentially) compact.
+
+Choose any $v_1 \in V$ with $\|v_1\| = 1$. Suppose we have found $v_1, \ldots, v_k \in \overline B{}^1_V$ with $\|v_n - v_m\| \geq \frac12$ for $n \neq m$ in $\{1, \ldots, k\}$. Set $W = \operatorname{span}\{v_1, \ldots, v_k\}$. Then $W$ is finite-dimensional, hence complete (all norms on it are equivalent, [Proposition 1.11](lecture-01.qmd#r-1-11)), and thus closed, since a complete subset of any metric space is closed ([Example 2.7](#r-2-7)). Since $\dim V = \infty$, we have $V/W \neq \{0\}$, and by [Lemma 1.19](lecture-01.qmd#r-1-19), $V/W$ carries the quotient norm. Rescaling a nonzero coset, we can choose $v \in V$ with $\|v + W\|_{V/W} = 1$.
+
+Since this infimum equals $1 < 2$, there is $w \in W$ with $\|v + w\| \leq 2$. Note that $v + w \neq 0$, since otherwise $v \in W$ and $\|v + W\|_{V/W} = 0$. Set
+$$v_{k+1} = \frac{v + w}{\|v + w\|}.$$
+Then $\|v_{k+1}\| = 1$, and for every $w' \in W$,
+$$\|v_{k+1} - w'\| = \frac{\bigl\|v + w - \|v + w\|\, w'\bigr\|}{\|v + w\|} \geq \frac{\|v + W\|_{V/W}}{\|v + w\|} \geq \frac12,$$
+since $w - \|v + w\|\, w' \in W$. As $v_1, \ldots, v_k \in W$, we get $\|v_{k+1} - v_n\| \geq \frac12$ for $n \leq k$. Inductively, this gives the sequence $(v_n)$. $\square$
+:::
 :::
 
 

@@ -71,6 +71,22 @@ The unit balls of $\|\cdot\|_1$, $\|\cdot\|_2$ and $\|\cdot\|_\infty$ in $\mathb
 Let $(V, \|\cdot\|)$ be a normed vector space. For all $v, w \in V$ the *reverse triangle inequality*
 $$\bigl|\|v\| - \|w\|\bigr| \leq \|v - w\|$$ {#eq-reverse-triangle}
 holds. The function $d(v, w) = \|v - w\|$ is a metric on $V$, and the norm $V \to \mathbb R$ is continuous for the topology of this metric.
+
+::: {.callout-note .proof-box collapse="true"}
+
+#### Proof
+
+*Reverse triangle inequality.* Add and subtract $w$, and apply the triangle inequality:
+$$\|v\| = \|(v - w) + w\| \leq \|v - w\| + \|w\|,$$
+so $\|v\| - \|w\| \leq \|v - w\|$.
+Swapping the roles of $v$ and $w$ gives $\|w\| - \|v\| \leq \|w - v\| = \|v - w\|$. Both $\|v\| - \|w\|$ and its negative are at most $\|v - w\|$, which is ([-@eq-reverse-triangle]).
+
+*Continuity.* If $v_n \to v$, i.e. $\|v_n - v\| \to 0$, then by ([-@eq-reverse-triangle])
+$$\bigl|\|v_n\| - \|v\|\bigr| \leq \|v_n - v\| \to 0,$$
+so $\|v_n\| \to \|v\|$. In fact the norm is Lipschitz with constant $1$.
+
+That $d$ is a metric is [Proposition 1.5](#r-1-5). $\square$
+:::
 :::
 
 The lemma is a mouthful, so let us break it into its components. Equation ([-@eq-reverse-triangle]) says that if $\|v - w\| \to 0$, then also $\bigl|\|v\| - \|w\|\bigr| \to 0$, which is exactly continuity of the norm. The second part says that every normed vector space is also a metric space.
@@ -166,6 +182,41 @@ Different norms may in principle produce different topologies. The strictest way
 Two norms $\|\cdot\|$ and $\|\cdot\|'$ on $V$ give the same topology exactly when they agree up to a constant factor: there is a $c \geq 1$ with
 $$\frac1c \|v\|' \leq \|v\| \leq c \|v\|' \qquad \text{for every } v \in V.$$
 Such norms are called *equivalent*.
+
+::: {.callout-note .proof-box collapse="true"}
+
+#### Proof
+
+*If the norms are equivalent, they give the same topology.* The two norms give the same topology if every set that is open for one norm is also open for the other, and vice versa. Suppose $\frac1c \|v\|' \leq \|v\| \leq c \|v\|'$ for all $v$. If $\|y - x\|' < r/c$, then $\|y - x\| \leq c \|y - x\|' < r$, so every ball $B_r(x)$ for $\|\cdot\|$ contains the ball $B'_{r/c}(x)$ for $\|\cdot\|'$.
+
+Now let $U$ be open for $\|\cdot\|$, and let $x \in U$. Since $U$ is open for $\|\cdot\|$, there is $r > 0$ with $B_r(x) \subseteq U$, and so
+$$B'_{r/c}(x) \subseteq B_r(x) \subseteq U.$$
+Thus every point of $U$ has a ball for $\|\cdot\|'$ around it inside $U$, that is, $U$ is open for $\|\cdot\|'$. The reverse follows in the same way, using $\|v\|' \leq c \|v\|$: every set that is open for $\|\cdot\|'$ is open for $\|\cdot\|$.
+
+*If the norms give the same topology, they are equivalent.* Consider the open balls
+$$B_\varepsilon = \{v \in V : \|v\| < \varepsilon\}, \qquad B'_\varepsilon = \{v \in V : \|v\|' < \varepsilon\}.$$
+Since $B_1$ is open for $\|\cdot\|'$ and contains $0$, there is $\varepsilon_1 > 0$ with $B'_{\varepsilon_1} \subseteq B_1$. Similarly, there is $\varepsilon_2 > 0$ with $B_{\varepsilon_2} \subseteq B'_1$. Set $\varepsilon = \min\{\varepsilon_1, \varepsilon_2\}$, so that one radius works for both inclusions: since $\varepsilon \leq \varepsilon_1$ and $\varepsilon \leq \varepsilon_2$, we have $B'_\varepsilon \subseteq B'_{\varepsilon_1} \subseteq B_1$ and $B_\varepsilon \subseteq B_{\varepsilon_2} \subseteq B'_1$. Then
+$$\|v\|' < \varepsilon \implies \|v\| < 1, \qquad \|v\| < \varepsilon \implies \|v\|' < 1.$$
+
+::: {#fig-l01-equiv-balls}
+```{=html}
+<div class="themed-figure" style="max-width: 640px; margin: 0 auto;"><img src="images/l01-equiv-balls-light.svg" class="light-content figure-img" alt="Left: a small square ball for the second norm inside the round unit ball of the first. Middle: a small round ball inside the square unit ball of the second norm. Right: with the smaller radius, both small balls fit inside both unit balls."><img src="images/l01-equiv-balls-dark.svg" class="dark-content figure-img" alt="Left: a small square ball for the second norm inside the round unit ball of the first. Middle: a small round ball inside the square unit ball of the second norm. Right: with the smaller radius, both small balls fit inside both unit balls."></div>
+```
+
+The first step of the proof, with $\|\cdot\|$ the Euclidean norm (blue, round balls) and $\|\cdot\|' = \|\cdot\|_\infty$ the supremum norm (gold, square balls). All three panels are drawn to the same scale, with the other unit ball dashed for reference. Left: $B'_{\varepsilon_1} \subseteq B_1$. Middle: $B_{\varepsilon_2} \subseteq B'_1$. Right: shrinking a ball keeps it inside, so with the smaller radius $\varepsilon = \min\{\varepsilon_1, \varepsilon_2\}$ both inclusions hold at once, $B'_\varepsilon \subseteq B_1$ and $B_\varepsilon \subseteq B'_1$.
+:::
+
+Given $v \neq 0$, consider $w = \frac{\varepsilon}{2} \frac{v}{\|v\|}$. Then $\|w\| = \frac\varepsilon2 < \varepsilon$, hence $\|w\|' < 1$, that is,
+$$\frac\varepsilon2 \frac{\|v\|'}{\|v\|} < 1, \qquad \text{so} \qquad \|v\|' \leq \frac2\varepsilon \|v\|.$$
+
+This also holds for $v = 0$. In the same way, $\|v\| \leq \frac2\varepsilon \|v\|'$ for all $v \in V$. Set $c = \max\{1, \frac2\varepsilon\}$, so $c \geq 1$ and $c \geq \frac2\varepsilon$. Multiplying $c \geq \frac2\varepsilon$ by $\|v\| \geq 0$ (or by $\|v\|' \geq 0$) and inserting it into the two inequalities gives
+$$\|v\|' \leq \tfrac2\varepsilon \|v\| \leq c\, \|v\|, \quad \text{so} \quad \|v\|' \leq c\, \|v\|, \tag{A}$$
+$$\|v\| \leq \tfrac2\varepsilon \|v\|' \leq c\, \|v\|', \quad \text{so} \quad \|v\| \leq c\, \|v\|'. \tag{B}$$
+Since $c > 0$, dividing (A) by $c$ gives
+$$\tfrac1c\, \|v\|' \leq \|v\|. \tag{A$'$}$$
+Putting (A$'$) and (B) together,
+$$\frac1c \|v\|' \leq \|v\| \leq c\, \|v\|'. \qquad \square$$
+:::
 :::
 
 ::: {#r-1-10 .callout-caution .example-box}
@@ -184,6 +235,25 @@ Geometrically, equivalence means that a scaled copy of each unit ball fits insid
 #### **Proposition 1.11** (Equivalence in finite dimensions). [[1, Prop. 2.6]](#ref-1)
 
 For every $d \geq 1$, all norms on $\mathbb R^d$ are equivalent to each other.
+
+::: {.callout-note .proof-box collapse="true"}
+
+#### Proof
+
+Since equivalence of norms is transitive, it suffices to show that any norm $\|\cdot\|'$ on $\mathbb R^d$ is equivalent to $\|\cdot\|_2$. Let $e_1, \ldots, e_d$ be the standard basis and $M = \max\{\|e_1\|', \ldots, \|e_d\|'\}$.
+
+*Upper bound.* For $v = \sum_{j=1}^d v_j e_j$,
+$$\|v\|' \leq \sum_{j=1}^d |v_j|\, \|e_j\|' \leq M \|v\|_1 \leq M \sqrt d\, \|v\|_2,$$
+where $\|v\|_1 = \sum_j |v_j| \cdot 1 \leq \sqrt d\, \|v\|_2$ by the Cauchy–Schwarz inequality in $\mathbb R^d$.
+
+*Lower bound.* The unit sphere $S_2 = \{v \in \mathbb R^d : \|v\|_2 = 1\}$ is closed and bounded, hence compact by the Heine–Borel theorem (see [Theorem 1.24](#r-1-24)). The map $\|\cdot\|' : (\mathbb R^d, \|\cdot\|_2) \to \mathbb R$ is continuous, since by [Lemma 1.4](#r-1-4) and the upper bound
+$$\bigl|\|v\|' - \|w\|'\bigr| \leq \|v - w\|' \leq M \sqrt d\, \|v - w\|_2.$$
+Hence it attains its infimum on $S_2$: there is $v_0 \in S_2$ with
+$$m := \inf_{v \in S_2} \|v\|' = \|v_0\|' > 0,$$
+where $m > 0$ since $v_0 \neq 0$. For $v \neq 0$, we have $v / \|v\|_2 \in S_2$, and so
+$$\frac{\|v\|'}{\|v\|_2} = \Bigl\|\frac{v}{\|v\|_2}\Bigr\|' \geq m.$$
+Thus $\|v\|_2 \leq \frac1m \|v\|'$, also for $v = 0$. So $c = \max\{1, M\sqrt d, \frac1m\}$ works. $\square$
+:::
 :::
 
 The same holds on $\mathbb C^d$, since $\mathbb C^d \cong \mathbb R^{2d}$ as real vector spaces, via
@@ -287,6 +357,23 @@ $V_0$ is a linear subspace (as is easily verified), and it is closed since it is
 Let $\|\cdot\|$ be a semi-norm on $V$ and $W \subseteq V$ a closed subspace. On the quotient space $V/W = \{v + W \mid v \in V\}$,
 $$\|v + W\|_{V/W} = \inf_{w \in W} \|v + w\|$$
 is a norm. When $W = V_0$ is the kernel of the semi-norm (closed by Lemma 1.18), this norm is simply $\|v + V_0\|_{V/V_0} = \|v\|$.
+
+::: {.callout-note .proof-box collapse="true"}
+
+#### Proof
+
+*Well-defined.* If $v + W = v' + W$, then $\{v + w : w \in W\} = \{v' + w : w \in W\}$, so both infima are taken over the same set.
+
+*Homogeneity.* For $\lambda \neq 0$, as $w$ runs through $W$, so does $w / \lambda$, and so
+$$\begin{aligned} \|\lambda v + W\|_{V/W} &= \inf_{w \in W} \|\lambda v + w\| = \inf_{w \in W} |\lambda|\, \|v + w/\lambda\| \\ &= |\lambda|\, \|v + W\|_{V/W}. \end{aligned}$$
+For $\lambda = 0$, both sides are $0$.
+
+*Triangle inequality.* For $v_1, v_2 \in V$ and $w_1, w_2 \in W$,
+$$\begin{aligned} \|v_1 + v_2 + W\|_{V/W} &\leq \|(v_1 + w_1) + (v_2 + w_2)\| \\ &\leq \|v_1 + w_1\| + \|v_2 + w_2\|, \end{aligned}$$
+and taking the infimum over $w_1$ and $w_2$ gives $\|v_1 + v_2 + W\|_{V/W} \leq \|v_1 + W\|_{V/W} + \|v_2 + W\|_{V/W}$.
+
+*Strict positivity.* Left as an exercise. $\square$
+:::
 :::
 
 The quotient norm finds the smallest norm among all representatives of the coset $v + W$. Geometrically, it is the size of the smallest ball around $0$ that touches the coset ([@fig-viz-quotient]). For $W = V_0$, every representative has the same semi-norm, since $\|v\| - \|w\| \leq \|v + w\| \leq \|v\| + \|w\|$ with $\|w\| = 0$.
@@ -509,6 +596,19 @@ The vectors $v = (1, 0)$ and $w = (0, 1)$. In $\|\cdot\|_2$ the diagonal is stri
 
 
 [^reals]: The real numbers are built from $\mathbb Q$ by the same kind of construction: $\mathbb R$ is the *completion* of $\mathbb Q$, which fills in the missing limit points. One takes all Cauchy sequences in $\mathbb Q$ and identifies $(x_n) \sim (y_n)$ when $|x_n - y_n| \to 0$, so that, for example, all rational sequences converging to $\sqrt 2$ become a single number. The same construction, with equivalence classes of Cauchy sequences in a normed space $V$, gives the Banach space of [Theorem 2.15](lecture-02.qmd#r-2-15) (existence of a completion). The full construction is carefully outlined in [[3]](#ref-3).
+
+## Bolzano–Weierstrass
+
+We will use the following fact from analysis repeatedly.
+
+::: {#r-1-24 .callout-important .theorem-box}
+
+#### **Theorem 1.24** (Bolzano–Weierstrass).
+
+Every bounded sequence in $\mathbb R^d$ has a convergent subsequence.
+:::
+
+Since a limit of points in a closed set stays in the set, Theorem 1.24 gives the *Heine–Borel theorem*: closed and bounded subsets of $\mathbb R^d$ are (sequentially) compact.
 
 ## References {.unnumbered}
 

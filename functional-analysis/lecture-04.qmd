@@ -130,6 +130,19 @@ For $p \in [1, \infty)$ and $1/p + 1/q = 1$, the dual space of $L^p_\mu$ ([Defin
 #### **Lemma 4.9** ($B(V, W)$ is Banach when $W$ is). [[1, Lem. 2.54]](#ref-1)
 
 Let $V$ and $W$ be normed spaces. Then $B(V, W)$ is a normed space under pointwise operations and $\|\cdot\|_{\mathrm{op}}$. If $W$ is a Banach space, then so is $B(V, W)$. In particular, $V^* = B(V, \mathbb F)$ is always a Banach space.
+
+::: {.callout-note .proof-box collapse="true"}
+
+#### Proof (sketch)
+
+Assume $W$ is complete, and let $(T_n)_n$ be Cauchy in $B(V, W)$. For $x \in V$, the sequence $(T_n(x))_n$ is Cauchy, since
+$$\|T_m(x) - T_n(x)\| \leq \|T_m - T_n\| \cdot \|x\|.$$
+Define $T : V \to W$ by $T(x) := \lim_n T_n(x)$. $T$ is linear: letting $n \to \infty$ in $T_n(\alpha x + y) = \alpha T_n(x) + T_n(y)$ gives
+$$T(\alpha x + y) = \alpha T(x) + T(y),$$
+by uniqueness of limits in $W$. $T$ is bounded, since there is $C \geq 0$ with $\|T_n\| \leq C$ for all $n$, and then
+$$\|T(x)\| = \lim_n \|T_n(x)\| \leq C \|x\|.$$
+Thus $T \in B(V, W)$. To show $T_n \to T$: given $\varepsilon > 0$, find $N$ such that $\|T_m - T_n\| < \varepsilon$ for $m, n \geq N$. Fixing $m$ and letting $n \to \infty$ gives $\|T_m(x) - T(x)\| \leq \varepsilon \|x\|$, so $\|T_m - T\| \leq \varepsilon$. $\square$
+:::
 :::
 
 The dual space is therefore complete even when $V$ itself is not.
