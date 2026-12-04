@@ -81,6 +81,13 @@ ul.task-list li input[type="checkbox"] {
   }
 }</script>
 <style>html{ scroll-behavior: smooth; }</style>
+<script>
+/* MathJax: no keyboard explorer / speech on equations, so clicking or scrolling over an equation never moves the page */
+window.MathJax = Object.assign(window.MathJax || {}, {
+  options: { enableExplorer: false, enableSpeech: false, enableBraille: false, enableEnrichment: false, enableComplexity: false,
+             menuOptions: { settings: { enrich: false, speech: false, braille: false, collapsible: false } } }
+});
+</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
 <style>
@@ -1738,6 +1745,7 @@ Figure&nbsp;2.1: The truncations of <span class="math inline">\(\sqrt 2\)</span>
 </div>
 </div>
 </div>
+<p>Note that the forward direction does not use completeness of <span class="math inline">\(X\)</span>: in <em>any</em> metric space, a complete subset is closed. Without completeness of <span class="math inline">\(X\)</span> the equivalence fails. For example, <span class="math inline">\(Y = X = \mathbb Q\)</span> is closed in <span class="math inline">\(X\)</span> but not complete.</p>
 </div>
 </div>
 <div id="r-2-8" class="example-box callout callout-style-default callout-caution no-icon callout-titled">
@@ -1752,11 +1760,28 @@ Figure&nbsp;2.1: The truncations of <span class="math inline">\(\sqrt 2\)</span>
 <div class="callout-body-container callout-body">
 <ol type="1">
 <li><em>Bounded functions.</em> For any set <span class="math inline">\(X\)</span>, the space <span class="math inline">\(B(X) = \{f : X \to \mathbb R \mid f \text{ bounded}\}\)</span> with <span class="math inline">\(\|f\|_\infty = \sup_{x \in X} |f(x)|\)</span> is a Banach space, by the argument of <a href="#r-2-4">Example 2.4</a> without the continuity step.</li>
-<li><em>Bounded continuous functions.</em> If <span class="math inline">\(X\)</span> is a topological space, <span class="math inline">\(C_b(X) = \{f \in B(X) \mid f \text{ continuous}\}\)</span> is a closed subspace of <span class="math inline">\(B(X)\)</span>, since uniform limits of continuous functions are continuous. By <a href="#r-2-6">Proposition 2.6</a> it is a Banach space.</li>
+<li><em>Bounded continuous functions.</em> If <span class="math inline">\(X\)</span> is a topological space, <span class="math inline">\(C_b(X) = \{f \in B(X) \mid f \text{ continuous}\}\)</span> is a closed subspace of <span class="math inline">\(B(X)\)</span>, since uniform limits of continuous functions are continuous. By <a href="#r-2-6">Proposition 2.6</a> it is a Banach space. If <span class="math inline">\(X\)</span> is compact, every continuous <span class="math inline">\(f : X \to \mathbb R\)</span> is bounded, since <span class="math inline">\(|f|\)</span> attains its maximum on <span class="math inline">\(X\)</span>; so then <span class="math inline">\(C(X) = C_b(X)\)</span>, and <span class="math inline">\(C(X)\)</span> with <span class="math inline">\(\|\cdot\|_\infty\)</span> is a Banach space.</li>
 <li><em>Continuously differentiable functions.</em> <span class="math inline">\(C^1([0,1])\)</span> with <span class="math inline">\(\|f\|_{C^1} = \max\{\|f\|_\infty, \|f'\|_\infty\}\)</span> is a Banach space.</li>
 <li><em><span class="math inline">\(L^p\)</span> spaces.</em> For <span class="math inline">\(p \in [1, \infty)\)</span> and a measure space <span class="math inline">\((X, \mathcal A, \mu)\)</span>, the space <span class="math inline">\(L^p(X, \mathcal A, \mu)\)</span> of <a href="./lecture-01.html#r-1-20">Definition 1.20</a> is a Banach space <a href="#ref-3">[3, Ch. 9]</a>.</li>
 <li><em>Essentially bounded functions.</em> Let <span class="math inline">\((X, \mathcal B, \mu)\)</span> be a measure space. Set <span class="math display">\[\mathscr L^\infty(X) := \{f \in B(X) : f \text{ measurable}\}.\]</span> Then <span class="math inline">\((\mathscr L^\infty(X), \|\cdot\|_\infty)\)</span> is a Banach space by (1) and <a href="#r-2-6">Proposition 2.6</a>, since it is a closed subspace of <span class="math inline">\(B(X)\)</span>: a uniform limit is in particular a pointwise limit, and pointwise limits of measurable functions are measurable (<a href="../integration-theory/lecture-05.html#r-5-6">IT Proposition 5.6</a>). Set <span class="math display">\[W_\mu(X) := \{f \in \mathscr L^\infty(X) : f = 0\ \mu\text{-a.e.}\}\]</span> and <span class="math display">\[L^\infty_\mu(X) := \mathscr L^\infty(X) / W_\mu(X).\]</span> Then <span class="math inline">\(W_\mu(X)\)</span> is a closed subspace of <span class="math inline">\(\mathscr L^\infty(X)\)</span>, and thus <span class="math inline">\(L^\infty_\mu(X)\)</span> is a Banach space by <a href="#r-2-10">Lemma 2.10</a>. The quotient norm is <span class="math display">\[\begin{aligned} \|f\|_{L^\infty_\mu(X)} &amp;= \|f + W_\mu(X)\|_{\mathscr L^\infty(X)/W_\mu(X)} \\ &amp;= \inf\{\alpha \geq 0 : |f| \leq \alpha\ \mu\text{-a.e.}\}. \end{aligned}\]</span> This is called the <em>essential supremum norm</em>.</li>
 </ol>
+<div class="proof-box callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-10-contents" aria-controls="callout-10" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Proof of (3) and (5)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-10" class="callout-10-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><em>(3).</em> Let <span class="math inline">\((f_n)\)</span> be Cauchy for <span class="math inline">\(\|\cdot\|_{C^1}\)</span>. Since the <span class="math inline">\(C^1\)</span> norm bounds both sup norms, <span class="math display">\[\|f_n - f_m\|_\infty \leq \|f_n - f_m\|_{C^1}, \qquad \|f_n' - f_m'\|_\infty \leq \|f_n - f_m\|_{C^1},\]</span> the sequences <span class="math inline">\((f_n)\)</span> and <span class="math inline">\((f_n')\)</span> are Cauchy for <span class="math inline">\(\|\cdot\|_\infty\)</span> too, so by <a href="#r-2-4">Example 2.4</a> there are <span class="math inline">\(f, g \in C([0,1])\)</span> with <span class="math inline">\(\|f_n - f\|_\infty \to 0\)</span> and <span class="math inline">\(\|f_n' - g\|_\infty \to 0\)</span>. By the fundamental theorem of calculus (<a href="../integration-theory/lecture-12.html#r-12-2">IT Theorem 12.2</a>), <span class="math display">\[f_n(x) = f_n(0) + \int_0^x f_n'(t)\, dt.\]</span> Since <span class="math inline">\(\bigl|\int_0^x (f_n'(t) - g(t))\, dt\bigr| \leq \|f_n' - g\|_\infty \to 0\)</span>, letting <span class="math inline">\(n \to \infty\)</span> gives <span class="math display">\[f(x) = f(0) + \int_0^x g(t)\, dt.\]</span> As <span class="math inline">\(g\)</span> is continuous, the fundamental theorem of calculus (<a href="../integration-theory/lecture-12.html#r-12-2">IT Theorem 12.2</a>) shows that <span class="math inline">\(x \mapsto \int_0^x g(t)\, dt\)</span> is differentiable with derivative <span class="math inline">\(g\)</span>. Hence <span class="math inline">\(f \in C^1([0,1])\)</span> with <span class="math inline">\(f' = g\)</span>. Both parts of the <span class="math inline">\(C^1\)</span> norm now tend to <span class="math inline">\(0\)</span>: <span class="math display">\[\|f_n - f\|_{C^1} = \max\bigl\{\underbrace{\|f_n - f\|_\infty}_{\to\, 0},\ \underbrace{\|f_n' - g\|_\infty}_{\to\, 0}\bigr\} \to 0,\]</span> so <span class="math inline">\(f_n \to f\)</span> in <span class="math inline">\(C^1([0,1])\)</span>.</p>
+<p><em>(5), <span class="math inline">\(W_\mu(X)\)</span> is a closed subspace.</em> If <span class="math inline">\(f, g \in W_\mu(X)\)</span> and <span class="math inline">\(\alpha \in \mathbb R\)</span>, then <span class="math inline">\(\{\alpha f + g \neq 0\} \subseteq \{f \neq 0\} \cup \{g \neq 0\}\)</span> is a null set, so <span class="math inline">\(W_\mu(X)\)</span> is a subspace. Let <span class="math inline">\(f_n \in W_\mu(X)\)</span> with <span class="math inline">\(\|f_n - f\|_\infty \to 0\)</span>. The set <span class="math inline">\(N = \bigcup_n \{f_n \neq 0\}\)</span> is a countable union of null sets, hence a null set. For <span class="math inline">\(x \notin N\)</span>, <span class="math inline">\(f_n(x) = 0\)</span> for all <span class="math inline">\(n\)</span>, and so <span class="math inline">\(f(x) = \lim_n f_n(x) = 0\)</span>. Thus <span class="math inline">\(f = 0\)</span> <span class="math inline">\(\mu\)</span>-a.e., that is, <span class="math inline">\(f \in W_\mu(X)\)</span>. <span class="math inline">\(\square\)</span></p>
+</div>
+</div>
+</div>
 </div>
 </div>
 <div id="r-2-9" class="example-box callout callout-style-default callout-caution no-icon callout-titled">
@@ -1771,7 +1796,7 @@ Figure&nbsp;2.1: The truncations of <span class="math inline">\(\sqrt 2\)</span>
 <div class="callout-body-container callout-body">
 <p>Show that <span class="math inline">\(C^1[0,1]\)</span> under the supremum norm <span class="math inline">\(\|\cdot\|_\infty\)</span>, instead of the norm <span class="math inline">\(\|\cdot\|_{C^1}\)</span> of <a href="#r-2-8">Example 2.8</a>, is not a Banach space.</p>
 <div class="proof-box callout callout-style-default callout-note no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-11-contents" aria-controls="callout-11" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-12-contents" aria-controls="callout-12" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
@@ -1780,7 +1805,7 @@ Figure&nbsp;2.1: The truncations of <span class="math inline">\(\sqrt 2\)</span>
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-11" class="callout-11-contents callout-collapse collapse">
+<div id="callout-12" class="callout-12-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>Take <span class="math inline">\(f_n(x) = \sqrt{(x - \frac12)^2 + \frac1n}\)</span>, which lies in <span class="math inline">\(C^1[0,1]\)</span>. It converges uniformly to <span class="math inline">\(f(x) = |x - \frac12|\)</span>, since <span class="math display">\[0 \leq f_n(x) - f(x) = \frac{1/n}{f_n(x) + f(x)} \leq \frac{1/n}{1/\sqrt n} = \frac{1}{\sqrt n},\]</span> so <span class="math inline">\((f_n)\)</span> is Cauchy in <span class="math inline">\(\|\cdot\|_\infty\)</span>. But <span class="math inline">\(f \notin C^1[0,1]\)</span>, as it is not differentiable at <span class="math inline">\(x = \frac12\)</span>.</p>
 </div>
@@ -1852,7 +1877,7 @@ Figure&nbsp;2.1: The truncations of <span class="math inline">\(\sqrt 2\)</span>
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>The polynomials have the countable Hamel basis <span class="math inline">\(\{1, x, x^2, \dots\}\)</span>, since every polynomial is a finite linear combination of monomials. This is no coincidence. An infinite-dimensional Banach space never has a countable Hamel basis, a consequence of the Baire category theorem that we return to later. So <em>no</em> norm can make <span class="math inline">\(\mathbb R[x]\)</span> complete, and the failure in <a href="#r-2-11">Example 2.11</a> is unavoidable. In infinite-dimensional Banach spaces one therefore works with other notions of basis, in which infinite sums <span class="math inline">\(\sum_k v_k e_k\)</span> converging in norm are allowed.</p>
+<p>The polynomials have the countable Hamel basis <span class="math inline">\(\{1, x, x^2, \dots\}\)</span>, since every polynomial is a finite linear combination of monomials. This is no coincidence. An infinite-dimensional Banach space never has a countable Hamel basis, a consequence of the Baire category theorem that we return to later. So <em>no</em> norm can make <span class="math inline">\(\mathbb R[x]\)</span> complete, and the failure in <a href="#r-2-11">Example 2.11</a> is unavoidable.</p>
 </div>
 </div>
 <div id="r-2-14" class="definition-box callout callout-style-default callout-note no-icon callout-titled">
@@ -2001,6 +2026,24 @@ Figure&nbsp;2.2: The function <span class="math inline">\(e^{-|x|}\)</span> (das
 </div>
 <div class="callout-body-container callout-body">
 <p>The closed unit ball <span class="math inline">\(\overline B{}^1_V = \{v \in V \mid \|v\| \leq 1\}\)</span> of an infinite-dimensional normed space <span class="math inline">\(V\)</span> is not compact.</p>
+<div class="proof-box callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-26-contents" aria-controls="callout-26" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Proof
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-26" class="callout-26-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>We construct a sequence <span class="math inline">\((v_n)\)</span> in <span class="math inline">\(\overline B{}^1_V\)</span> with <span class="math display">\[\|v_n - v_m\| \geq \tfrac12 \qquad \text{for all } n \neq m.\]</span> Such a sequence has no convergent subsequence, since no subsequence is Cauchy, so <span class="math inline">\(\overline B{}^1_V\)</span> is not (sequentially) compact.</p>
+<p>Choose any <span class="math inline">\(v_1 \in V\)</span> with <span class="math inline">\(\|v_1\| = 1\)</span>. Suppose we have found <span class="math inline">\(v_1, \ldots, v_k \in \overline B{}^1_V\)</span> with <span class="math inline">\(\|v_n - v_m\| \geq \frac12\)</span> for <span class="math inline">\(n \neq m\)</span> in <span class="math inline">\(\{1, \ldots, k\}\)</span>. Set <span class="math inline">\(W = \operatorname{span}\{v_1, \ldots, v_k\}\)</span>. Then <span class="math inline">\(W\)</span> is finite-dimensional, hence complete (all norms on it are equivalent, <a href="./lecture-01.html#r-1-11">Proposition 1.11</a>), and thus closed, since a complete subset of any metric space is closed (<a href="#r-2-7">Example 2.7</a>). Since <span class="math inline">\(\dim V = \infty\)</span>, we have <span class="math inline">\(V/W \neq \{0\}\)</span>, and by <a href="./lecture-01.html#r-1-19">Lemma 1.19</a>, <span class="math inline">\(V/W\)</span> carries the quotient norm. Rescaling a nonzero coset, we can choose <span class="math inline">\(v \in V\)</span> with <span class="math inline">\(\|v + W\|_{V/W} = 1\)</span>.</p>
+<p>Since this infimum equals <span class="math inline">\(1 &lt; 2\)</span>, there is <span class="math inline">\(w \in W\)</span> with <span class="math inline">\(\|v + w\| \leq 2\)</span>. Note that <span class="math inline">\(v + w \neq 0\)</span>, since otherwise <span class="math inline">\(v \in W\)</span> and <span class="math inline">\(\|v + W\|_{V/W} = 0\)</span>. Set <span class="math display">\[v_{k+1} = \frac{v + w}{\|v + w\|}.\]</span> Then <span class="math inline">\(\|v_{k+1}\| = 1\)</span>, and for every <span class="math inline">\(w' \in W\)</span>, <span class="math display">\[\|v_{k+1} - w'\| = \frac{\bigl\|v + w - \|v + w\|\, w'\bigr\|}{\|v + w\|} \geq \frac{\|v + W\|_{V/W}}{\|v + w\|} \geq \frac12,\]</span> since <span class="math inline">\(w - \|v + w\|\, w' \in W\)</span>. As <span class="math inline">\(v_1, \ldots, v_k \in W\)</span>, we get <span class="math inline">\(\|v_{k+1} - v_n\| \geq \frac12\)</span> for <span class="math inline">\(n \leq k\)</span>. Inductively, this gives the sequence <span class="math inline">\((v_n)\)</span>. <span class="math inline">\(\square\)</span></p>
+</div>
+</div>
+</div>
 </div>
 </div>
 </section>

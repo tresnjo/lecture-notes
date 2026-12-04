@@ -6,7 +6,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="dcterms.date" content="2026-12-03">
+<meta name="dcterms.date" content="2026-12-04">
 
 <title>Functional Analysis</title>
 <style>
@@ -81,6 +81,13 @@ ul.task-list li input[type="checkbox"] {
   }
 }</script>
 <style>html{ scroll-behavior: smooth; }</style>
+<script>
+/* MathJax: no keyboard explorer / speech on equations, so clicking or scrolling over an equation never moves the page */
+window.MathJax = Object.assign(window.MathJax || {}, {
+  options: { enableExplorer: false, enableSpeech: false, enableBraille: false, enableEnrichment: false, enableComplexity: false,
+             menuOptions: { settings: { enrich: false, speech: false, braille: false, collapsible: false } } }
+});
+</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
 <style>
@@ -1584,7 +1591,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Last edited</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">December 3, 2026</p>
+      <p class="date">December 4, 2026</p>
     </div>
   </div>
   
@@ -1613,7 +1620,7 @@ window.Quarto = {
 <dl>
 <dt><strong>Lecture 1 — Norms</strong></dt>
 <dd>
-Norms and normed vector spaces · The induced metric and topology · Continuous maps · Equivalence of norms · Semi-norms and Hausdorff spaces · The quotient norm · <span class="math inline">\(L^p\)</span> spaces · Strict sub-additivity
+Norms and normed vector spaces · The induced metric and topology · Continuous maps · Equivalence of norms · Semi-norms and Hausdorff spaces · The quotient norm · <span class="math inline">\(L^p\)</span> spaces · Strict sub-additivity · Bolzano–Weierstrass
 </dd>
 <dt><strong>Lecture 2 — Banach Spaces</strong></dt>
 <dd>
@@ -1641,7 +1648,7 @@ Interior, closure, exterior and boundary · Baire spaces · <span class="math in
 </dd>
 <dt><strong>Lecture 8 — The Open Mapping Theorem</strong></dt>
 <dd>
-Meagre sets in Baire spaces · Complete spaces without isolated points are uncountable · The open mapping theorem · The bounded inverse theorem · The Volterra operator
+Meagre sets in Baire spaces · Complete spaces without isolated points are uncountable · The open mapping theorem · The bounded inverse theorem · Continuous bijections of compact spaces · The Volterra operator
 </dd>
 <dt><strong>Lecture 9 — The Closed Graph Theorem and Banach–Steinhaus</strong></dt>
 <dd>

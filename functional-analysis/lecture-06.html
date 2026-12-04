@@ -81,6 +81,13 @@ ul.task-list li input[type="checkbox"] {
   }
 }</script>
 <style>html{ scroll-behavior: smooth; }</style>
+<script>
+/* MathJax: no keyboard explorer / speech on equations, so clicking or scrolling over an equation never moves the page */
+window.MathJax = Object.assign(window.MathJax || {}, {
+  options: { enableExplorer: false, enableSpeech: false, enableBraille: false, enableEnrichment: false, enableComplexity: false,
+             menuOptions: { settings: { enrich: false, speech: false, braille: false, collapsible: false } } }
+});
+</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
 <style>
@@ -1871,6 +1878,27 @@ Figure&nbsp;6.2: Unit balls of <span class="math inline">\(\|\cdot\|_1\)</span>,
 </div>
 <div class="callout-body-container callout-body">
 <p>Let <span class="math inline">\((V, \|\cdot\|)\)</span> be a Banach space with a uniformly convex norm, let <span class="math inline">\(K \subseteq V\)</span> be a non-empty closed convex subset, and let <span class="math inline">\(v_0 \in V\)</span>. Then there exists a <em>unique</em> element <span class="math inline">\(w \in K\)</span> closest to <span class="math inline">\(v_0\)</span>: <span class="math display">\[\|w - v_0\| = \inf_{k \in K} \|k - v_0\|.\]</span></p>
+<div class="proof-box callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-16-contents" aria-controls="callout-16" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Proof
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-16" class="callout-16-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Translating <span class="math inline">\(v_0\)</span> and <span class="math inline">\(K\)</span>, we may assume <span class="math inline">\(v_0 = 0\)</span>: replacing <span class="math inline">\(K\)</span> by <span class="math inline">\(K - v_0\)</span> keeps it non-empty, closed and convex, and shifts closest points accordingly. Set <span class="math display">\[s := \inf_{k \in K} \|k\|.\]</span> <em>The case <span class="math inline">\(s = 0\)</span>.</em> There is a sequence <span class="math inline">\((k_n)\)</span> in <span class="math inline">\(K\)</span> with <span class="math inline">\(\|k_n\| \to 0\)</span>, so <span class="math inline">\(k_n \to 0\)</span>. Since <span class="math inline">\(K\)</span> is closed, <span class="math inline">\(0 \in K\)</span>, and <span class="math inline">\(w = 0\)</span> is the unique element of <span class="math inline">\(K\)</span> with <span class="math inline">\(\|w\| = 0 = s\)</span>.</p>
+<p><em>The case <span class="math inline">\(s &gt; 0\)</span>.</em> Replacing <span class="math inline">\(K\)</span> by <span class="math inline">\(\frac1s K\)</span>, we may assume <span class="math inline">\(s = 1\)</span>.</p>
+<ul>
+<li><em>Existence.</em> Pick <span class="math inline">\((k_n)\)</span> in <span class="math inline">\(K\)</span> with <span class="math inline">\(a_n := \|k_n\| \to 1\)</span>; note <span class="math inline">\(a_n \geq 1\)</span>. Put <span class="math inline">\(x_n = k_n / a_n \in \overline B_1\)</span>, so <span class="math inline">\(\|k_n - x_n\| = a_n - 1\)</span>. By convexity, <span class="math inline">\(\frac{k_m + k_n}{2} \in K\)</span>, hence <span class="math inline">\(\bigl\|\frac{k_m + k_n}{2}\bigr\| \geq 1\)</span>, and so <span class="math display">\[\Bigl\|\frac{x_m + x_n}{2}\Bigr\| \geq 1 - \delta_{mn},\]</span> where <span class="math inline">\(\delta_{mn} := \tfrac12 (a_m - 1) + \tfrac12 (a_n - 1) \to 0\)</span>. By uniform convexity, <span class="math inline">\(\eta(\|x_m - x_n\|) \leq \delta_{mn}\)</span>. Given <span class="math inline">\(r &gt; 0\)</span>, choose <span class="math inline">\(N\)</span> with <span class="math inline">\(\delta_{mn} &lt; \eta(r)\)</span> for <span class="math inline">\(m, n \geq N\)</span>. Then <span class="math inline">\(\eta(\|x_m - x_n\|) &lt; \eta(r)\)</span>, and since <span class="math inline">\(\eta\)</span> is increasing, <span class="math inline">\(\|x_m - x_n\| &lt; r\)</span>. Thus <span class="math inline">\((x_n)\)</span> is Cauchy, and so is <span class="math inline">\((k_n)\)</span>, since <span class="math inline">\(\|k_n - x_n\| \to 0\)</span>. Since <span class="math inline">\(V\)</span> is complete and <span class="math inline">\(K\)</span> is closed, <span class="math inline">\(k_n \to w\)</span> for some <span class="math inline">\(w \in K\)</span>, and <span class="math display">\[\|w\| = \lim_n \|k_n\| = 1 = \inf_{k \in K} \|k\|.\]</span></li>
+<li><em>Uniqueness.</em> If <span class="math inline">\(w_1, w_2 \in K\)</span> with <span class="math inline">\(\|w_1\| = \|w_2\| = 1\)</span>, then <span class="math inline">\(\frac{w_1 + w_2}{2} \in K\)</span> by convexity, so <span class="math display">\[1 \leq \Bigl\|\frac{w_1 + w_2}{2}\Bigr\| \leq 1 - \eta(\|w_1 - w_2\|).\]</span> Hence <span class="math inline">\(\eta(\|w_1 - w_2\|) \leq 0\)</span>. Since <span class="math inline">\(\eta(r) &gt; 0\)</span> for <span class="math inline">\(r &gt; 0\)</span>, we get <span class="math inline">\(\|w_1 - w_2\| = 0\)</span>, that is, <span class="math inline">\(w_1 = w_2\)</span>. <span class="math inline">\(\square\)</span></li>
+</ul>
+</div>
+</div>
+</div>
 </div>
 </div>
 <p>Since all Hilbert spaces are Banach spaces, and every Hilbert space is uniformly convex (<a href="#r-6-10">Lemma 6.10</a>), Theorem 6.12 can always be applied in Hilbert spaces for any subset <span class="math inline">\(K\)</span> that is non-empty, closed and convex. Note that the infimum is always defined, but it is not necessarily attained by any point, which is why closedness is needed. Take for example the open unit ball in <span class="math inline">\(\mathbb R^2\)</span> with any norm and <span class="math inline">\(x_0 = (2, 0)\)</span>: the infimum distance is <span class="math inline">\(1\)</span>, but no point of the open ball attains it (<a href="#fig-l06-openball" class="quarto-xref">Figure&nbsp;<span>6.3</span></a>).</p>
@@ -1895,6 +1923,11 @@ Figure&nbsp;6.4: The parabola <span class="math inline">\(P\)</span> and the poi
 </figcaption>
 </figure>
 </div>
+<p>Two related facts <a href="#ref-1">[1, Sec. 3.2]</a>:</p>
+<ul>
+<li>If <span class="math inline">\(K\)</span> is a <em>compact</em> subset of any normed space <span class="math inline">\(V\)</span>, then for every <span class="math inline">\(v_0 \in V\)</span> a closest point <span class="math inline">\(w \in K\)</span> exists, since <span class="math inline">\(k \mapsto \|k - v_0\|\)</span> is continuous (<a href="./lecture-01.html#r-1-4">Lemma 1.4</a>) and so attains its infimum on <span class="math inline">\(K\)</span>. Uniqueness may fail, see <a href="#r-6-14">Example 6.14</a>.</li>
+<li>If <span class="math inline">\(K \subseteq V\)</span> is a <em>closed linear subspace</em> of a uniformly convex Banach space, Theorem 6.12 gives for every <span class="math inline">\(v_0 \in V\)</span> a unique closest point <span class="math inline">\(w \in K\)</span>, and since <span class="math inline">\(-K = K\)</span>, <span class="math display">\[\|w - v_0\| = \inf_{k \in K} \|v_0 - k\| = \inf_{k \in K} \|v_0 + k\| = \|v_0 + K\|_{V/K},\]</span> the quotient norm of <a href="./lecture-01.html#r-1-19">Lemma 1.19</a>. We think of <span class="math inline">\(w\)</span> as the <em>projection</em> of <span class="math inline">\(v_0\)</span> onto <span class="math inline">\(K\)</span>. <a href="lecture-01.html#fig-viz-quotient" class="quarto-xref">Figure&nbsp;<span>1.6</span></a> shows this quantity <span class="math inline">\(\|v + W\|_{V/W}\)</span>, the distance from <span class="math inline">\(v\)</span> to <span class="math inline">\(W\)</span>, in <span class="math inline">\(\mathbb R^2\)</span>.</li>
+</ul>
 <div id="r-6-13" class="example-box callout callout-style-default callout-caution no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -1907,7 +1940,7 @@ Figure&nbsp;6.4: The parabola <span class="math inline">\(P\)</span> and the poi
 <div class="callout-body-container callout-body">
 <p>Consider <span class="math inline">\(K_1 = \overline{B_1}^{\|\cdot\|_1}\)</span> and <span class="math inline">\(K_\infty = \overline{B_1}^{\|\cdot\|_\infty}\)</span> in <span class="math inline">\(\mathbb R^2\)</span>, and <span class="math inline">\(x_1 = (1, 1)\)</span> and <span class="math inline">\(x_\infty = (0, 2)\)</span>, in the ambient space <span class="math inline">\((\mathbb R^2, \|\cdot\|_2)\)</span>. What are <span class="math inline">\(\operatorname{dist}(x_1, K_1)\)</span> and <span class="math inline">\(\operatorname{dist}(x_\infty, K_\infty)\)</span>, and which points in <span class="math inline">\(K_1, K_\infty\)</span> have minimal distance?</p>
 <div class="proof-box callout callout-style-default callout-note no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-17-contents" aria-controls="callout-17" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-18-contents" aria-controls="callout-18" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
@@ -1916,7 +1949,7 @@ Figure&nbsp;6.4: The parabola <span class="math inline">\(P\)</span> and the poi
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-17" class="callout-17-contents callout-collapse collapse">
+<div id="callout-18" class="callout-18-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>In <span class="math inline">\(\mathbb R^2\)</span> with <span class="math inline">\(\|\cdot\|_2\)</span>, this is just the familiar orthogonal projection from linear algebra.</p>
 <ul>
@@ -1944,6 +1977,7 @@ Figure&nbsp;6.4: The parabola <span class="math inline">\(P\)</span> and the poi
 <li><em>Failure for <span class="math inline">\(\|\cdot\|_\infty\)</span>.</em> Take <span class="math inline">\(K = \overline B_1\)</span> and <span class="math inline">\(x_0 = (0, 2)^\top\)</span>. Every <span class="math inline">\(y = (t, 1)\)</span> with <span class="math inline">\(t \in [-1, 1]\)</span> satisfies <span class="math inline">\(\|y - x_0\|_\infty = 1\)</span>: again infinitely many closest points.</li>
 </ol>
 <p>Both failures stem from <span class="math inline">\(\|\cdot\|_1\)</span> and <span class="math inline">\(\|\cdot\|_\infty\)</span> not being uniformly convex (<a href="#fig-l06-nonunique" class="quarto-xref">Figure&nbsp;<span>6.5</span></a>).</p>
+<p>You can try this for yourself in <a href="lecture-01.html#fig-viz-quotient" class="quarto-xref">Figure&nbsp;<span>1.6</span></a>. There, the coset <span class="math inline">\(v + W\)</span> is a closed convex set, and the shaded ball shows its closest point to <span class="math inline">\(0\)</span>. With <span class="math inline">\(\|\cdot\|_1\)</span> or <span class="math inline">\(\|\cdot\|_\infty\)</span>, rotate <span class="math inline">\(W\)</span> until the coset is parallel to an edge of the ball: the ball then touches the coset along a whole segment, so the closest point is not unique. With <span class="math inline">\(\|\cdot\|_2\)</span>, the ball always touches the coset at a single point.</p>
 <div id="fig-l06-nonunique" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-l06-nonunique-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1984,6 +2018,26 @@ Figure&nbsp;6.5: The unit ball <span class="math inline">\(K\)</span> (blue) and
 <li><span class="math inline">\(Y = Y^{\perp\perp}\)</span>;</li>
 <li><span class="math inline">\(\|h\|^2 = \|y\|^2 + \|z\|^2\)</span> whenever <span class="math inline">\(h = y + z\)</span> with <span class="math inline">\(y \in Y\)</span>, <span class="math inline">\(z \in Y^\perp\)</span> (Pythagoras’ theorem, <a href="./lecture-05.html#r-5-3">Example 5.3</a>).</li>
 </ul>
+<div class="proof-box callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-22-contents" aria-controls="callout-22" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Proof
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-22" class="callout-22-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><em><span class="math inline">\(Y^\perp\)</span> is a closed subspace.</em> For each <span class="math inline">\(y \in Y\)</span>, the map <span class="math inline">\(\varphi_y : \mathcal H \to \mathbb F\)</span>, <span class="math inline">\(h \mapsto \langle h, y \rangle\)</span>, is a bounded linear functional (<a href="./lecture-05.html#r-5-6">Proposition 5.6</a>), so <span class="math inline">\(\{y\}^\perp = \ker \varphi_y\)</span> is a closed subspace (<a href="./lecture-04.html#r-4-5">Example 4.5</a>). Then <span class="math inline">\(Y^\perp = \bigcap_{y \in Y} \{y\}^\perp\)</span> is a closed subspace as well.</p>
+<p><em>Uniqueness of the decomposition.</em> If <span class="math inline">\(h \in Y \cap Y^\perp\)</span>, then <span class="math inline">\(\langle h, h \rangle = 0\)</span> and so <span class="math inline">\(h = 0\)</span>. If <span class="math inline">\(h = y + z = y' + z'\)</span> with <span class="math inline">\(y, y' \in Y\)</span> and <span class="math inline">\(z, z' \in Y^\perp\)</span>, then <span class="math inline">\(y - y' = z' - z \in Y \cap Y^\perp = \{0\}\)</span>.</p>
+<p><em>Existence of the decomposition.</em> Let <span class="math inline">\(h \in \mathcal H\)</span>. Since <span class="math inline">\(\mathcal H\)</span> is uniformly convex (<a href="#r-6-10">Lemma 6.10</a>) and <span class="math inline">\(Y\)</span> is non-empty, closed and convex, <a href="#r-6-12">Theorem 6.12</a> gives a unique <span class="math inline">\(y_0 \in Y\)</span> with <span class="math display">\[\|h - y_0\| = \inf_{y \in Y} \|h - y\|.\]</span> Set <span class="math inline">\(z := h - y_0\)</span>. We show <span class="math inline">\(z \in Y^\perp\)</span>. Take any <span class="math inline">\(v \in Y\)</span> and consider <span class="math display">\[\begin{aligned} f(t) &amp;= \|h - (y_0 + tv)\|^2 = \|z - tv\|^2 \\ &amp;= \|z\|^2 - 2t \operatorname{Re} \langle z, v \rangle + t^2 \|v\|^2 \qquad (t \in \mathbb R). \end{aligned}\]</span> Since <span class="math inline">\(y_0 + tv \in Y\)</span> and <span class="math inline">\(y_0\)</span> is the closest point to <span class="math inline">\(h\)</span> in <span class="math inline">\(Y\)</span>, this quadratic polynomial has its minimum at <span class="math inline">\(t = 0\)</span>, so <span class="math display">\[0 = f'(0) = -2 \operatorname{Re} \langle z, v \rangle.\]</span> If <span class="math inline">\(\mathbb F = \mathbb R\)</span>, this gives <span class="math inline">\(\langle z, v \rangle = 0\)</span>. If <span class="math inline">\(\mathbb F = \mathbb C\)</span>, the same argument with <span class="math inline">\(iv\)</span> in place of <span class="math inline">\(v\)</span> gives <span class="math inline">\(\operatorname{Re} \langle z, iv \rangle = \operatorname{Im} \langle z, v \rangle = 0\)</span>, hence <span class="math inline">\(\langle z, v \rangle = 0\)</span>. So <span class="math inline">\(h = y_0 + z\)</span> with <span class="math inline">\(y_0 \in Y\)</span> and <span class="math inline">\(z \in Y^\perp\)</span>.</p>
+<p><em>Pythagoras.</em> If <span class="math inline">\(h = y + z\)</span> with <span class="math inline">\(y \in Y\)</span> and <span class="math inline">\(z \in Y^\perp\)</span>, then <span class="math display">\[\|h\|^2 = \langle y, y \rangle + \underbrace{\langle y, z \rangle}_{0} + \underbrace{\langle z, y \rangle}_{0} + \langle z, z \rangle = \|y\|^2 + \|z\|^2.\]</span></p>
+<p><em><span class="math inline">\(Y = Y^{\perp\perp}\)</span>.</em> Clearly <span class="math inline">\(Y \subseteq Y^{\perp\perp}\)</span>. Let <span class="math inline">\(h \in Y^{\perp\perp}\)</span>, and write <span class="math inline">\(h = y + z\)</span> with <span class="math inline">\(y \in Y\)</span> and <span class="math inline">\(z \in Y^\perp\)</span>. We want to show <span class="math inline">\(z = 0\)</span>. Since <span class="math inline">\(h \in Y^{\perp\perp}\)</span> and <span class="math inline">\(z \in Y^\perp\)</span>, <span class="math display">\[0 = \langle h, z \rangle = \langle y + z, z \rangle = \underbrace{\langle y, z \rangle}_{0} + \langle z, z \rangle,\]</span> and so <span class="math inline">\(z = 0\)</span>, that is, <span class="math inline">\(h = y \in Y\)</span>. <span class="math inline">\(\square\)</span></p>
+</div>
+</div>
+</div>
 </div>
 </div>
 <p>We now discuss the form of <span class="math inline">\(y, z\)</span> given the closed subspace <span class="math inline">\(Y\)</span>. This involves a projection operator splitting any vector into a part in <span class="math inline">\(Y\)</span> and one orthogonal to it.</p>

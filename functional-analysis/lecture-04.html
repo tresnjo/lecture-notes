@@ -81,6 +81,13 @@ ul.task-list li input[type="checkbox"] {
   }
 }</script>
 <style>html{ scroll-behavior: smooth; }</style>
+<script>
+/* MathJax: no keyboard explorer / speech on equations, so clicking or scrolling over an equation never moves the page */
+window.MathJax = Object.assign(window.MathJax || {}, {
+  options: { enableExplorer: false, enableSpeech: false, enableBraille: false, enableEnrichment: false, enableComplexity: false,
+             menuOptions: { settings: { enrich: false, speech: false, braille: false, collapsible: false } } }
+});
+</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
 <style>
@@ -1770,6 +1777,22 @@ window.Quarto = {
 </div>
 <div class="callout-body-container callout-body">
 <p>Let <span class="math inline">\(V\)</span> and <span class="math inline">\(W\)</span> be normed spaces. Then <span class="math inline">\(B(V, W)\)</span> is a normed space under pointwise operations and <span class="math inline">\(\|\cdot\|_{\mathrm{op}}\)</span>. If <span class="math inline">\(W\)</span> is a Banach space, then so is <span class="math inline">\(B(V, W)\)</span>. In particular, <span class="math inline">\(V^* = B(V, \mathbb F)\)</span> is always a Banach space.</p>
+<div class="proof-box callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-12-contents" aria-controls="callout-12" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Proof (sketch)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-12" class="callout-12-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Assume <span class="math inline">\(W\)</span> is complete, and let <span class="math inline">\((T_n)_n\)</span> be Cauchy in <span class="math inline">\(B(V, W)\)</span>. For <span class="math inline">\(x \in V\)</span>, the sequence <span class="math inline">\((T_n(x))_n\)</span> is Cauchy, since <span class="math display">\[\|T_m(x) - T_n(x)\| \leq \|T_m - T_n\| \cdot \|x\|.\]</span> Define <span class="math inline">\(T : V \to W\)</span> by <span class="math inline">\(T(x) := \lim_n T_n(x)\)</span>. <span class="math inline">\(T\)</span> is linear: letting <span class="math inline">\(n \to \infty\)</span> in <span class="math inline">\(T_n(\alpha x + y) = \alpha T_n(x) + T_n(y)\)</span> gives <span class="math display">\[T(\alpha x + y) = \alpha T(x) + T(y),\]</span> by uniqueness of limits in <span class="math inline">\(W\)</span>. <span class="math inline">\(T\)</span> is bounded, since there is <span class="math inline">\(C \geq 0\)</span> with <span class="math inline">\(\|T_n\| \leq C\)</span> for all <span class="math inline">\(n\)</span>, and then <span class="math display">\[\|T(x)\| = \lim_n \|T_n(x)\| \leq C \|x\|.\]</span> Thus <span class="math inline">\(T \in B(V, W)\)</span>. To show <span class="math inline">\(T_n \to T\)</span>: given <span class="math inline">\(\varepsilon &gt; 0\)</span>, find <span class="math inline">\(N\)</span> such that <span class="math inline">\(\|T_m - T_n\| &lt; \varepsilon\)</span> for <span class="math inline">\(m, n \geq N\)</span>. Fixing <span class="math inline">\(m\)</span> and letting <span class="math inline">\(n \to \infty\)</span> gives <span class="math inline">\(\|T_m(x) - T(x)\| \leq \varepsilon \|x\|\)</span>, so <span class="math inline">\(\|T_m - T\| \leq \varepsilon\)</span>. <span class="math inline">\(\square\)</span></p>
+</div>
+</div>
+</div>
 </div>
 </div>
 <p>The dual space is therefore complete even when <span class="math inline">\(V\)</span> itself is not.</p>

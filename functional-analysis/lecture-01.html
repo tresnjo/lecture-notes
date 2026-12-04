@@ -81,6 +81,13 @@ ul.task-list li input[type="checkbox"] {
   }
 }</script>
 <style>html{ scroll-behavior: smooth; }</style>
+<script>
+/* MathJax: no keyboard explorer / speech on equations, so clicking or scrolling over an equation never moves the page */
+window.MathJax = Object.assign(window.MathJax || {}, {
+  options: { enableExplorer: false, enableSpeech: false, enableBraille: false, enableEnrichment: false, enableComplexity: false,
+             menuOptions: { settings: { enrich: false, speech: false, braille: false, collapsible: false } } }
+});
+</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
 <style>
@@ -1562,6 +1569,7 @@ window.Quarto = {
   <li><a href="#semi-norms-and-the-quotient-norm" id="toc-semi-norms-and-the-quotient-norm" class="nav-link" data-scroll-target="#semi-norms-and-the-quotient-norm">Semi-norms and the quotient norm</a></li>
   <li><a href="#lp-spaces" id="toc-lp-spaces" class="nav-link" data-scroll-target="#lp-spaces"><span class="math inline">\(L^p\)</span> spaces</a></li>
   <li><a href="#strict-sub-additivity" id="toc-strict-sub-additivity" class="nav-link" data-scroll-target="#strict-sub-additivity">Strict sub-additivity</a></li>
+  <li><a href="#bolzanoweierstrass" id="toc-bolzanoweierstrass" class="nav-link" data-scroll-target="#bolzanoweierstrass">Bolzano–Weierstrass</a></li>
   <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
   </ul>
 </nav>
@@ -1680,6 +1688,24 @@ Figure&nbsp;1.2: The unit balls of <span class="math inline">\(\|\cdot\|_1\)</sp
 </div>
 <div class="callout-body-container callout-body">
 <p>Let <span class="math inline">\((V, \|\cdot\|)\)</span> be a normed vector space. For all <span class="math inline">\(v, w \in V\)</span> the <em>reverse triangle inequality</em> <span id="eq-reverse-triangle"><span class="math display">\[\bigl|\|v\| - \|w\|\bigr| \leq \|v - w\| \tag{1.1}\]</span></span> holds. The function <span class="math inline">\(d(v, w) = \|v - w\|\)</span> is a metric on <span class="math inline">\(V\)</span>, and the norm <span class="math inline">\(V \to \mathbb R\)</span> is continuous for the topology of this metric.</p>
+<div class="proof-box callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Proof
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><em>Reverse triangle inequality.</em> Add and subtract <span class="math inline">\(w\)</span>, and apply the triangle inequality: <span class="math display">\[\|v\| = \|(v - w) + w\| \leq \|v - w\| + \|w\|,\]</span> so <span class="math inline">\(\|v\| - \|w\| \leq \|v - w\|\)</span>. Swapping the roles of <span class="math inline">\(v\)</span> and <span class="math inline">\(w\)</span> gives <span class="math inline">\(\|w\| - \|v\| \leq \|w - v\| = \|v - w\|\)</span>. Both <span class="math inline">\(\|v\| - \|w\|\)</span> and its negative are at most <span class="math inline">\(\|v - w\|\)</span>, which is (<a href="#eq-reverse-triangle" class="quarto-xref"><span>1.1</span></a>).</p>
+<p><em>Continuity.</em> If <span class="math inline">\(v_n \to v\)</span>, i.e.&nbsp;<span class="math inline">\(\|v_n - v\| \to 0\)</span>, then by (<a href="#eq-reverse-triangle" class="quarto-xref"><span>1.1</span></a>) <span class="math display">\[\bigl|\|v_n\| - \|v\|\bigr| \leq \|v_n - v\| \to 0,\]</span> so <span class="math inline">\(\|v_n\| \to \|v\|\)</span>. In fact the norm is Lipschitz with constant <span class="math inline">\(1\)</span>.</p>
+<p>That <span class="math inline">\(d\)</span> is a metric is <a href="#r-1-5">Proposition 1.5</a>. <span class="math inline">\(\square\)</span></p>
+</div>
+</div>
+</div>
 </div>
 </div>
 <p>The lemma is a mouthful, so let us break it into its components. Equation (<a href="#eq-reverse-triangle" class="quarto-xref"><span>1.1</span></a>) says that if <span class="math inline">\(\|v - w\| \to 0\)</span>, then also <span class="math inline">\(\bigl|\|v\| - \|w\|\bigr| \to 0\)</span>, which is exactly continuity of the norm. The second part says that every normed vector space is also a metric space.</p>
@@ -1695,7 +1721,7 @@ Figure&nbsp;1.2: The unit balls of <span class="math inline">\(\|\cdot\|_1\)</sp
 <div class="callout-body-container callout-body">
 <p>Let <span class="math inline">\((V, \|\cdot\|)\)</span> be a normed vector space. Then <span class="math inline">\(d(x, y) := \|x - y\|\)</span> defines a metric on <span class="math inline">\(V\)</span>.</p>
 <div class="proof-box callout callout-style-default callout-note no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
@@ -1704,7 +1730,7 @@ Figure&nbsp;1.2: The unit balls of <span class="math inline">\(\|\cdot\|_1\)</sp
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-5" class="callout-5-contents callout-collapse collapse">
+<div id="callout-6" class="callout-6-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p><strong>Non-negativity.</strong> <span class="math inline">\(d(x, y) = \|x - y\| \geq 0\)</span> by positivity of the norm.</p>
 <p><strong>Definiteness.</strong> <span class="math inline">\(d(x, y) = 0 \iff \|x - y\| = 0 \iff x = y\)</span>.</p>
@@ -1748,7 +1774,7 @@ Figure&nbsp;1.2: The unit balls of <span class="math inline">\(\|\cdot\|_1\)</sp
 <div class="callout-body-container callout-body">
 <p>Given a metric space <span class="math inline">\((X, d)\)</span>, the <em>topology induced by <span class="math inline">\(d\)</span></em> is <span class="math display">\[\mathcal O_d = \{ U \subseteq X \mid \forall x \in U\ \exists \varepsilon &gt; 0 : B_\varepsilon(x) \subseteq U \},\]</span> where <span class="math inline">\(B_\varepsilon(x) = \{ y \in X \mid d(x, y) &lt; \varepsilon \}\)</span> is the open ball of radius <span class="math inline">\(\varepsilon\)</span> centred at <span class="math inline">\(x\)</span>.</p>
 <div class="proof-box callout callout-style-default callout-note no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
@@ -1757,7 +1783,7 @@ Figure&nbsp;1.2: The unit balls of <span class="math inline">\(\|\cdot\|_1\)</sp
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-8" class="callout-8-contents callout-collapse collapse">
+<div id="callout-9" class="callout-9-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p><strong><span class="math inline">\(\emptyset\)</span> and <span class="math inline">\(X\)</span>.</strong> The condition is vacuous for <span class="math inline">\(\emptyset\)</span>, and every ball <span class="math inline">\(B_\varepsilon(x)\)</span> lies in <span class="math inline">\(X\)</span>.</p>
 <p><strong>Finite intersections.</strong> Let <span class="math inline">\(U, U' \in \mathcal O_d\)</span> and <span class="math inline">\(x \in U \cap U'\)</span>. There are <span class="math inline">\(\varepsilon, \varepsilon' &gt; 0\)</span> with <span class="math inline">\(B_\varepsilon(x) \subseteq U\)</span> and <span class="math inline">\(B_{\varepsilon'}(x) \subseteq U'\)</span>. With <span class="math inline">\(\delta = \min(\varepsilon, \varepsilon')\)</span> we get <span class="math inline">\(B_\delta(x) \subseteq U \cap U'\)</span>, so <span class="math inline">\(U \cap U' \in \mathcal O_d\)</span>.</p>
@@ -1808,6 +1834,36 @@ Figure&nbsp;1.3: An open set <span class="math inline">\(U\)</span>: every point
 </div>
 <div class="callout-body-container callout-body">
 <p>Two norms <span class="math inline">\(\|\cdot\|\)</span> and <span class="math inline">\(\|\cdot\|'\)</span> on <span class="math inline">\(V\)</span> give the same topology exactly when they agree up to a constant factor: there is a <span class="math inline">\(c \geq 1\)</span> with <span class="math display">\[\frac1c \|v\|' \leq \|v\| \leq c \|v\|' \qquad \text{for every } v \in V.\]</span> Such norms are called <em>equivalent</em>.</p>
+<div class="proof-box callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-12-contents" aria-controls="callout-12" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Proof
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-12" class="callout-12-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><em>If the norms are equivalent, they give the same topology.</em> The two norms give the same topology if every set that is open for one norm is also open for the other, and vice versa. Suppose <span class="math inline">\(\frac1c \|v\|' \leq \|v\| \leq c \|v\|'\)</span> for all <span class="math inline">\(v\)</span>. If <span class="math inline">\(\|y - x\|' &lt; r/c\)</span>, then <span class="math inline">\(\|y - x\| \leq c \|y - x\|' &lt; r\)</span>, so every ball <span class="math inline">\(B_r(x)\)</span> for <span class="math inline">\(\|\cdot\|\)</span> contains the ball <span class="math inline">\(B'_{r/c}(x)\)</span> for <span class="math inline">\(\|\cdot\|'\)</span>.</p>
+<p>Now let <span class="math inline">\(U\)</span> be open for <span class="math inline">\(\|\cdot\|\)</span>, and let <span class="math inline">\(x \in U\)</span>. Since <span class="math inline">\(U\)</span> is open for <span class="math inline">\(\|\cdot\|\)</span>, there is <span class="math inline">\(r &gt; 0\)</span> with <span class="math inline">\(B_r(x) \subseteq U\)</span>, and so <span class="math display">\[B'_{r/c}(x) \subseteq B_r(x) \subseteq U.\]</span> Thus every point of <span class="math inline">\(U\)</span> has a ball for <span class="math inline">\(\|\cdot\|'\)</span> around it inside <span class="math inline">\(U\)</span>, that is, <span class="math inline">\(U\)</span> is open for <span class="math inline">\(\|\cdot\|'\)</span>. The reverse follows in the same way, using <span class="math inline">\(\|v\|' \leq c \|v\|\)</span>: every set that is open for <span class="math inline">\(\|\cdot\|'\)</span> is open for <span class="math inline">\(\|\cdot\|\)</span>.</p>
+<p><em>If the norms give the same topology, they are equivalent.</em> Consider the open balls <span class="math display">\[B_\varepsilon = \{v \in V : \|v\| &lt; \varepsilon\}, \qquad B'_\varepsilon = \{v \in V : \|v\|' &lt; \varepsilon\}.\]</span> Since <span class="math inline">\(B_1\)</span> is open for <span class="math inline">\(\|\cdot\|'\)</span> and contains <span class="math inline">\(0\)</span>, there is <span class="math inline">\(\varepsilon_1 &gt; 0\)</span> with <span class="math inline">\(B'_{\varepsilon_1} \subseteq B_1\)</span>. Similarly, there is <span class="math inline">\(\varepsilon_2 &gt; 0\)</span> with <span class="math inline">\(B_{\varepsilon_2} \subseteq B'_1\)</span>. Set <span class="math inline">\(\varepsilon = \min\{\varepsilon_1, \varepsilon_2\}\)</span>, so that one radius works for both inclusions: since <span class="math inline">\(\varepsilon \leq \varepsilon_1\)</span> and <span class="math inline">\(\varepsilon \leq \varepsilon_2\)</span>, we have <span class="math inline">\(B'_\varepsilon \subseteq B'_{\varepsilon_1} \subseteq B_1\)</span> and <span class="math inline">\(B_\varepsilon \subseteq B_{\varepsilon_2} \subseteq B'_1\)</span>. Then <span class="math display">\[\|v\|' &lt; \varepsilon \implies \|v\| &lt; 1, \qquad \|v\| &lt; \varepsilon \implies \|v\|' &lt; 1.\]</span></p>
+<div id="fig-l01-equiv-balls" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-l01-equiv-balls-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="themed-figure" style="max-width: 640px; margin: 0 auto;"><img src="images/l01-equiv-balls-light.svg" class="light-content figure-img" alt="Left: a small square ball for the second norm inside the round unit ball of the first. Middle: a small round ball inside the square unit ball of the second norm. Right: with the smaller radius, both small balls fit inside both unit balls."><img src="images/l01-equiv-balls-dark.svg" class="dark-content figure-img" alt="Left: a small square ball for the second norm inside the round unit ball of the first. Middle: a small round ball inside the square unit ball of the second norm. Right: with the smaller radius, both small balls fit inside both unit balls."></div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-l01-equiv-balls-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1.4: The first step of the proof, with <span class="math inline">\(\|\cdot\|\)</span> the Euclidean norm (blue, round balls) and <span class="math inline">\(\|\cdot\|' = \|\cdot\|_\infty\)</span> the supremum norm (gold, square balls). All three panels are drawn to the same scale, with the other unit ball dashed for reference. Left: <span class="math inline">\(B'_{\varepsilon_1} \subseteq B_1\)</span>. Middle: <span class="math inline">\(B_{\varepsilon_2} \subseteq B'_1\)</span>. Right: shrinking a ball keeps it inside, so with the smaller radius <span class="math inline">\(\varepsilon = \min\{\varepsilon_1, \varepsilon_2\}\)</span> both inclusions hold at once, <span class="math inline">\(B'_\varepsilon \subseteq B_1\)</span> and <span class="math inline">\(B_\varepsilon \subseteq B'_1\)</span>.
+</figcaption>
+</figure>
+</div>
+<p>Given <span class="math inline">\(v \neq 0\)</span>, consider <span class="math inline">\(w = \frac{\varepsilon}{2} \frac{v}{\|v\|}\)</span>. Then <span class="math inline">\(\|w\| = \frac\varepsilon2 &lt; \varepsilon\)</span>, hence <span class="math inline">\(\|w\|' &lt; 1\)</span>, that is, <span class="math display">\[\frac\varepsilon2 \frac{\|v\|'}{\|v\|} &lt; 1, \qquad \text{so} \qquad \|v\|' \leq \frac2\varepsilon \|v\|.\]</span></p>
+<p>This also holds for <span class="math inline">\(v = 0\)</span>. In the same way, <span class="math inline">\(\|v\| \leq \frac2\varepsilon \|v\|'\)</span> for all <span class="math inline">\(v \in V\)</span>. Set <span class="math inline">\(c = \max\{1, \frac2\varepsilon\}\)</span>, so <span class="math inline">\(c \geq 1\)</span> and <span class="math inline">\(c \geq \frac2\varepsilon\)</span>. Multiplying <span class="math inline">\(c \geq \frac2\varepsilon\)</span> by <span class="math inline">\(\|v\| \geq 0\)</span> (or by <span class="math inline">\(\|v\|' \geq 0\)</span>) and inserting it into the two inequalities gives <span class="math display">\[\|v\|' \leq \tfrac2\varepsilon \|v\| \leq c\, \|v\|, \quad \text{so} \quad \|v\|' \leq c\, \|v\|, \tag{A}\]</span> <span class="math display">\[\|v\| \leq \tfrac2\varepsilon \|v\|' \leq c\, \|v\|', \quad \text{so} \quad \|v\| \leq c\, \|v\|'. \tag{B}\]</span> Since <span class="math inline">\(c &gt; 0\)</span>, dividing (A) by <span class="math inline">\(c\)</span> gives <span class="math display">\[\tfrac1c\, \|v\|' \leq \|v\|. \tag{A$'$}\]</span> Putting (A<span class="math inline">\('\)</span>) and (B) together, <span class="math display">\[\frac1c \|v\|' \leq \|v\| \leq c\, \|v\|'. \qquad \square\]</span></p>
+</div>
+</div>
+</div>
 </div>
 </div>
 <div id="r-1-10" class="example-box callout callout-style-default callout-caution no-icon callout-titled">
@@ -1839,6 +1895,24 @@ Figure&nbsp;1.3: An open set <span class="math inline">\(U\)</span>: every point
 </div>
 <div class="callout-body-container callout-body">
 <p>For every <span class="math inline">\(d \geq 1\)</span>, all norms on <span class="math inline">\(\mathbb R^d\)</span> are equivalent to each other.</p>
+<div class="proof-box callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-15-contents" aria-controls="callout-15" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Proof
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-15" class="callout-15-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Since equivalence of norms is transitive, it suffices to show that any norm <span class="math inline">\(\|\cdot\|'\)</span> on <span class="math inline">\(\mathbb R^d\)</span> is equivalent to <span class="math inline">\(\|\cdot\|_2\)</span>. Let <span class="math inline">\(e_1, \ldots, e_d\)</span> be the standard basis and <span class="math inline">\(M = \max\{\|e_1\|', \ldots, \|e_d\|'\}\)</span>.</p>
+<p><em>Upper bound.</em> For <span class="math inline">\(v = \sum_{j=1}^d v_j e_j\)</span>, <span class="math display">\[\|v\|' \leq \sum_{j=1}^d |v_j|\, \|e_j\|' \leq M \|v\|_1 \leq M \sqrt d\, \|v\|_2,\]</span> where <span class="math inline">\(\|v\|_1 = \sum_j |v_j| \cdot 1 \leq \sqrt d\, \|v\|_2\)</span> by the Cauchy–Schwarz inequality in <span class="math inline">\(\mathbb R^d\)</span>.</p>
+<p><em>Lower bound.</em> The unit sphere <span class="math inline">\(S_2 = \{v \in \mathbb R^d : \|v\|_2 = 1\}\)</span> is closed and bounded, hence compact by the Heine–Borel theorem (see <a href="#r-1-24">Theorem 1.24</a>). The map <span class="math inline">\(\|\cdot\|' : (\mathbb R^d, \|\cdot\|_2) \to \mathbb R\)</span> is continuous, since by <a href="#r-1-4">Lemma 1.4</a> and the upper bound <span class="math display">\[\bigl|\|v\|' - \|w\|'\bigr| \leq \|v - w\|' \leq M \sqrt d\, \|v - w\|_2.\]</span> Hence it attains its infimum on <span class="math inline">\(S_2\)</span>: there is <span class="math inline">\(v_0 \in S_2\)</span> with <span class="math display">\[m := \inf_{v \in S_2} \|v\|' = \|v_0\|' &gt; 0,\]</span> where <span class="math inline">\(m &gt; 0\)</span> since <span class="math inline">\(v_0 \neq 0\)</span>. For <span class="math inline">\(v \neq 0\)</span>, we have <span class="math inline">\(v / \|v\|_2 \in S_2\)</span>, and so <span class="math display">\[\frac{\|v\|'}{\|v\|_2} = \Bigl\|\frac{v}{\|v\|_2}\Bigr\|' \geq m.\]</span> Thus <span class="math inline">\(\|v\|_2 \leq \frac1m \|v\|'\)</span>, also for <span class="math inline">\(v = 0\)</span>. So <span class="math inline">\(c = \max\{1, M\sqrt d, \frac1m\}\)</span> works. <span class="math inline">\(\square\)</span></p>
+</div>
+</div>
+</div>
 </div>
 </div>
 <p>The same holds on <span class="math inline">\(\mathbb C^d\)</span>, since <span class="math inline">\(\mathbb C^d \cong \mathbb R^{2d}\)</span> as real vector spaces, via <span class="math display">\[(z_1, \ldots, z_d) \mapsto (\operatorname{Re} z_1, \operatorname{Im} z_1, \ldots, \operatorname{Re} z_d, \operatorname{Im} z_d).\]</span> A norm on <span class="math inline">\(\mathbb C^d\)</span> is in particular a norm on this real vector space, because homogeneity <span class="math inline">\(\|\lambda v\| = |\lambda|\, \|v\|\)</span> for all complex <span class="math inline">\(\lambda\)</span> includes all real <span class="math inline">\(\lambda\)</span>. So any two norms on <span class="math inline">\(\mathbb C^d\)</span> are norms on <span class="math inline">\(\mathbb R^{2d}\)</span>, and hence equivalent by Proposition 1.11.</p>
@@ -1855,7 +1929,7 @@ Figure&nbsp;1.3: An open set <span class="math inline">\(U\)</span>: every point
 <div class="callout-body-container callout-body">
 <p>Let <span class="math inline">\(V\)</span> be a finite-dimensional vector space over <span class="math inline">\(\mathbb R\)</span> with <span class="math inline">\(\dim V = n\)</span>. Then <span class="math inline">\(V \cong \mathbb R^n\)</span>.</p>
 <div class="proof-box callout callout-style-default callout-note no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-14-contents" aria-controls="callout-14" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-17-contents" aria-controls="callout-17" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
@@ -1864,7 +1938,7 @@ Figure&nbsp;1.3: An open set <span class="math inline">\(U\)</span>: every point
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-14" class="callout-14-contents callout-collapse collapse">
+<div id="callout-17" class="callout-17-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>Since <span class="math inline">\(\dim V = n\)</span>, there exists a basis <span class="math inline">\(\{e_1, \ldots, e_n\}\)</span> of <span class="math inline">\(V\)</span>. Define <span class="math display">\[T : \mathbb R^n \to V, \qquad T(\alpha_1, \ldots, \alpha_n) = \sum_{k=1}^n \alpha_k e_k.\]</span></p>
 <p><strong>Linearity.</strong> For <span class="math inline">\(x = (\alpha_1, \ldots, \alpha_n)\)</span>, <span class="math inline">\(y = (\beta_1, \ldots, \beta_n) \in \mathbb R^n\)</span> and <span class="math inline">\(\lambda \in \mathbb R\)</span>, <span class="math display">\[T(x + \lambda y) = \sum_{k=1}^n (\alpha_k + \lambda \beta_k) e_k = T(x) + \lambda T(y).\]</span></p>
@@ -1919,7 +1993,7 @@ Figure&nbsp;1.3: An open set <span class="math inline">\(U\)</span>: every point
 <p>A topological space <span class="math inline">\((X, \mathcal O)\)</span> is <em>Hausdorff</em> if for all <span class="math inline">\(x \neq y\)</span> in <span class="math inline">\(X\)</span> there exist open sets <span class="math inline">\(U_x, U_y \in \mathcal O\)</span> with <span class="math inline">\(x \in U_x\)</span>, <span class="math inline">\(y \in U_y\)</span> and <span class="math inline">\(U_x \cap U_y = \emptyset\)</span>.</p>
 </div>
 </div>
-<p>In other words, any two distinct points can be separated by neighbourhoods that do not intersect (<a href="#fig-l01-hausdorff" class="quarto-xref">Figure&nbsp;<span>1.4</span></a>). The standard topology on <span class="math inline">\(\mathbb R\)</span> is Hausdorff.</p>
+<p>In other words, any two distinct points can be separated by neighbourhoods that do not intersect (<a href="#fig-l01-hausdorff" class="quarto-xref">Figure&nbsp;<span>1.5</span></a>). The standard topology on <span class="math inline">\(\mathbb R\)</span> is Hausdorff.</p>
 <div id="r-1-16" class="example-box callout callout-style-default callout-caution no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -1939,7 +2013,7 @@ Figure&nbsp;1.3: An open set <span class="math inline">\(U\)</span>: every point
 <div class="themed-figure" style="max-width: 560px; margin: 0 auto;"><img src="images/l01-hausdorff-light.svg" class="light-content figure-img" alt="Left: two points with disjoint neighbourhoods. Right: on the real line with the rays (a, infinity) as open sets, every open set containing x also contains the larger point y."><img src="images/l01-hausdorff-dark.svg" class="dark-content figure-img" alt="Left: two points with disjoint neighbourhoods. Right: on the real line with the rays (a, infinity) as open sets, every open set containing x also contains the larger point y."></div>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-l01-hausdorff-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;1.4: Left: in a Hausdorff space, <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span> have disjoint neighbourhoods. Right: in Example 1.16, every open set <span class="math inline">\((a, \infty)\)</span> containing <span class="math inline">\(x\)</span> also contains every <span class="math inline">\(y &gt; x\)</span>.
+Figure&nbsp;1.5: Left: in a Hausdorff space, <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span> have disjoint neighbourhoods. Right: in Example 1.16, every open set <span class="math inline">\((a, \infty)\)</span> containing <span class="math inline">\(x\)</span> also contains every <span class="math inline">\(y &gt; x\)</span>.
 </figcaption>
 </figure>
 </div>
@@ -1982,9 +2056,28 @@ Figure&nbsp;1.4: Left: in a Hausdorff space, <span class="math inline">\(x\)</sp
 </div>
 <div class="callout-body-container callout-body">
 <p>Let <span class="math inline">\(\|\cdot\|\)</span> be a semi-norm on <span class="math inline">\(V\)</span> and <span class="math inline">\(W \subseteq V\)</span> a closed subspace. On the quotient space <span class="math inline">\(V/W = \{v + W \mid v \in V\}\)</span>, <span class="math display">\[\|v + W\|_{V/W} = \inf_{w \in W} \|v + w\|\]</span> is a norm. When <span class="math inline">\(W = V_0\)</span> is the kernel of the semi-norm (closed by Lemma 1.18), this norm is simply <span class="math inline">\(\|v + V_0\|_{V/V_0} = \|v\|\)</span>.</p>
+<div class="proof-box callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-25-contents" aria-controls="callout-25" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Proof
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-25" class="callout-25-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><em>Well-defined.</em> If <span class="math inline">\(v + W = v' + W\)</span>, then <span class="math inline">\(\{v + w : w \in W\} = \{v' + w : w \in W\}\)</span>, so both infima are taken over the same set.</p>
+<p><em>Homogeneity.</em> For <span class="math inline">\(\lambda \neq 0\)</span>, as <span class="math inline">\(w\)</span> runs through <span class="math inline">\(W\)</span>, so does <span class="math inline">\(w / \lambda\)</span>, and so <span class="math display">\[\begin{aligned} \|\lambda v + W\|_{V/W} &amp;= \inf_{w \in W} \|\lambda v + w\| = \inf_{w \in W} |\lambda|\, \|v + w/\lambda\| \\ &amp;= |\lambda|\, \|v + W\|_{V/W}. \end{aligned}\]</span> For <span class="math inline">\(\lambda = 0\)</span>, both sides are <span class="math inline">\(0\)</span>.</p>
+<p><em>Triangle inequality.</em> For <span class="math inline">\(v_1, v_2 \in V\)</span> and <span class="math inline">\(w_1, w_2 \in W\)</span>, <span class="math display">\[\begin{aligned} \|v_1 + v_2 + W\|_{V/W} &amp;\leq \|(v_1 + w_1) + (v_2 + w_2)\| \\ &amp;\leq \|v_1 + w_1\| + \|v_2 + w_2\|, \end{aligned}\]</span> and taking the infimum over <span class="math inline">\(w_1\)</span> and <span class="math inline">\(w_2\)</span> gives <span class="math inline">\(\|v_1 + v_2 + W\|_{V/W} \leq \|v_1 + W\|_{V/W} + \|v_2 + W\|_{V/W}\)</span>.</p>
+<p><em>Strict positivity.</em> Left as an exercise. <span class="math inline">\(\square\)</span></p>
 </div>
 </div>
-<p>The quotient norm finds the smallest norm among all representatives of the coset <span class="math inline">\(v + W\)</span>. Geometrically, it is the size of the smallest ball around <span class="math inline">\(0\)</span> that touches the coset (<a href="#fig-viz-quotient" class="quarto-xref">Figure&nbsp;<span>1.5</span></a>). For <span class="math inline">\(W = V_0\)</span>, every representative has the same semi-norm, since <span class="math inline">\(\|v\| - \|w\| \leq \|v + w\| \leq \|v\| + \|w\|\)</span> with <span class="math inline">\(\|w\| = 0\)</span>.</p>
+</div>
+</div>
+</div>
+<p>The quotient norm finds the smallest norm among all representatives of the coset <span class="math inline">\(v + W\)</span>. Geometrically, it is the size of the smallest ball around <span class="math inline">\(0\)</span> that touches the coset (<a href="#fig-viz-quotient" class="quarto-xref">Figure&nbsp;<span>1.6</span></a>). For <span class="math inline">\(W = V_0\)</span>, every representative has the same semi-norm, since <span class="math inline">\(\|v\| - \|w\| \leq \|v + w\| \leq \|v\| + \|w\|\)</span> with <span class="math inline">\(\|w\| = 0\)</span>.</p>
 <div id="fig-viz-quotient" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-viz-quotient-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -2129,7 +2222,7 @@ Figure&nbsp;1.4: Left: in a Hausdorff space, <span class="math inline">\(x\)</sp
 </script>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-viz-quotient-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;1.5: The quotient norm in <span class="math inline">\(V = \mathbb R^2\)</span>. Left: a subspace <span class="math inline">\(W\)</span> and the coset <span class="math inline">\(v + W\)</span>; the shaded ball is the smallest one around <span class="math inline">\(0\)</span> that touches the coset, at <span class="math inline">\(v + w^*\)</span>. Right: the norm along the coset, whose infimum is <span class="math inline">\(\|v + W\|\)</span>. With the semi-norm <span class="math inline">\(\|(x, y)\| = |y|\)</span>, the kernel <span class="math inline">\(V_0\)</span> is the <span class="math inline">\(x\)</span>-axis and the norm is constant along the coset.
+Figure&nbsp;1.6: The quotient norm in <span class="math inline">\(V = \mathbb R^2\)</span>. Left: a subspace <span class="math inline">\(W\)</span> and the coset <span class="math inline">\(v + W\)</span>; the shaded ball is the smallest one around <span class="math inline">\(0\)</span> that touches the coset, at <span class="math inline">\(v + w^*\)</span>. Right: the norm along the coset, whose infimum is <span class="math inline">\(\|v + W\|\)</span>. With the semi-norm <span class="math inline">\(\|(x, y)\| = |y|\)</span>, the kernel <span class="math inline">\(V_0\)</span> is the <span class="math inline">\(x\)</span>-axis and the norm is constant along the coset.
 </figcaption>
 </figure>
 </div>
@@ -2162,7 +2255,7 @@ Figure&nbsp;1.5: The quotient norm in <span class="math inline">\(V = \mathbb R^
 <div class="callout-body-container callout-body">
 <p><span class="math inline">\(L^p(X, \mathcal A, \mu)\)</span> is a vector space under pointwise addition and scalar multiplication.</p>
 <div class="proof-box callout callout-style-default callout-note no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-24-contents" aria-controls="callout-24" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-28-contents" aria-controls="callout-28" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
@@ -2171,7 +2264,7 @@ Figure&nbsp;1.5: The quotient norm in <span class="math inline">\(V = \mathbb R^
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-24" class="callout-24-contents callout-collapse collapse">
+<div id="callout-28" class="callout-28-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>The measurable functions already form a vector space, so it suffices to show that <span class="math inline">\(L^p\)</span> is closed under both operations; the vector space axioms are then inherited from the pointwise operations.</p>
 <p><em>Scalar multiplication.</em> For a scalar <span class="math inline">\(\lambda\)</span> and <span class="math inline">\(f \in L^p\)</span>, <span class="math inline">\(\int_X |\lambda f|^p \, d\mu = |\lambda|^p \int_X |f|^p \, d\mu &lt; \infty\)</span>.</p>
@@ -2222,10 +2315,28 @@ Figure&nbsp;1.5: The quotient norm in <span class="math inline">\(V = \mathbb R^
 <div class="themed-figure" style="max-width: 520px; margin: 0 auto;"><img src="images/l01-subadditive-light.svg" class="light-content figure-img" alt="The same vectors v, w and v + w measured in the 2-norm, where the diagonal is shorter than the two legs, and in the 1-norm, where they have equal length."><img src="images/l01-subadditive-dark.svg" class="dark-content figure-img" alt="The same vectors v, w and v + w measured in the 2-norm, where the diagonal is shorter than the two legs, and in the 1-norm, where they have equal length."></div>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-l01-subadditive-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;1.6: The vectors <span class="math inline">\(v = (1, 0)\)</span> and <span class="math inline">\(w = (0, 1)\)</span>. In <span class="math inline">\(\|\cdot\|_2\)</span> the diagonal is strictly shorter than the two legs; in <span class="math inline">\(\|\cdot\|_1\)</span> it has the same length, as does any staircase path between the endpoints.
+Figure&nbsp;1.7: The vectors <span class="math inline">\(v = (1, 0)\)</span> and <span class="math inline">\(w = (0, 1)\)</span>. In <span class="math inline">\(\|\cdot\|_2\)</span> the diagonal is strictly shorter than the two legs; in <span class="math inline">\(\|\cdot\|_1\)</span> it has the same length, as does any staircase path between the endpoints.
 </figcaption>
 </figure>
 </div>
+</section>
+<section id="bolzanoweierstrass" class="level2">
+<h2 class="anchored" data-anchor-id="bolzanoweierstrass">Bolzano–Weierstrass</h2>
+<p>We will use the following fact from analysis repeatedly.</p>
+<div id="r-1-24" class="theorem-box callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span><strong>Theorem 1.24</strong> (Bolzano–Weierstrass).
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Every bounded sequence in <span class="math inline">\(\mathbb R^d\)</span> has a convergent subsequence.</p>
+</div>
+</div>
+<p>Since a limit of points in a closed set stays in the set, Theorem 1.24 gives the <em>Heine–Borel theorem</em>: closed and bounded subsets of <span class="math inline">\(\mathbb R^d\)</span> are (sequentially) compact.</p>
 </section>
 <section id="references" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="references">References</h2>

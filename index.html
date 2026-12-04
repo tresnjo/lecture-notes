@@ -163,13 +163,6 @@ html { scrollbar-width: thin; scrollbar-color: rgba(128,128,128,0.45) transparen
 #quarto-sidebar:hover, #quarto-sidebar:hover .sidebar-menu-container { scrollbar-color: rgba(128,128,128,0.45) transparent; }
 #quarto-sidebar::-webkit-scrollbar-thumb, #quarto-sidebar .sidebar-menu-container::-webkit-scrollbar-thumb { background-color: transparent; }
 #quarto-sidebar:hover::-webkit-scrollbar-thumb, #quarto-sidebar:hover .sidebar-menu-container::-webkit-scrollbar-thumb { background-color: rgba(128,128,128,0.4); }
-  .resume { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 0.45rem; margin-top: 1.1rem; padding: 0.35rem 0.85rem;
-    color: var(--band-fg); text-decoration: none; border: 1px solid rgba(255,255,255,0.45); border-radius: 999px;
-    background: rgba(10,10,25,0.35); backdrop-filter: blur(3px); font-size: 0.95rem; max-width: 100%; }
-  .resume[hidden] { display: none; }
-  .resume .lab { font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.8; }
-  .resume .what { font-style: italic; overflow: hidden; text-overflow: ellipsis; }
-  .resume:hover, .resume:focus-visible { background: rgba(10,10,25,0.55); border-color: rgba(255,255,255,0.8); }
 </style>
 </head>
 <body>
@@ -178,7 +171,6 @@ html { scrollbar-width: thin; scrollbar-color: rgba(128,128,128,0.45) transparen
   <div>
     <h1>Notes</h1>
     <p>Notes from the university courses I have taken and the books I am reading</p>
-    <a class="resume" id="resume" hidden><span class="lab">Continue reading</span> <span class="what"></span> <span aria-hidden="true">→</span></a>
   </div>
   <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch between light and dark mode">
     <svg id="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>
@@ -428,17 +420,6 @@ html { scrollbar-width: thin; scrollbar-color: rgba(128,128,128,0.45) transparen
     });
     if (window.matchMedia) { var mq = window.matchMedia("(prefers-color-scheme: dark)"); if (mq.addEventListener) mq.addEventListener("change", render); }
     render();
-  })();
-</script>
-<script>
-  // "Continue reading": the last page opened in any of the books (kept by the books themselves).
-  (function () {
-    var tr; try { tr = JSON.parse(localStorage.getItem("ln-trail")) || []; } catch (e) { tr = []; }
-    var e = tr[0], a = document.getElementById("resume");
-    if (!e || !a) return;
-    a.href = e.k; a.hidden = false;
-    a.querySelector(".what").textContent = e.b + (e.t ? " · " + e.t : "");
-    a.addEventListener("click", function () { try { sessionStorage.setItem("ln-restore", JSON.stringify({ k: e.k, y: e.y || 0 })); } catch (x) {} });
   })();
 </script>
 </body>

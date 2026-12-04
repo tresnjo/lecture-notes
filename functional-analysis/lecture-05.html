@@ -81,6 +81,13 @@ ul.task-list li input[type="checkbox"] {
   }
 }</script>
 <style>html{ scroll-behavior: smooth; }</style>
+<script>
+/* MathJax: no keyboard explorer / speech on equations, so clicking or scrolling over an equation never moves the page */
+window.MathJax = Object.assign(window.MathJax || {}, {
+  options: { enableExplorer: false, enableSpeech: false, enableBraille: false, enableEnrichment: false, enableComplexity: false,
+             menuOptions: { settings: { enrich: false, speech: false, braille: false, collapsible: false } } }
+});
+</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
 <style>
@@ -1670,10 +1677,33 @@ window.Quarto = {
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Let <span class="math inline">\((V, \langle \cdot, \cdot \rangle)\)</span> be an inner product space. Then <span class="math display">\[|\langle v, w \rangle| \leq \|v\|\, \|w\|,\]</span> with equality if and only if <span class="math inline">\(v\)</span> and <span class="math inline">\(w\)</span> are linearly dependent. Moreover, <span class="math inline">\(\|v\| = \sqrt{\langle v, v \rangle}\)</span> defines a norm on <span class="math inline">\(V\)</span>.</p>
+<p>Let <span class="math inline">\(\langle \cdot, \cdot \rangle\)</span> be a semi-inner product on an <span class="math inline">\(\mathbb F\)</span>-vector space <span class="math inline">\(V\)</span>. Then <span class="math inline">\(\|v\| := \sqrt{\langle v, v \rangle}\)</span> defines a semi-norm on <span class="math inline">\(V\)</span>, and we have the <em>Cauchy–Schwarz inequality</em> <span class="math display">\[|\langle v, w \rangle| \leq \|v\|\, \|w\| \qquad \text{for all } v, w \in V.\]</span> If <span class="math inline">\(\langle \cdot, \cdot \rangle\)</span> is an inner product, then <span class="math inline">\(\|\cdot\|\)</span> is a norm, and for <span class="math inline">\(v, w \in V\)</span>, <span class="math display">\[|\langle v, w \rangle| = \|v\|\, \|w\| \iff v \text{ and } w \text{ are linearly dependent}.\]</span></p>
+<div class="proof-box callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Proof
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>For <span class="math inline">\(v, w \in V\)</span> and <span class="math inline">\(t \in \mathbb F\)</span>, <span class="math display">\[\begin{aligned} 0 &amp;\leq \langle v + tw, v + tw \rangle \\ &amp;= \langle v, v \rangle + t \langle w, v \rangle + \bar t \langle v, w \rangle + |t|^2 \langle w, w \rangle. \end{aligned} \tag{$*$}\]</span></p>
+<p><em>(a) The case <span class="math inline">\(\langle w, w \rangle = 0\)</span>.</em> We show <span class="math inline">\(\langle v, w \rangle = 0\)</span>, so the inequality holds. For a semi-inner product, <span class="math inline">\(\langle w, w \rangle = 0\)</span> does not imply <span class="math inline">\(w = 0\)</span>. So we cannot simply argue <span class="math inline">\(\langle v, w \rangle = \langle v, 0 \rangle = 0\)</span>, and have to be more careful. Assume <span class="math inline">\(\langle v, w \rangle \neq 0\)</span>, and put <span class="math inline">\(t = r \frac{\langle v, w \rangle}{|\langle v, w \rangle|}\)</span> with <span class="math inline">\(r \in \mathbb R\)</span> in <span class="math inline">\((*)\)</span>. Then <span class="math inline">\(t \langle w, v \rangle = \bar t \langle v, w \rangle = r |\langle v, w \rangle|\)</span>, and so <span class="math display">\[0 \leq \langle v, v \rangle + 2r\, |\langle v, w \rangle|,\]</span> which fails for <span class="math inline">\(r \to -\infty\)</span>. Thus <span class="math inline">\(\langle v, w \rangle = 0\)</span>.</p>
+<p><em>(b) The case <span class="math inline">\(\langle w, w \rangle \neq 0\)</span>.</em> Put <span class="math inline">\(t = -\frac{\langle v, w \rangle}{\|w\|^2}\)</span> in <span class="math inline">\((*)\)</span>. Then <span class="math inline">\(t \langle w, v \rangle = \bar t \langle v, w \rangle = -\frac{|\langle v, w \rangle|^2}{\|w\|^2}\)</span> and <span class="math inline">\(|t|^2 \|w\|^2 = \frac{|\langle v, w \rangle|^2}{\|w\|^2}\)</span>, so <span class="math display">\[0 \leq \|v\|^2 - \frac{|\langle v, w \rangle|^2}{\|w\|^2}, \qquad \text{that is,} \qquad |\langle v, w \rangle|^2 \leq \|v\|^2 \|w\|^2.\]</span></p>
+<p><em>(c) <span class="math inline">\(\|\cdot\|\)</span> is a semi-norm.</em> It is positive (and strictly positive if <span class="math inline">\(\langle \cdot, \cdot \rangle\)</span> is an inner product, in which case <span class="math inline">\(\|\cdot\|\)</span> is a norm). It is homogeneous, since <span class="math inline">\(\|\lambda v\|^2 = \langle \lambda v, \lambda v \rangle = |\lambda|^2 \|v\|^2\)</span>. For the triangle inequality, <span class="math display">\[\begin{aligned} \|v + w\|^2 &amp;= \|v\|^2 + 2 \operatorname{Re} \langle v, w \rangle + \|w\|^2 \\ &amp;\leq \|v\|^2 + 2 \|v\|\, \|w\| + \|w\|^2 = (\|v\| + \|w\|)^2, \end{aligned}\]</span> using <span class="math inline">\(\operatorname{Re} z \leq |z|\)</span> and Cauchy–Schwarz.</p>
+<p><em>(d) Equality.</em> Assume <span class="math inline">\(\langle \cdot, \cdot \rangle\)</span> is an inner product.</p>
+<ul>
+<li>If <span class="math inline">\(v = \lambda w\)</span> for some <span class="math inline">\(\lambda \in \mathbb F\)</span>, then <span class="math display">\[|\langle v, w \rangle| = |\langle \lambda w, w \rangle| = |\lambda|\, \|w\|^2 = \|v\|\, \|w\|\]</span> (similarly if <span class="math inline">\(w = \lambda v\)</span>).</li>
+<li>Conversely, assume <span class="math inline">\(|\langle v, w \rangle| = \|v\|\, \|w\|\)</span>, and assume <span class="math inline">\(v \neq 0\)</span>, <span class="math inline">\(w \neq 0\)</span> (otherwise <span class="math inline">\(v\)</span> and <span class="math inline">\(w\)</span> are trivially linearly dependent). Arguing “backwards” in the second case, we get <span class="math display">\[\Bigl\langle v - \frac{\langle v, w \rangle}{\|w\|^2} w,\ v - \frac{\langle v, w \rangle}{\|w\|^2} w \Bigr\rangle = \|v\|^2 - \frac{|\langle v, w \rangle|^2}{\|w\|^2} = 0,\]</span> that is, <span class="math inline">\(\langle u, u \rangle = 0\)</span> for <span class="math inline">\(u = v - \frac{\langle v, w \rangle}{\|w\|^2} w\)</span>. Since <span class="math inline">\(\langle \cdot, \cdot \rangle\)</span> is an inner product, <span class="math inline">\(\langle u, u \rangle = 0\)</span> if and only if <span class="math inline">\(u = 0\)</span>, and so <span class="math inline">\(v = \dfrac{\langle v, w \rangle}{\|w\|^2} \cdot w\)</span>. <span class="math inline">\(\square\)</span></li>
+</ul>
 </div>
 </div>
-<p>If <span class="math inline">\(\langle \cdot, \cdot \rangle\)</span> is only a semi-inner product, then <span class="math inline">\(\|v\| = \sqrt{\langle v, v \rangle}\)</span> is a semi-norm (<a href="./lecture-01.html#r-1-13">Definition 1.13</a>), and the Cauchy–Schwarz inequality still holds.</p>
+</div>
+</div>
+</div>
 </section>
 <section id="elementary-properties" class="level2">
 <h2 class="anchored" data-anchor-id="elementary-properties">Elementary properties</h2>
@@ -1713,7 +1743,7 @@ Figure&nbsp;5.1: The parallelogram spanned by <span class="math inline">\(v\)</s
 <div class="callout-body-container callout-body">
 <p>For fixed <span class="math inline">\(w \in V\)</span>, the map <span class="math inline">\(\varphi_w(v) = \langle v, w \rangle\)</span> is a bounded linear functional with operator norm (<a href="./lecture-04.html#r-4-1">Definition 4.1</a>) <span class="math inline">\(\|\varphi_w\| = \|w\|\)</span>.</p>
 <div class="proof-box callout callout-style-default callout-note no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
@@ -1722,7 +1752,7 @@ Figure&nbsp;5.1: The parallelogram spanned by <span class="math inline">\(v\)</s
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-7" class="callout-7-contents callout-collapse collapse">
+<div id="callout-8" class="callout-8-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p><em>Linearity</em> is linearity of <span class="math inline">\(\langle \cdot, \cdot \rangle\)</span> in the first argument.</p>
 <p><em>Boundedness, and <span class="math inline">\(\|\varphi_w\| \leq \|w\|\)</span>.</em> By Cauchy–Schwarz, <span class="math display">\[|\varphi_w(v)| = |\langle v, w \rangle| \leq \|v\|\, \|w\|,\]</span> which is the defining inequality of boundedness with constant <span class="math inline">\(C = \|w\|\)</span>.</p>
