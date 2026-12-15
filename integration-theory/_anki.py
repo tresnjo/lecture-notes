@@ -15,6 +15,21 @@ BOOKS = {
 KINDS = {"definition": "definition", "theorem": "theorem", "proposition": "proposition",
          "lemma": "lemma", "corollary": "corollary", "example": "example", "remark": "remark"}
 
+# Box ids follow the numbering, so inserting a box renumbers the ones after it and
+# would hand their Anki history to a different card. Pin moved boxes to their old
+# id here (new id -> id used for its guid).
+GUID_KEYS = {
+    "integration-theory": {
+        "r-4-5": "r-4-5:isolated-point",  # Definition 4.5, added later
+        "r-4-6": "r-4-5",
+        "r-4-7": "r-4-6",
+        "r-4-8": "r-4-7",
+        "r-4-9": "r-4-8",
+        "r-4-10": "r-4-9",
+        "r-4-11": "r-4-10",
+    },
+}
+
 def stable_id(*parts):
     return int(hashlib.sha1("::".join(parts).encode()).hexdigest()[:8], 16) + (1 << 30)
 
@@ -178,17 +193,18 @@ def main():
         common = [book, lecture, ckind, f"{slug}#{key}"]
         tags = [slug, f"lecture-{lnum:02d}", kind]
         base = {"lecture": lnum, "kind": kind, "media": sorted(media)}
+        gkey = GUID_KEYS.get(slug, {}).get(key, key)
         if kind == "example" and proof and pkind == "solution":
-            cards.append(dict(base, guid=guid_for(slug, key, "card"), proof=False, tags=tags,
+            cards.append(dict(base, guid=guid_for(slug, gkey, "card"), proof=False, tags=tags,
                               fields=[t_html + b_html, p_html] + common))
             continue
         front = t_html + ('<div class="prompt">State it.</div>' if kind not in ("example", "remark") else "")
         back = b_html + (p_html if kind == "example" and proof else "")
-        cards.append(dict(base, guid=guid_for(slug, key, "card"), proof=False, tags=tags,
+        cards.append(dict(base, guid=guid_for(slug, gkey, "card"), proof=False, tags=tags,
                           fields=[front, back] + common))
         if proof and kind not in ("example", "remark", "definition"):
             front2 = t_html.replace('<div class="title">', '<div class="title">Prove: ', 1) + b_html
-            cards.append(dict(base, guid=guid_for(slug, key, "proof"), proof=True, tags=tags + ["proof"],
+            cards.append(dict(base, guid=guid_for(slug, gkey, "proof"), proof=True, tags=tags + ["proof"],
                               fields=[front2, p_html] + common))
     for c in cards:
         sf = re.sub(r"<[^>]+>", "", c["fields"][0])

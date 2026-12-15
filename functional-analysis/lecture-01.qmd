@@ -111,62 +111,9 @@ Let $(V, \|\cdot\|)$ be a normed vector space. Then $d(x, y) := \|x - y\|$ defin
 :::
 :::
 
-What does *continuous with respect to the topology induced by $d$* really mean? We first recall what a topology is.
+The topology induced by the metric $d(v, w) = \|v - w\|$ ([Definition 0.6](lecture-00.qmd#r-0-6)) is called the *norm topology*, also called the *strong topology*.
 
-::: {#r-1-6 .callout-note .definition-box}
-
-#### **Definition 1.6** (Topological space).
-
-A *topological space* is a pair $(X, \mathcal O)$, where $\mathcal O \subseteq \mathcal P(X)$ is a *topology* on $X$, meaning
-
-1. $\emptyset, X \in \mathcal O$;
-2. $O, O' \in \mathcal O \Rightarrow O \cap O' \in \mathcal O$ (closed under finite intersections);
-3. $\{O_i\}_{i \in I} \subseteq \mathcal O \Rightarrow \bigcup_{i \in I} O_i \in \mathcal O$ (closed under arbitrary unions).
-
-The elements of $\mathcal O$ are called *open sets*.
-:::
-
-Given a metric $d$ on a set $X$, we induce a topology as follows.
-
-::: {#r-1-7 .callout-note .definition-box}
-
-#### **Definition 1.7** (Metric topology).
-
-Given a metric space $(X, d)$, the *topology induced by $d$* is
-$$\mathcal O_d = \{ U \subseteq X \mid \forall x \in U\ \exists \varepsilon > 0 : B_\varepsilon(x) \subseteq U \},$$
-where $B_\varepsilon(x) = \{ y \in X \mid d(x, y) < \varepsilon \}$ is the open ball of radius $\varepsilon$ centred at $x$.
-
-::: {.callout-note .proof-box collapse="true"}
-
-#### Proof that $\mathcal O_d$ is a topology
-
-**$\emptyset$ and $X$.** The condition is vacuous for $\emptyset$, and every ball $B_\varepsilon(x)$ lies in $X$.
-
-**Finite intersections.** Let $U, U' \in \mathcal O_d$ and $x \in U \cap U'$. There are $\varepsilon, \varepsilon' > 0$ with $B_\varepsilon(x) \subseteq U$ and $B_{\varepsilon'}(x) \subseteq U'$. With $\delta = \min(\varepsilon, \varepsilon')$ we get $B_\delta(x) \subseteq U \cap U'$, so $U \cap U' \in \mathcal O_d$.
-
-**Arbitrary unions.** Let $\{U_i\}_{i \in I} \subseteq \mathcal O_d$ and $x \in \bigcup_i U_i$. Then $x \in U_j$ for some $j$, and some ball $B_\varepsilon(x) \subseteq U_j \subseteq \bigcup_i U_i$. Hence $\bigcup_i U_i \in \mathcal O_d$. $\square$
-:::
-:::
-
-So a set is open when every one of its points has a small ball around it that stays inside the set ([@fig-l01-open-set]). A normed vector space always has an associated metric, and hence always an induced topology.
-
-::: {#fig-l01-open-set}
-```{=html}
-<div class="themed-figure" style="max-width: 380px; margin: 0 auto;"><img src="images/l01-open-set-light.svg" class="light-content figure-img" alt="An open set U with a ball of radius epsilon around a point x contained in U, and a smaller ball around a point y close to the edge."><img src="images/l01-open-set-dark.svg" class="dark-content figure-img" alt="An open set U with a ball of radius epsilon around a point x contained in U, and a smaller ball around a point y close to the edge."></div>
-```
-
-An open set $U$: every point has a ball around it inside $U$. Points near the edge, like $y$, need a smaller radius.
-:::
-
-::: {#r-1-8 .callout-note .definition-box}
-
-#### **Definition 1.8** (Continuous map).
-
-A map $f : X \to Y$ between topological spaces $(X, \mathcal O_X)$ and $(Y, \mathcal O_Y)$ is *continuous* if preimages of open sets are open:
-$$U \in \mathcal O_Y \implies f^{-1}(U) \in \mathcal O_X.$$
-:::
-
-This is the same idea as for measurable functions ([IT Definition 5.2](../integration-theory/lecture-05.html#r-5-2)) in integration theory, where preimages of measurable sets are required to be measurable. There the structure on the sets is a $\sigma$-algebra; here it is a topology instead.
+What does *continuous with respect to the topology induced by $d$* really mean? We use the notions of a topological space ([Definition 0.5](lecture-00.qmd#r-0-5)), the topology induced by a metric ([Definition 0.6](lecture-00.qmd#r-0-6)) and a continuous map ([Definition 0.7](lecture-00.qmd#r-0-7)) from the Preliminaries. A normed vector space always has an associated metric, and hence always an induced topology.
 
 In Lemma 1.4 we have $f = \|\cdot\| : V \to \mathbb R$, where $V$ carries the topology $\mathcal O_d$ induced by $d(v, w) = \|v - w\|$, and $\mathbb R$ carries the standard topology $\mathcal O_{\text{std}}$ induced by the absolute value $|\cdot|$. The second part of the lemma asserts that
 $$\forall\, U \in \mathcal O_{\text{std}}: \quad \|\cdot\|^{-1}(U) \in \mathcal O_d.$$
@@ -175,9 +122,9 @@ $$\forall\, U \in \mathcal O_{\text{std}}: \quad \|\cdot\|^{-1}(U) \in \mathcal 
 
 Different norms may in principle produce different topologies. The strictest way to compare two norms would be to demand $\|v\| = \|v\|'$ for all $v \in V$. We relax this and instead compare norms through the topologies they induce.
 
-::: {#r-1-9 .callout-important .lemma-box}
+::: {#r-1-6 .callout-important .lemma-box}
 
-#### **Lemma 1.9** (Equivalence of norms). [[1, Lem. 2.5]](#ref-1)
+#### **Lemma 1.6** (Equivalence of norms). [[1, Lem. 2.5]](#ref-1)
 
 Two norms $\|\cdot\|$ and $\|\cdot\|'$ on $V$ give the same topology exactly when they agree up to a constant factor: there is a $c \geq 1$ with
 $$\frac1c \|v\|' \leq \|v\| \leq c \|v\|' \qquad \text{for every } v \in V.$$
@@ -219,9 +166,9 @@ $$\frac1c \|v\|' \leq \|v\| \leq c\, \|v\|'. \qquad \square$$
 :::
 :::
 
-::: {#r-1-10 .callout-caution .example-box}
+::: {#r-1-7 .callout-caution .example-box}
 
-#### **Example 1.10** (Equivalent norms on $\mathbb R^d$).
+#### **Example 1.7** (Equivalent norms on $\mathbb R^d$).
 
 - $\|\cdot\|_\infty$ and $\|\cdot\|_2$, with $c = \sqrt d$: $\ \|v\|_\infty \leq \|v\|_2 \leq \sqrt d\, \|v\|_\infty$.
 - $\|\cdot\|_2$ and $\|\cdot\|_1$, with $c = \sqrt d$: $\ \|v\|_2 \leq \|v\|_1 \leq \sqrt d\, \|v\|_2$.
@@ -230,9 +177,9 @@ $$\frac1c \|v\|' \leq \|v\| \leq c\, \|v\|'. \qquad \square$$
 
 Geometrically, equivalence means that a scaled copy of each unit ball fits inside the other; in [@fig-l01-unit-balls] the square fits in the disc after shrinking by $\sqrt 2$, and the disc fits in the square as it is. Every ball for one norm therefore contains a ball for the other around the same point, so both norms have the same open sets.
 
-::: {#r-1-11 .callout-important .proposition-box}
+::: {#r-1-8 .callout-important .proposition-box}
 
-#### **Proposition 1.11** (Equivalence in finite dimensions). [[1, Prop. 2.6]](#ref-1)
+#### **Proposition 1.8** (Equivalence in finite dimensions). [[1, Prop. 2.6]](#ref-1)
 
 For every $d \geq 1$, all norms on $\mathbb R^d$ are equivalent to each other.
 
@@ -246,7 +193,7 @@ Since equivalence of norms is transitive, it suffices to show that any norm $\|\
 $$\|v\|' \leq \sum_{j=1}^d |v_j|\, \|e_j\|' \leq M \|v\|_1 \leq M \sqrt d\, \|v\|_2,$$
 where $\|v\|_1 = \sum_j |v_j| \cdot 1 \leq \sqrt d\, \|v\|_2$ by the Cauchy–Schwarz inequality in $\mathbb R^d$.
 
-*Lower bound.* The unit sphere $S_2 = \{v \in \mathbb R^d : \|v\|_2 = 1\}$ is closed and bounded, hence compact by the Heine–Borel theorem (see [Theorem 1.24](#r-1-24)). The map $\|\cdot\|' : (\mathbb R^d, \|\cdot\|_2) \to \mathbb R$ is continuous, since by [Lemma 1.4](#r-1-4) and the upper bound
+*Lower bound.* The unit sphere $S_2 = \{v \in \mathbb R^d : \|v\|_2 = 1\}$ is closed and bounded, hence compact by the Heine–Borel theorem (see [Theorem 0.11](lecture-00.qmd#r-0-11)). The map $\|\cdot\|' : (\mathbb R^d, \|\cdot\|_2) \to \mathbb R$ is continuous, since by [Lemma 1.4](#r-1-4) and the upper bound
 $$\bigl|\|v\|' - \|w\|'\bigr| \leq \|v - w\|' \leq M \sqrt d\, \|v - w\|_2.$$
 Hence it attains its infimum on $S_2$: there is $v_0 \in S_2$ with
 $$m := \inf_{v \in S_2} \|v\|' = \|v_0\|' > 0,$$
@@ -258,105 +205,55 @@ Thus $\|v\|_2 \leq \frac1m \|v\|'$, also for $v = 0$. So $c = \max\{1, M\sqrt d,
 
 The same holds on $\mathbb C^d$, since $\mathbb C^d \cong \mathbb R^{2d}$ as real vector spaces, via
 $$(z_1, \ldots, z_d) \mapsto (\operatorname{Re} z_1, \operatorname{Im} z_1, \ldots, \operatorname{Re} z_d, \operatorname{Im} z_d).$$
-A norm on $\mathbb C^d$ is in particular a norm on this real vector space, because homogeneity $\|\lambda v\| = |\lambda|\, \|v\|$ for all complex $\lambda$ includes all real $\lambda$. So any two norms on $\mathbb C^d$ are norms on $\mathbb R^{2d}$, and hence equivalent by Proposition 1.11.
+A norm on $\mathbb C^d$ is in particular a norm on this real vector space, because homogeneity $\|\lambda v\| = |\lambda|\, \|v\|$ for all complex $\lambda$ includes all real $\lambda$. So any two norms on $\mathbb C^d$ are norms on $\mathbb R^{2d}$, and hence equivalent by Proposition 1.8.
 
-Since every finite-dimensional real (complex) vector space of dimension $n$ is isomorphic to $\mathbb R^n$ ($\mathbb C^n$), see [Theorem 1.12](#r-1-12), any two norms on a finite-dimensional space induce the same topology. On infinite-dimensional spaces, different norms generally produce different topologies.
-
-::: {#r-1-12 .callout-important .theorem-box}
-
-#### **Theorem 1.12** (Finite-dimensional vector spaces are isomorphic to $\mathbb R^n$).
-
-Let $V$ be a finite-dimensional vector space over $\mathbb R$ with $\dim V = n$. Then $V \cong \mathbb R^n$.
-
-::: {.callout-note .proof-box collapse="true"}
-
-#### Proof
-
-Since $\dim V = n$, there exists a basis $\{e_1, \ldots, e_n\}$ of $V$. Define
-$$T : \mathbb R^n \to V, \qquad T(\alpha_1, \ldots, \alpha_n) = \sum_{k=1}^n \alpha_k e_k.$$
-
-**Linearity.** For $x = (\alpha_1, \ldots, \alpha_n)$, $y = (\beta_1, \ldots, \beta_n) \in \mathbb R^n$ and $\lambda \in \mathbb R$,
-$$T(x + \lambda y) = \sum_{k=1}^n (\alpha_k + \lambda \beta_k) e_k = T(x) + \lambda T(y).$$
-
-**Surjectivity.** Since $\{e_1, \ldots, e_n\}$ spans $V$, every $v \in V$ can be written $v = \sum_k \alpha_k e_k = T(\alpha_1, \ldots, \alpha_n)$.
-
-**Injectivity.** For a linear map, $T(x) = T(y) \Rightarrow x = y$ amounts to $T(x) = 0 \Rightarrow x = 0$. If $T(x) = \sum_k \alpha_k e_k = 0$, linear independence of the basis gives $\alpha_k = 0$ for all $k$, so $\ker T = \{0\}$.
-
-Hence $T$ is a bijective linear map, i.e. a linear isomorphism, and $V \cong \mathbb R^n$. $\square$
-:::
-:::
+Since every finite-dimensional real (complex) vector space of dimension $n$ is isomorphic to $\mathbb R^n$ ($\mathbb C^n$), see [Theorem 0.3](lecture-00.qmd#r-0-3), any two norms on a finite-dimensional space induce the same topology. On infinite-dimensional spaces, different norms generally produce different topologies.
 
 ## Semi-norms and the quotient norm
 
-::: {#r-1-13 .callout-note .definition-box}
+::: {#r-1-9 .callout-note .definition-box}
 
-#### **Definition 1.13** (Semi-norm). [[1, Def. 2.11]](#ref-1)
+#### **Definition 1.9** (Semi-norm). [[1, Def. 2.11]](#ref-1)
 
 A *semi-norm* (or *pseudo-norm*) on a vector space $V$ is a function $\|\cdot\| : V \to \mathbb R_{\geq 0}$ that is homogeneous and satisfies the triangle inequality, but may vanish on non-zero vectors.
 :::
 
 Unlike a norm, a semi-norm does not demand $\|v\| = 0 \Rightarrow v = 0$. Non-zero vectors can have zero semi-norm, and so two *distinct* points can have zero distance from each other.
 
-::: {#r-1-14 .callout-tip .remark-box}
+::: {#r-1-10 .callout-tip .remark-box}
 
-#### **Remark 1.14** (The topology induced by a semi-norm). [[1, §2.1.2]](#ref-1)
+#### **Remark 1.10** (The topology induced by a semi-norm). [[1, §2.1.2]](#ref-1)
 
-Defining $d(v, w) = \|v - w\|$ as in Lemma 1.4 now gives a *pseudo-metric*, which can assign distance zero to distinct points, and Definition 1.7 still turns it into a topology on $V$. This topology need not be Hausdorff (Definition 1.15 below).
-:::
-
-::: {#r-1-15 .callout-note .definition-box}
-
-#### **Definition 1.15** (Hausdorff space).
-
-A topological space $(X, \mathcal O)$ is *Hausdorff* if for all $x \neq y$ in $X$ there exist open sets $U_x, U_y \in \mathcal O$ with $x \in U_x$, $y \in U_y$ and $U_x \cap U_y = \emptyset$.
-:::
-
-In other words, any two distinct points can be separated by neighbourhoods that do not intersect ([@fig-l01-hausdorff]). The standard topology on $\mathbb R$ is Hausdorff.
-
-::: {#r-1-16 .callout-caution .example-box}
-
-#### **Example 1.16** (A non-Hausdorff space).
-
-Let $X = \mathbb R$ and
-$$\mathcal O = \{\emptyset, \mathbb R\} \cup \{(a, \infty) \mid a \in \mathbb R\}.$$
-This is a topology, but it is not Hausdorff: for $x < y$, every open set containing $x$ is of the form $(a, \infty)$ with $a < x$ (or $\mathbb R$), and so also contains $y$.
-:::
-
-::: {#fig-l01-hausdorff}
-```{=html}
-<div class="themed-figure" style="max-width: 560px; margin: 0 auto;"><img src="images/l01-hausdorff-light.svg" class="light-content figure-img" alt="Left: two points with disjoint neighbourhoods. Right: on the real line with the rays (a, infinity) as open sets, every open set containing x also contains the larger point y."><img src="images/l01-hausdorff-dark.svg" class="dark-content figure-img" alt="Left: two points with disjoint neighbourhoods. Right: on the real line with the rays (a, infinity) as open sets, every open set containing x also contains the larger point y."></div>
-```
-
-Left: in a Hausdorff space, $x$ and $y$ have disjoint neighbourhoods. Right: in Example 1.16, every open set $(a, \infty)$ containing $x$ also contains every $y > x$.
+Defining $d(v, w) = \|v - w\|$ as in Lemma 1.4 now gives a *pseudo-metric*, which can assign distance zero to distinct points, and [Definition 0.6](lecture-00.qmd#r-0-6) still turns it into a topology on $V$. This topology need not be Hausdorff ([Definition 0.8](lecture-00.qmd#r-0-8)).
 :::
 
 For a semi-norm, the induced topology is Hausdorff precisely when the semi-norm is a norm. Indeed, a vector $v \neq 0$ with $\|v\| = 0$ lies in every ball $B_\varepsilon(0)$, so $v$ and $0$ cannot be separated.
 
-::: {#r-1-17 .callout-caution .example-box}
+::: {#r-1-11 .callout-caution .example-box}
 
-#### **Example 1.17** (Promoting the $L^1$ semi-norm to a norm). [[1, Ex. 2.12]](#ref-1)
+#### **Example 1.11** (Promoting the $L^1$ semi-norm to a norm). [[1, Ex. 2.12]](#ref-1)
 
 For a measure space $(X, \mathcal B, \mu)$, let $L^1_\mu(X)$ be the space of measurable functions $f : X \to \mathbb R$ that are integrable with respect to $\mu$ (see [IT Lecture 6](../integration-theory/lecture-06.html)). Here the elements are actual functions, not equivalence classes. The integral
 $$\|f\|_1 = \int_X |f| \, d\mu$$
-is a semi-norm on this space, but in general not a norm, since $\|f\|_1 = 0$ only forces $f = 0$ $\mu$-a.e. Identifying functions that agree $\mu$-a.e., via $f \sim g \Leftrightarrow f = g$ $\mu$-a.e., turns it into a norm. This is the quotient construction of [Lemma 1.19](#r-1-19) with $W = V_0$, the functions that vanish a.e.
+is a semi-norm on this space, but in general not a norm, since $\|f\|_1 = 0$ only forces $f = 0$ $\mu$-a.e. Identifying functions that agree $\mu$-a.e., via $f \sim g \Leftrightarrow f = g$ $\mu$-a.e., turns it into a norm. This is the quotient construction of [Lemma 1.13](#r-1-13) with $W = V_0$, the functions that vanish a.e.
 :::
 
-::: {#r-1-18 .callout-important .lemma-box}
+::: {#r-1-12 .callout-important .lemma-box}
 
-#### **Lemma 1.18** (Kernel of a semi-norm). [[1, Lem. 2.14]](#ref-1)
+#### **Lemma 1.12** (Kernel of a semi-norm). [[1, Lem. 2.14]](#ref-1)
 
 For a semi-norm on $V$, the vectors of zero semi-norm, $V_0 = \{v \in V \mid \|v\| = 0\}$, form a linear subspace, and this subspace is closed in the topology the semi-norm induces.
 :::
 
 $V_0$ is a linear subspace (as is easily verified), and it is closed since it is the preimage of the closed set $\{0\}$^[Closed in the standard topology $\mathcal O_{\text{std}}$ on $\mathbb R$, which we assume unless otherwise stated: its complement $(-\infty, 0) \cup (0, \infty)$ is open. This depends on the topology; in the discrete topology, where every subset is open, every set is also closed.] under the continuous map $v \mapsto \|v\|$ (see Lemma 1.4).
 
-::: {#r-1-19 .callout-important .lemma-box}
+::: {#r-1-13 .callout-important .lemma-box}
 
-#### **Lemma 1.19** (Quotient norm). [[1, Lem. 2.15]](#ref-1)
+#### **Lemma 1.13** (Quotient norm). [[1, Lem. 2.15]](#ref-1)
 
 Let $\|\cdot\|$ be a semi-norm on $V$ and $W \subseteq V$ a closed subspace. On the quotient space $V/W = \{v + W \mid v \in V\}$,
 $$\|v + W\|_{V/W} = \inf_{w \in W} \|v + w\|$$
-is a norm. When $W = V_0$ is the kernel of the semi-norm (closed by Lemma 1.18), this norm is simply $\|v + V_0\|_{V/V_0} = \|v\|$.
+is a norm. When $W = V_0$ is the kernel of the semi-norm (closed by Lemma 1.12), this norm is simply $\|v + V_0\|_{V/V_0} = \|v\|$.
 
 ::: {.callout-note .proof-box collapse="true"}
 
@@ -526,20 +423,20 @@ The quotient norm in $V = \mathbb R^2$. Left: a subspace $W$ and the coset $v + 
 
 ## $L^p$ spaces
 
-The construction of [Example 1.17](#r-1-17) works for every exponent $p \in [1, \infty)$.
+The construction of [Example 1.11](#r-1-11) works for every exponent $p \in [1, \infty)$.
 
-::: {#r-1-20 .callout-note .definition-box}
+::: {#r-1-14 .callout-note .definition-box}
 
-#### **Definition 1.20** ($L^p$ space). [[2, Def. 9.1.1]](#ref-2)
+#### **Definition 1.14** ($L^p$ space). [[2, Def. 9.1.1]](#ref-2)
 
 Let $(X, \mathcal A, \mu)$ be a measure space and $p \in [1, \infty)$. The space $L^p(X, \mathcal A, \mu)$ is
 $$L^p(X, \mathcal A, \mu) = \Bigl\{[f] : f \text{ is } \mathcal A\text{-measurable and } \int_X |f|^p \, d\mu < \infty\Bigr\},$$
 where $[f]$ is the equivalence class of $f$ under equality $\mu$-almost everywhere. It is normed by $\|[f]\|_p = \bigl(\int_X |f|^p \, d\mu\bigr)^{1/p}$.
 :::
 
-::: {#r-1-21 .callout-important .proposition-box}
+::: {#r-1-15 .callout-important .proposition-box}
 
-#### **Proposition 1.21** ($L^p$ is a vector space).
+#### **Proposition 1.15** ($L^p$ is a vector space).
 
 $L^p(X, \mathcal A, \mu)$ is a vector space under pointwise addition and scalar multiplication.
 
@@ -563,20 +460,29 @@ It is customary to call the elements of $L^p$ functions, although they are equiv
 $$\mathbb Q = \bigl(\mathbb Z \times (\mathbb Z \setminus \{0\})\bigr)/\sim,$$
 and we write $\tfrac12$ for the class $[(1, 2)] = [(2, 4)] = \cdots$ without thinking of it as a set of pairs.[^reals] In the same way, we write $f$ for $[f]$ and think of it as a function, keeping in mind that it is only determined up to a null set: $f(x)$ at a single point has no meaning, while $\int_X f \, d\mu$ does.
 
+::: {#r-1-16 .callout-caution .example-box}
+
+#### **Example 1.16** ($\ell^p$ spaces).
+
+Take $X = \mathbb N$, $\mathcal A = \mathcal P(\mathbb N)$ and the counting measure $\mu(A) = \#A$. Then $\int_{\mathbb N} |f|^p \, d\mu = \sum_n |f(n)|^p$, and the only null set is $\emptyset$, so every equivalence class contains a single function, that is, a sequence $x = (x_n)_{n \geq 1}$. For $p \in [1, \infty)$,
+$$\ell^p := L^p(\mathbb N, \mathcal P(\mathbb N), \mu) = \Bigl\{x : \sum_{n=1}^\infty |x_n|^p < \infty\Bigr\}, \qquad \|x\|_p = \Bigl(\sum_{n=1}^\infty |x_n|^p\Bigr)^{1/p}.$$
+Likewise, $\ell^\infty := L^\infty_\mu(\mathbb N)$ ([Example 2.8](lecture-02.qmd#r-2-8)) is the space of bounded sequences with $\|x\|_\infty = \sup_n |x_n|$, and $c_0 := \{x \in \ell^\infty : x_n \to 0\}$ is the subspace of sequences converging to $0$, with the same norm.
+:::
+
 ## Strict sub-additivity
 
-::: {#r-1-22 .callout-note .definition-box}
+::: {#r-1-17 .callout-note .definition-box}
 
-#### **Definition 1.22** (Strictly sub-additive norm). [[1, Def. 2.17]](#ref-1)
+#### **Definition 1.17** (Strictly sub-additive norm). [[1, Def. 2.17]](#ref-1)
 
 A norm on $V$ is *strictly sub-additive* if equality in the triangle inequality only occurs for vectors pointing in the same direction:
 $$\|v + w\| < \|v\| + \|w\|$$
 for all $v, w \in V$, except when $v$ and $w$ are both non-negative real multiples of $v + w$.
 :::
 
-::: {#r-1-23 .callout-caution .example-box}
+::: {#r-1-18 .callout-caution .example-box}
 
-#### **Example 1.23** (Strictly sub-additive norms on $\mathbb R^n$).
+#### **Example 1.18** (Strictly sub-additive norms on $\mathbb R^n$).
 
 **Strictly sub-additive:** $(\mathbb R^n, \|\cdot\|_p)$ for $1 < p < \infty$, since Minkowski's inequality is strict unless the vectors are proportional.
 
@@ -596,19 +502,6 @@ The vectors $v = (1, 0)$ and $w = (0, 1)$. In $\|\cdot\|_2$ the diagonal is stri
 
 
 [^reals]: The real numbers are built from $\mathbb Q$ by the same kind of construction: $\mathbb R$ is the *completion* of $\mathbb Q$, which fills in the missing limit points. One takes all Cauchy sequences in $\mathbb Q$ and identifies $(x_n) \sim (y_n)$ when $|x_n - y_n| \to 0$, so that, for example, all rational sequences converging to $\sqrt 2$ become a single number. The same construction, with equivalence classes of Cauchy sequences in a normed space $V$, gives the Banach space of [Theorem 2.15](lecture-02.qmd#r-2-15) (existence of a completion). The full construction is carefully outlined in [[3]](#ref-3).
-
-## Bolzano–Weierstrass
-
-We will use the following fact from analysis repeatedly.
-
-::: {#r-1-24 .callout-important .theorem-box}
-
-#### **Theorem 1.24** (Bolzano–Weierstrass).
-
-Every bounded sequence in $\mathbb R^d$ has a convergent subsequence.
-:::
-
-Since a limit of points in a closed set stays in the set, Theorem 1.24 gives the *Heine–Borel theorem*: closed and bounded subsets of $\mathbb R^d$ are (sequentially) compact.
 
 ## References {.unnumbered}
 

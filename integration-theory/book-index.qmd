@@ -35,7 +35,7 @@ Every named definition, result and side topic, and the terms defined inside defi
 ## C
 
 - Cantor measure minus Lebesgue — [Example 10.11](lecture-10.qmd#r-10-11)
-- Cantor Ternary Function — [Theorem 4.6](lecture-04.qmd#r-4-6)
+- Cantor Ternary Function — [Theorem 4.7](lecture-04.qmd#r-4-7)
 - Carathéodory's Theorem — [Theorem 2.14](lecture-02.qmd#r-2-14)
 - CDF of a Borel Measure — [Proposition 4.3](lecture-04.qmd#r-4-3)
 - Chebyshev's inequality — [Theorem 7.6](lecture-07.qmd#r-7-6)
@@ -69,7 +69,7 @@ Every named definition, result and side topic, and the terms defined inside defi
 - $f$ is of bounded variation iff — [Theorem 15.2](lecture-15.qmd#r-15-2)
 - Fatou's lemma — [Theorem 6.9](lecture-06.qmd#r-6-9)
 - Finite measure space — [Definition 2.5](lecture-02.qmd#r-2-5)
-- First Borel–Cantelli Lemma — [Lemma 4.10](lecture-04.qmd#r-4-10)
+- First Borel–Cantelli Lemma — [Lemma 4.11](lecture-04.qmd#r-4-11)
 - Four properties which hold for the integral of nonnegative simple functions — [Proposition 6.3](lecture-06.qmd#r-6-3)
 - The FTC fails for the Cantor function — [Example 15.6](lecture-15.qmd#r-15-6)
 - Fubini's theorem for sets — [Theorem 8.5](lecture-08.qmd#r-8-5)
@@ -93,9 +93,10 @@ Every named definition, result and side topic, and the terms defined inside defi
 - Infinite — [Definition 9.6](lecture-09.qmd#r-9-6)
 - Infinite collection of independent random variables — [Definition 9.6](lecture-09.qmd#r-9-6)
 - The infinite monkey theorem — [Side topic](lecture-09.qmd#side-the-infinite-monkey-theorem)
-- Infinitely often — [Definition 4.9](lecture-04.qmd#r-4-9)
+- Infinitely often — [Definition 4.10](lecture-04.qmd#r-4-10)
 - The integral for nonnegative measurable functions — [Definition 6.4](lecture-06.qmd#r-6-4)
 - Integral of nonnegative simple function over specified region — [Definition 6.2](lecture-06.qmd#r-6-2)
+- Isolated point — [Definition 4.5](lecture-04.qmd#r-4-5)
 
 ## J
 
@@ -119,7 +120,7 @@ Every named definition, result and side topic, and the terms defined inside defi
 - The Lebesgue outer measure returns length for intervals — [Theorem 2.12](lecture-02.qmd#r-2-12)
 - Lebesgue points — [Theorem 14.2](lecture-14.qmd#r-14-2)
 - Lebesgue Points and Nicely Shrinking Sets — [Corollary 14.4](lecture-14.qmd#r-14-4)
-- $\limsup$ and $\liminf$ of Sets — [Definition 4.9](lecture-04.qmd#r-4-9)
+- $\limsup$ and $\liminf$ of Sets — [Definition 4.10](lecture-04.qmd#r-4-10)
 - Linearity of Lebesgue integral for nonnegative measurable functions — [Corollary 6.6](lecture-06.qmd#r-6-6)
 - Locally integrable — [Definition 13.1](lecture-13.qmd#r-13-1)
 
@@ -153,9 +154,9 @@ Every named definition, result and side topic, and the terms defined inside defi
 - A positive and negative set — [Definition 10.3](lecture-10.qmd#r-10-3)
 - Premeasure — [Definition 4.1](lecture-04.qmd#r-4-1)
 - Probability space — [Definition 9.1](lecture-09.qmd#r-9-1)
-- Properties of the Cantor set — [Proposition 4.5](lecture-04.qmd#r-4-5)
-- Properties of the Cantor Ternary Function — [Corollary 4.7](lecture-04.qmd#r-4-7)
-- Properties of the Cantor ternary measure — [Theorem 4.8](lecture-04.qmd#r-4-8)
+- Properties of the Cantor set — [Proposition 4.6](lecture-04.qmd#r-4-6)
+- Properties of the Cantor Ternary Function — [Corollary 4.8](lecture-04.qmd#r-4-8)
+- Properties of the Cantor ternary measure — [Theorem 4.9](lecture-04.qmd#r-4-9)
 
 ## R
 

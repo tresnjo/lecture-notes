@@ -127,11 +127,20 @@ The Cantor set is constructed by splitting the $[0,1]$ interval in three interva
 Interactive: the first steps of the Cantor set construction.
 :::
 
-::: {#r-4-5 .callout-important .proposition-box}
+::: {#r-4-5 .callout-note .definition-box}
 
-#### **Proposition 4.5** (Properties of the Cantor set).
+#### **Definition 4.5** (Isolated point).
 
-The Cantor set is a nonempty compact set with Lebesgue measure of 0 and has no isolated points. It is also the set of points in $[0,1]$ whose ternary expansion only contains 0's and 2's.
+Let $(X, d)$ be a metric space and $A \subseteq X$. A point $x \in A$ is an *isolated point* of $A$ if there is $\varepsilon > 0$ such that
+$$B(x, \varepsilon) \cap A = \{x\},$$
+that is, no other point of $A$ lies within distance $\varepsilon$ of $x$. In $\mathbb R$, $B(x, \varepsilon) = (x - \varepsilon, x + \varepsilon)$.
+:::
+
+::: {#r-4-6 .callout-important .proposition-box}
+
+#### **Proposition 4.6** (Properties of the Cantor set).
+
+The Cantor set is a nonempty compact set with Lebesgue measure of 0 and has no isolated points ([Definition 4.5](#r-4-5)). It is also the set of points in $[0,1]$ whose ternary expansion only contains 0's and 2's.
 
 ::: {.callout-note .proof-box collapse="true"}
 
@@ -144,7 +153,7 @@ We now want to define the Cantor ternary function, or Devil's staircase. The ide
 :::
 :::
 
-Any closed set in R without isolated points is uncountable, and thus the Cantor set is uncountable by [Proposition 4.5](lecture-04.qmd#r-4-5).
+Any closed set in R without isolated points ([Definition 4.5](#r-4-5)) is uncountable, and thus the Cantor set is uncountable by [Proposition 4.6](lecture-04.qmd#r-4-6).
 
 ::: {#fig-viz-devilsstaircase-1}
 ```{=html}
@@ -276,16 +285,16 @@ Interactive: the approximations to the Cantor function (devil’s staircase).
 
 ### The Cantor function
 
-::: {#r-4-6 .callout-important .theorem-box}
+::: {#r-4-7 .callout-important .theorem-box}
 
-#### **Theorem 4.6** (Cantor Ternary Function).
+#### **Theorem 4.7** (Cantor Ternary Function).
 
 The sequence $(f_n)$ converges uniformly to a (necessarily continuous) limit function $F_C$, which we call the **Cantor ternary function**.
 :::
 
-::: {#r-4-7 .callout-important .corollary-box}
+::: {#r-4-8 .callout-important .corollary-box}
 
-#### **Corollary 4.7** (Properties of the Cantor Ternary Function).
+#### **Corollary 4.8** (Properties of the Cantor Ternary Function).
 
 **(a)** $F_C$ is a weakly increasing function on $[0,1]$ with $F_C(0) = 0$ and $F_C(1) = 1$
 **(b)** $F_C$ is continuous.
@@ -295,7 +304,7 @@ The sequence $(f_n)$ converges uniformly to a (necessarily continuous) limit fun
 
 #### Proof
 
-Since each $f_n$ is 0 at 0 and 1 and weakly increasing, the same is true for the limit $F_C$. It is continuous by [Theorem 4.6](lecture-04.qmd#r-4-6). Take $x\notin \mathfrak C$, then there is an $n$ such that $x \notin \mathfrak C_n$ since $\mathfrak C = \bigcap_n \mathfrak C_n$, in which case $f_n$ is constant in an interval around $x$ (since it corresponds to a point that was removed in the construction of the Cantor set, and those intervals where assigned to be constant). Since $f_n$ is constant on that interval, it follows that $f_m$ is also constant on that interval for all $m\geq n$, and this is it certainly true for $F_c$ and hence $F_C'(x) = 0$. Since $x \notin \mathfrak C$ implies $F'_c(x) = 0$ we have that $m\{x\in[0,1]:F'_c(x) \neq 0\}=m(\mathfrak C) = 0$ since $\mathfrak C$ has Lebesgue measure 0, but this is just the definition of the property  $F'_c(x) = 0$ being true Lebesgue-a.e., thus (c) follows. 
+Since each $f_n$ is 0 at 0 and 1 and weakly increasing, the same is true for the limit $F_C$. It is continuous by [Theorem 4.7](lecture-04.qmd#r-4-7). Take $x\notin \mathfrak C$, then there is an $n$ such that $x \notin \mathfrak C_n$ since $\mathfrak C = \bigcap_n \mathfrak C_n$, in which case $f_n$ is constant in an interval around $x$ (since it corresponds to a point that was removed in the construction of the Cantor set, and those intervals where assigned to be constant). Since $f_n$ is constant on that interval, it follows that $f_m$ is also constant on that interval for all $m\geq n$, and this is it certainly true for $F_c$ and hence $F_C'(x) = 0$. Since $x \notin \mathfrak C$ implies $F'_c(x) = 0$ we have that $m\{x\in[0,1]:F'_c(x) \neq 0\}=m(\mathfrak C) = 0$ since $\mathfrak C$ has Lebesgue measure 0, but this is just the definition of the property  $F'_c(x) = 0$ being true Lebesgue-a.e., thus (c) follows. 
 
 We may now define the Cantor Ternary measure denoted by $\mu_C$ as follows $$\mu_C([0,x])\equiv F_c(x)$$using [Proposition 4.4](lecture-04.qmd#r-4-4) since $F_C$ is continuous, weakly increasing and non-negative. $\square$
 :::
@@ -303,9 +312,9 @@ We may now define the Cantor Ternary measure denoted by $\mu_C$ as follows $$\mu
 
 ### The Cantor measure
 
-::: {#r-4-8 .callout-important .theorem-box}
+::: {#r-4-9 .callout-important .theorem-box}
 
-#### **Theorem 4.8** (Properties of the Cantor ternary measure).
+#### **Theorem 4.9** (Properties of the Cantor ternary measure).
 
 $\mu_C$ is a continuous measure and where $\mu_C(\mathfrak C) = 1, \mu_C(\mathfrak C^c) = 0$.
 :::
@@ -317,9 +326,9 @@ The fact that it is continuous follows from the fact that $F_c$ is continuous (b
 ## The Borel–Cantelli lemma
 This lemma is useful, especially in probability theory.
 
-::: {#r-4-9 .callout-note .definition-box}
+::: {#r-4-10 .callout-note .definition-box}
 
-#### **Definition 4.9** ($\limsup$ and $\liminf$ of Sets).
+#### **Definition 4.10** ($\limsup$ and $\liminf$ of Sets).
 
 If $E_1, E_2, \ldots$ is a sequence of measurable sets in a measure space, we let:
 
@@ -339,9 +348,9 @@ also written $(E_n \text{ i.o.})$ — **infinitely often** — since $x \in \lim
 
 Let $T_n \equiv \bigcup_{k=n}^\infty E_k$, then if $x\in \lim \sup E_i$, it must follow that $x\in T_n$ for all $n$. This in turn implies that $x$ appears in some $E_k$ with $k\geq 1$. some $E_k$ with $k\geq 2$ etc... In other words, $x$ could be in every odd one, or it could be in $1_1, E_{10}, E_{100}$ etc..., that is still infinitely often. It is thus all the points $x$ that appear in infinitely many of the $E_n$'s. 
 
-::: {#r-4-10 .callout-important .lemma-box}
+::: {#r-4-11 .callout-important .lemma-box}
 
-#### **Lemma 4.10** (First Borel–Cantelli Lemma).
+#### **Lemma 4.11** (First Borel–Cantelli Lemma).
 
 Let $E_1, E_2, \ldots$ be a sequence of measurable sets in the measure space $(X, \mathcal{M}, m)$. If:
 $$\sum_i m(E_i) < \infty$$

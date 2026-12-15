@@ -1,0 +1,213 @@
+# 11  Reflexive Spaces {.unnumbered}
+
+## The bidual
+
+::: {#r-11-1 .callout-note .definition-box}
+
+#### **Definition 11.1** (Evaluation map). [[1, Ch. 7]](#ref-1)
+
+Let $X$ be a normed space and $x \in X$. We define $\hat x : X^* \to \mathbb F$ by
+$$\hat x(f) = f(x)$$
+for $f \in X^*$.
+:::
+
+The evaluation map has a functional $f \in X^*$ as its variable, with $x \in X$ fixed: $\hat x$ takes $f$ and evaluates it at the point $x$. For example, for $X = \mathbb R^2$ every $f \in X^*$ is of the form $f(v) = a v_1 + b v_2$ for some $a, b \in \mathbb R$, and for $x = (2, 3)$ we get $\hat x(f) = f(2, 3) = 2a + 3b$.
+
+::: {#r-11-2 .callout-important .theorem-box}
+
+#### **Corollary 11.2** (Embedding into the bidual). [[1, Cor. 7.9]](#ref-1)
+
+Let $X$ be a normed space. Then for each $x \in X$, we have $\hat x \in X^{**} = B(X^*, \mathbb F)$ with $\|\hat x\| = \|x\|$. Then the natural map $\iota : X \to X^{**}$ given by
+$$\iota(x) := \hat x = (f \mapsto f(x))$$
+is a linear isometry of $X$ into its bidual $X^{**}$.
+
+::: {.callout-note .proof-box collapse="true"}
+
+#### Proof
+
+For $f, g \in X^*$ and $\alpha, \beta \in \mathbb F$ we have $\hat x(\alpha f + \beta g) = \alpha f(x) + \beta g(x) = \alpha \hat x(f) + \beta \hat x(g)$, so $\hat x$ is linear. Moreover
+$$|\hat x(f)| = |f(x)| \leq \|f\| \, \|x\|,$$
+so $\hat x$ is bounded with $\|\hat x\| \leq \|x\|$. For $x \neq 0$, [Corollary 10.11](lecture-10.qmd#r-10-11) gives $f \in X^*$ with $\|f\| = 1$ and $f(x) = \|x\|$, so $\|\hat x\| \geq |\hat x(f)| = \|x\|$. Hence $\|\hat x\| = \|x\|$ (also for $x = 0$, trivially).
+
+The map $\iota$ is linear, since $\iota(\alpha x + \beta y)(f) = f(\alpha x + \beta y) = \alpha f(x) + \beta f(y) = \bigl(\alpha \iota(x) + \beta \iota(y)\bigr)(f)$ for all $f \in X^*$. By the above, $\|\iota(x)\| = \|x\|$, so $\iota$ is an isometry. $\square$
+:::
+:::
+
+## Reflexive spaces
+
+::: {#r-11-3 .callout-note .definition-box}
+
+#### **Definition 11.3** (Reflexive space). [[1, Def. 7.10]](#ref-1)
+
+A normed space $X$ is *reflexive* if the natural map $\iota : X \to X^{**}$ ([Corollary 11.2](#r-11-2)) is surjective (i.e. a bijection).^[By [Corollary 11.2](#r-11-2), $\iota$ is an isometry, and isometries are always injective ([Definition 2.16](lecture-02.qmd#r-2-16)). So surjectivity is the only extra requirement.]
+:::
+
+::: {#r-11-4 .callout-tip .remark-box}
+
+#### **Remark 11.4**.
+
+If $X$ is a reflexive normed space, then $X$ is isometrically isomorphic to $X^{**}$ (namely via the map $\iota$). However, there exist non-reflexive normed spaces $X$ such that $X \cong X^{**}$ (isometric isomorphism).
+:::
+
+::: {#r-11-5 .callout-important .proposition-box}
+
+#### **Proposition 11.5** (Reflexive spaces are complete).
+
+Every reflexive normed space is complete.
+
+::: {.callout-note .proof-box collapse="true"}
+
+#### Proof
+
+Let $X$ be a reflexive normed space. Dual spaces are always complete ([Lemma 4.8](lecture-04.qmd#r-4-8)). In particular, the bidual $X^{**}$ is complete. Since $X \cong X^{**}$, it follows that $X$ is complete. $\square$
+:::
+:::
+
+In particular, $C_c(\mathbb R)$ with $\|\cdot\|_\infty$ is not reflexive, since it is not complete ([Example 2.18](lecture-02.qmd#r-2-18)).
+
+::: {#r-11-6 .callout-caution .example-box}
+
+#### **Example 11.6** (Finite-dimensional spaces are reflexive).
+
+Every finite-dimensional normed space $X$ is reflexive. Since $X$ is also always complete, finite-dimensional normed spaces are reflexive Banach spaces.
+
+::: {.callout-note .proof-box collapse="true"}
+
+#### Proof
+
+Let $n = \dim X$ with basis $e_1, \ldots, e_n$. Every linear functional $f : X \to \mathbb F$ is bounded. Since all norms on $X$ are equivalent ([Proposition 1.8](lecture-01.qmd#r-1-8)), there is $C' > 0$ with $\sum_j |x_j| \leq C' \|x\|$ for all $x = \sum_j x_j e_j \in X$. Hence
+$$|f(x)| = \Bigl|\sum_j x_j f(e_j)\Bigr| \leq \max_j |f(e_j)| \sum_j |x_j| \leq C \|x\|, \qquad C := C' \max_j |f(e_j)|.$$ So $X^*$ consists of all linear functionals, and has the coordinate functionals $e_1^*, \ldots, e_n^*$ (with $e_i^*(e_j) = \delta_{ij}$) as a basis. Hence $\dim X^* = n$, and by the same argument $\dim X^{**} = n$.
+
+The map $\iota : X \to X^{**}$ is linear and injective ([Corollary 11.2](#r-11-2)). Since $\iota$ is injective, $\ker \iota = \{0\}$, so by rank–nullity
+$$n = \dim X = \dim \ker \iota + \dim \operatorname{im} \iota = \dim \operatorname{im} \iota.$$
+Thus $\operatorname{im} \iota$ is a subspace of $X^{**}$ of dimension $n = \dim X^{**}$, so $\operatorname{im} \iota = X^{**}$ ([Theorem 0.4](lecture-00.qmd#r-0-4)). So $\iota$ is a bijection and $X$ is reflexive. Completeness also follows from [Proposition 11.5](#r-11-5). $\square$
+:::
+:::
+
+::: {#r-11-7 .callout-caution .example-box}
+
+#### **Example 11.7** (Hilbert spaces are reflexive).
+
+Let $H$ be a Hilbert space. Then $H$ is reflexive.
+
+::: {.callout-note .proof-box collapse="true"}
+
+#### Proof
+
+Define
+$$\Phi : H \to H^*, \qquad x \mapsto \Phi_x = \langle \cdot, x \rangle.$$
+Then $\Phi$ is conjugate linear, bijective and isometric ([Corollary 6.18](lecture-06.qmd#r-6-18)). Further, $H^*$ is itself a Hilbert space with
+$$\langle \Phi_x, \Phi_y \rangle_{H^*} = \frac14 \sum_{k=0}^3 i^k \|\Phi_x + i^k \Phi_y\|^2 = \frac14 \sum_{k=0}^3 i^k \|x + (-i)^k y\|^2 = \langle y, x \rangle_H,$$
+using the polarization identity ([Example 5.13](lecture-05.qmd#r-5-13)), $\Phi_x + i^k \Phi_y = \Phi_{x + (-i)^k y}$ and $\|x + (-i)^k y\| = \|i^k x + y\|$.
+
+Applying the same to $H^*$, we get a conjugate linear, isometric bijection $\Psi : H^* \to H^{**}$. The composition $\Psi \circ \Phi : H \to H^{**}$ is a *linear*, isometric bijection. We show $\Psi \circ \Phi = \iota : H \to H^{**}$. (Then $\iota$ is bijective.)
+
+Let $x \in H$ and set $f := \Phi_x \in H^*$. Let $g \in H^*$ and pick $y \in H$ such that $g = \Phi_y$. Then
+$$\begin{aligned}
+\iota(x)(g) &= g(x) = \Phi_y(x) = \langle x, y \rangle_H, \\
+(\Psi \circ \Phi)(x)(g) &= \Psi_f(g) = \langle g, f \rangle_{H^*} = \langle \Phi_y, \Phi_x \rangle_{H^*} = \langle x, y \rangle_H.
+\end{aligned}$$
+This shows $\iota(x) = (\Psi \circ \Phi)(x)$. $\square$
+:::
+:::
+
+::: {#r-11-8 .callout-caution .example-box}
+
+#### **Example 11.8** ($c_0$ is not reflexive).
+
+Consider the sequence spaces ([Example 1.16](lecture-01.qmd#r-1-16))
+$$\begin{aligned}
+c_0 &:= \{(x_n)_n : x_n \in \mathbb C, \ \lim_{n \to \infty} x_n = 0\}, \\
+\ell^1 &:= \Bigl\{(x_n)_n : x_n \in \mathbb C, \ \sum_{n=1}^\infty |x_n| < \infty\Bigr\}, \\
+\ell^\infty &:= \{(x_n)_n : x_n \in \mathbb C, \ \sup_n |x_n| < \infty\}.
+\end{aligned}$$
+Equip $c_0$ and $\ell^\infty$ with the norm
+$$\|x\|_\infty := \sup_{n \in \mathbb N} |x_n|,$$
+and equip $\ell^1$ with the norm
+$$\|x\|_1 := \sum_{n=1}^\infty |x_n|.$$
+We have natural isometric isomorphisms $c_0^* \cong \ell^1$ and $(\ell^1)^* \cong \ell^\infty$ given by
+$$\begin{aligned}
+\varphi &: \ell^1 \to c_0^*, & \varphi(x)(y) &= \sum_{n=1}^\infty x_n y_n & &(x = (x_n)_n \in \ell^1, \ y = (y_n)_n \in c_0), \\
+\psi &: \ell^\infty \to (\ell^1)^*, & \psi(z)(x) &= \sum_{n=1}^\infty z_n x_n & &(z = (z_n)_n \in \ell^\infty, \ x = (x_n)_n \in \ell^1).
+\end{aligned}$$
+Then $\psi \circ \varphi = \iota : c_0 \to c_0^{**} \cong (\ell^1)^* \cong \ell^\infty$. (More precisely: identifying $c_0^{**}$ with $(\ell^1)^*$ via $\varphi$, and $(\ell^1)^*$ with $\ell^\infty$ via $\psi$, the map $\iota$ becomes the inclusion $c_0 \subseteq \ell^\infty$, since for $y \in c_0$ and $x \in \ell^1$ we have $\iota(y)(\varphi(x)) = \varphi(x)(y) = \sum_n x_n y_n = \psi(y)(x)$.) But $c_0 \ncong \ell^\infty$, so $\iota : c_0 \to c_0^{**}$ is *not* surjective: concretely, $(1, 1, \ldots) \in \ell^\infty$ is not in $c_0$, so it is not in the image of the inclusion.
+:::
+
+::: {#r-11-9 .callout-important .proposition-box}
+
+#### **Proposition 11.9** (Subspaces and quotients of reflexive spaces).
+
+Let $X$ be a reflexive space, and let $Y \subseteq X$ be a closed linear subspace. Then $Y$ and $X/Y$ are reflexive.
+
+::: {.callout-note .proof-box collapse="true"}
+
+#### Proof
+
+Consider the commutative diagram
+$$\begin{array}{ccc}
+X & \overset{\cong}{\underset{\iota_X}{\hookrightarrow}} & X^{**} \\
+\cup & & \uparrow \\
+Y & \underset{\iota_Y}{\hookrightarrow} & Y^{**}
+\end{array}
+\qquad\qquad
+\begin{aligned}
+&\tilde\varphi = \bigl(X^* \ni f \mapsto \varphi(f|_Y) \in \mathbb F\bigr) \\
+&\hspace{3.2em}\uparrow \\
+&\hspace{3.4em}\varphi \in Y^{**}
+\end{aligned}$$
+To show that $\iota_Y$ is surjective, let $\varphi \in Y^{**}$. Since $\iota_X$ is surjective, we obtain $x \in X$ such that $\tilde\varphi = \iota_X(x)$. Then
+$$\varphi(f|_Y) = \tilde\varphi(f) = \iota_X(x)(f) = f(x)$$
+for all $f \in X^*$. If $x \in Y$, then $\varphi = \iota_Y(x)$, since every $g \in Y^*$ is of the form $g = f|_Y$ for some $f \in X^*$ by Hahn–Banach ([Theorem 10.10](lecture-10.qmd#r-10-10)), so $\varphi(g) = f(x) = g(x) = \iota_Y(x)(g)$. Assume $x \notin Y$. By Hahn–Banach, there is $f \in X^*$ with $f|_Y = 0$ and $f(x) \neq 0$. (Why? Since $Y$ is closed and $x \notin Y$, $\delta := \inf_{y \in Y} \|x - y\| > 0$. On $Y \oplus \mathbb F x$ define $f_0(y + \lambda x) := \lambda \delta$. Then $|f_0(y + \lambda x)| = |\lambda| \delta \leq \|y + \lambda x\|$, so $f_0$ is bounded with $f_0|_Y = 0$ and $f_0(x) = \delta \neq 0$, and Hahn–Banach ([Theorem 10.10](lecture-10.qmd#r-10-10)) extends it to $f \in X^*$.) This gives a contradiction, since then $0 = \varphi(0) = \varphi(f|_Y) = f(x) \neq 0$.
+
+Quotient: homework. $\square$
+:::
+:::
+
+::: {#r-11-10 .callout-caution .example-box}
+
+#### **Example 11.10** ($\ell^\infty$ is not reflexive).
+
+$\ell^\infty$ is not reflexive, since $c_0 \subseteq \ell^\infty$ is a closed linear subspace, but $c_0$ is not reflexive ([Example 11.8](#r-11-8), [Proposition 11.9](#r-11-9)).
+:::
+
+::: {#r-11-11 .callout-caution .example-box}
+
+#### **Exercise 11.11** (The space of convergent sequences).
+
+Consider
+$$c := \{(x_n)_n : x_n \in \mathbb F, \ (x_n)_n \text{ converges}\}.$$
+
+a) Show that $c$ is not reflexive (with respect to $\|\cdot\|_\infty$).
+
+b) Show that $c$ is a quotient of $C[0, 1]$.
+
+c) Deduce that $C[0, 1]$ is not reflexive.
+
+::: {.callout-note .proof-box collapse="true"}
+
+#### Answer a)
+
+We have $c_0 \subseteq c$ ([Example 1.16](lecture-01.qmd#r-1-16)).
+
+If $c$ were reflexive, then so would be its closed subspace $c_0$ ([Proposition 11.9](#r-11-9)), contradicting [Example 11.8](#r-11-8). So $c$ is not reflexive.
+:::
+:::
+
+::: {#r-11-12 .callout-tip .remark-box}
+
+#### **Remark 11.12** (Higher duals).
+
+Let $X$ be a non-reflexive Banach space. Then $X^{**}$ is not reflexive, since $X \subseteq X^{**}$ is a closed subspace ([Proposition 11.9](#r-11-9)). Then all $X^{*(2n)}$ are non-reflexive.
+
+We will later see that a Banach space $X$ is reflexive if and only if $X^*$ is reflexive. We get a dichotomy for the higher duals $X^{*(n)}$ of a Banach space: either
+$$X^{*(2n)} \cong X, \qquad X^{*(2n+1)} \cong X^* \qquad (X \text{ reflexive}),$$
+or
+$$\begin{aligned}
+X &\subsetneq X^{**} \subsetneq X^{****} \subsetneq \cdots \subsetneq X^{*(2n)} \subsetneq \cdots, \\
+X^* &\subsetneq X^{***} \subsetneq X^{*****} \subsetneq \cdots \subsetneq X^{*(2n+1)} \subsetneq \cdots
+\end{aligned} \qquad (X \text{ not reflexive}).$$
+:::
+
+## References {.unnumbered}
+
+1. []{#ref-1}M. Einsiedler and T. Ward, *Functional Analysis, Spectral Theory, and Applications*, Graduate Texts in Mathematics 276, Springer, Cham, 2017. Chapter 7. [springer.com](https://www.springer.com/978-3-319-58539-0)

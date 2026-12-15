@@ -1,0 +1,205 @@
+---
+title: "Zorn's Lemma and the Hahn–Banach Theorem"
+---
+
+We will discuss the Hahn–Banach theorem. The Hahn–Banach theorem helps us answer whether there are sufficiently many elements in $X^*$, where $X$ denotes a normed vector space, to separate points ([Definition 3.10](lecture-03.qmd#r-3-10)). Before we state the Hahn–Banach lemma, we first state Zorn's lemma, which will be needed for our proof. A nice video explaining it is [[2]](#ref-2). For the interested, here is a nice explanation of the Hahn–Banach theorem [[3]](#ref-3).
+
+## Partial orders and Zorn's lemma
+
+::: {#r-10-1 .callout-note .definition-box}
+
+#### **Definition 10.1** (Total order). [[1, App. A.1]](#ref-1)
+
+A *total* (also called *linear*) *order* on a set $S$ is a relation $\preceq$ with
+
+1. the *reflexivity* property: $a \preceq a$ for all $a \in S$;
+2. the *transitivity* property: $a \preceq b$ and $b \preceq c$ imply $a \preceq c$ for all $a, b, c \in S$;
+3. the *anti-symmetry* property: $a \preceq b$ and $b \preceq a$ imply $a = b$ for all $a, b \in S$;
+4. for all $a, b \in S$, either $a \preceq b$ or $b \preceq a$.
+:::
+
+::: {#r-10-2 .callout-note .definition-box}
+
+#### **Definition 10.2** (Partial order). [[1, App. A.1]](#ref-1)
+
+A *partial order* is obtained by dropping (4) in the definition of a total order.
+:::
+
+Every total (linear) order is therefore also a partial order, but not vice versa. In a partial order, we can have elements which are not comparable, since we dropped (4).
+
+::: {#r-10-3 .callout-note .definition-box}
+
+#### **Definition 10.3** (Maximal element). [[1, App. A.1]](#ref-1)
+
+A *maximal element* in a partially ordered set $(S, \preceq)$ is an element $m \in S$ for which $m \preceq a$ for some $a \in S$ implies $a = m$.
+:::
+
+Remember that a relation on $S$ is a subset $R \subseteq S \times S$. Before we proceed, it is instructive to consider some sets and a partial order on them.
+
+::: {#r-10-4 .callout-caution .example-box}
+
+#### **Example 10.4** ($(\mathbb R, \leq)$).
+
+Let $S = \mathbb R$ and $R = \{(a, b) \in \mathbb R \times \mathbb R : a \leq b\}$.
+
+- *Reflexive:* $a \leq a$.
+- *Antisymmetric:* $a \leq b$ and $b \leq a$ give $a = b$.
+- *Transitive:* $a \leq b$ and $b \leq c$ give $a \leq c$.
+- *Linear:* for any $a, b$, either $a \leq b$ or $b \leq a$.
+- *Maximal elements:* none, since every $a$ has $a < a + 1$. On $S = [0, 1]$ instead, $1$ is maximal (and also greatest).
+:::
+
+::: {#r-10-5 .callout-caution .example-box}
+
+#### **Example 10.5** (Subsets of $\{1, 2\}$ ordered by $\subseteq$).
+
+Let $S = \{\emptyset, \{1\}, \{2\}, \{1, 2\}\}$ and $R = \{(A, B) \in S \times S : A \subseteq B\}$, that is,
+$$
+\begin{aligned}
+R = \{\, &(\emptyset, \emptyset),\ (\emptyset, \{1\}),\ (\emptyset, \{2\}),\ (\emptyset, \{1,2\}), \\
+&(\{1\}, \{1\}),\ (\{1\}, \{1,2\}), \\
+&(\{2\}, \{2\}),\ (\{2\}, \{1,2\}), \\
+&(\{1,2\}, \{1,2\}) \,\}.
+\end{aligned}
+$$
+
+- *Reflexive:* $A \subseteq A$.
+- *Antisymmetric:* $A \subseteq B$ and $B \subseteq A$ give $A = B$.
+- *Transitive:* $A \subseteq B \subseteq C$ gives $A \subseteq C$.
+- *Not total / linear:* $\{1\} \not\subseteq \{2\}$ and $\{2\} \not\subseteq \{1\}$, so $\{1\}$ and $\{2\}$ are incomparable.
+- *Maximal element:* $\{1, 2\}$. If we remove it, i.e. $S = \{\emptyset, \{1\}, \{2\}\}$, then both $\{1\}$ and $\{2\}$ are maximal, and neither is greatest.
+:::
+
+::: {#r-10-6 .callout-important .lemma-box}
+
+#### **Lemma 10.6** (Zorn's lemma). [[1, App. A.1]](#ref-1)
+
+Let [$(S, \preceq)$ be a partially ordered set]{style="color:#4a90d9"}, and suppose that [for every linearly ordered subset $L \subseteq S$]{style="color:#e09f3e"} [there exists an element $m \in S$ with $l \preceq m$ for all $l \in L$]{style="color:#d9534f"}. Then [there exists a maximal element $m \in S$]{style="color:#5aa469"}.
+:::
+
+Zorn's lemma tells us that if every totally ordered subset has an upper bound, then there is a maximal element of the partially ordered set $S$.
+
+## The Hahn–Banach lemma and theorem
+
+::: {#r-10-7 .callout-note .definition-box}
+
+#### **Definition 10.7** (Sublinear map). [[1, Lem. 7.1]](#ref-1)
+
+Let $X$ be a real vector space. A map $p : X \to \mathbb R$ is *sublinear* if it is *subadditive*, $p(x_1 + x_2) \leq p(x_1) + p(x_2)$, and *positively homogeneous*, $p(\lambda x_1) = \lambda p(x_1)$, for all $\lambda \geq 0$ and $x_1, x_2 \in X$.
+:::
+
+::: {#r-10-8 .callout-caution .example-box}
+
+#### **Example 10.8** (Sublinear maps).
+
+1. A semi-norm ([Definition 1.9](lecture-01.qmd#r-1-9)) is sublinear: homogeneity and subadditivity are inherited from the homogeneity and the triangle inequality of the semi-norm, respectively.
+2. A linear functional is sublinear: being linear, it is homogeneous, and also subadditive (with equality).
+:::
+
+::: {#r-10-9 .callout-important .lemma-box}
+
+#### **Lemma 10.9** (Hahn–Banach lemma). [[1, Lem. 7.1]](#ref-1)
+
+Let $X$ be a real vector space and $p : X \to \mathbb R$ a sublinear map. Let $Y$ be a *subspace* of $X$ and $f : Y \to \mathbb R$ a linear function with $f(y) \leq p(y)$ for all $y \in Y$. Then there exists a linear $F : X \to \mathbb R$ such that $F(y) = f(y)$ for all $y \in Y$ and $F(x) \leq p(x)$ for all $x \in X$.
+
+::: {.callout-note .proof-box collapse="true"}
+
+#### Proof
+
+Let us define
+$$\begin{aligned} \mathcal K = \{(Y_\alpha, g_\alpha) :\ &Y \subseteq Y_\alpha \subseteq X \text{ linear subspace}, \\ &g_\alpha : Y_\alpha \to \mathbb R \text{ linear with } g_\alpha|_Y = f,\ g_\alpha \leq p|_{Y_\alpha}\} \end{aligned}$$
+as the set of all pairs of extensions. [We can make $\mathcal K$ into a partially ordered set by defining the partial order $(Y_\alpha, g_\alpha) \preceq (Y_\beta, g_\beta)$ if $Y_\alpha \subseteq Y_\beta$ and $g_\alpha = g_\beta|_{Y_\alpha}$.]{style="color:#4a90d9"} [Taking any totally ordered subset $\{(Y_\lambda, g_\lambda) \mid \lambda \in I\}$,]{style="color:#e09f3e"} [it has an upper bound given by the subspace $Y' = \bigcup_\lambda Y_\lambda$ and the functional defined by $g'(y) = g_\lambda(y)$ for $y \in Y_\lambda$ and $\lambda \in I$.]{style="color:#d9534f"}
+
+Indeed, we check that $(Y', g') \in \mathcal K$. Any two elements of the chain are comparable, so any two points of $Y'$ lie in a common $Y_\mu$: if $x \in Y_\lambda$ and $y \in Y_\kappa$, then, say, $(Y_\lambda, g_\lambda) \preceq (Y_\kappa, g_\kappa)$, so $Y_\lambda \subseteq Y_\kappa$ and both $x, y \in Y_\kappa$. This is where we use that the subset is totally ordered: every pair of its elements is comparable.
+
+- *$Y'$ is a linear subspace.* It contains $0 \in Y$, and for $x, y \in Y'$ in a common $Y_\mu$ and $t \in \mathbb R$, we have $x + ty \in Y_\mu \subseteq Y'$, since $Y_\mu$ is a subspace.
+- *$g'$ is well-defined.* If $y \in Y_\lambda \cap Y_\kappa$, the definition could use either $g_\lambda$ or $g_\kappa$. By comparability, say $(Y_\lambda, g_\lambda) \preceq (Y_\kappa, g_\kappa)$, so $g_\kappa|_{Y_\lambda} = g_\lambda$ and hence $g_\lambda(y) = g_\kappa(y)$. So $g'(y) = g_\lambda(y)$ for *any* $\lambda$ with $y \in Y_\lambda$: $g'$ is a single function that does not depend on the choice of $\lambda$.
+- *$g'$ extends $f$, i.e. $g'|_Y = f$.* Let $y \in Y$ and pick any $\lambda \in I$. Since $(Y_\lambda, g_\lambda) \in \mathcal K$, we have $Y \subseteq Y_\lambda$, so $y \in Y_\lambda$ and hence $g'(y) = g_\lambda(y)$ by definition of $g'$. Since also $g_\lambda|_Y = f$, we get $g'(y) = g_\lambda(y) = f(y)$.
+- *$g' \leq p|_{Y'}$.* Let $y \in Y'$ and pick $\lambda$ with $y \in Y_\lambda$. Then $g'(y) = g_\lambda(y) \leq p(y)$, since $g_\lambda \leq p|_{Y_\lambda}$.
+- *$g'$ is linear.* Take $x, y \in Y'$ in a common $Y_\mu$ and $t \in \mathbb R$. Then $x + ty \in Y_\mu$, and since $g' = g_\mu$ on $Y_\mu$ and $g_\mu$ is linear,
+$$g'(x + ty) = g_\mu(x + ty) = g_\mu(x) + t\, g_\mu(y) = g'(x) + t\, g'(y).$$
+
+[So $(Y', g') \in \mathcal K$, and $(Y_\lambda, g_\lambda) \preceq (Y', g')$ for all $\lambda \in I$ by construction.]{style="color:#d9534f"}
+
+By Zorn's lemma ([Lemma 10.6](#r-10-6)), [there is a maximal element $(Y_0, g_0)$ in $\mathcal K$]{style="color:#5aa469"}. All that remains is to check that $Y_0$ is all of $X$ (so we may take $F$ to be $g_0$).
+
+More will be added soon...
+:::
+:::
+
+So what the Hahn–Banach lemma tells us, in words, is that a linear functional on a subspace which is dominated by a sublinear map can be extended to a linear functional on the *whole* space that is still dominated by the same sublinear map.
+
+::: {#r-10-10 .callout-important .theorem-box}
+
+#### **Theorem 10.10** (Hahn–Banach theorem). [[1, Thm. 7.3]](#ref-1)
+
+Let $X$ be a normed $\mathbb F$-vector space, $Y \subseteq X$ a linear subspace, and $f \in Y^* = B(Y, \mathbb F)$. Then there exists $F \in X^*$ such that
+$$F|_Y = f \quad \text{and} \quad \|F\| = \|f\|.$$
+:::
+
+Note that $\|F\| = \|f\|$ is the best one can hope for: an extension $F$ of $f$ with $\|F\| = c\,\|f\|$ for some $c < 1$ is impossible (when $f \neq 0$). Indeed, every extension $F$ of $f$ satisfies $\|F\| \geq \|f\|$, since the supremum over the unit ball of $X$ is taken over a larger set than the one over the unit ball of $Y$, and $F = f$ on $Y$:
+$$\|F\| = \sup_{\substack{x \in X \\ \|x\| \leq 1}} |F(x)| \;\geq\; \sup_{\substack{y \in Y \\ \|y\| \leq 1}} |F(y)| = \sup_{\substack{y \in Y \\ \|y\| \leq 1}} |f(y)| = \|f\|.$$
+So the Hahn–Banach theorem says that the smallest possible norm of an extension is always attained.
+
+::: {#r-10-11 .callout-important .theorem-box}
+
+#### **Corollary 10.11** (Separation). [[1, Cor. 7.4]](#ref-1)
+
+Let $X$ be a normed space and $x \in X \setminus \{0\}$. Then there exists $f \in X^*$ such that
+$$\|f\| = 1 \qquad \text{and} \qquad f(x) = \|x\|.$$
+(In particular, if $y \neq z$ in $X$, then there exists $f \in X^*$ with $f(y) \neq f(z)$. We say that bounded linear functionals *separate points* in $X$.)
+
+::: {.callout-note .proof-box collapse="true"}
+
+#### Proof
+
+Set $Y := \mathbb F \cdot x$ and define $f_0 : Y \to \mathbb F$ by
+$$f_0(\lambda x) = \lambda \|x\|$$
+for $\lambda \in \mathbb F$. Then $f_0 \in Y^*$ and
+$$\|f_0\| = \sup_{\substack{y \in Y \\ \|y\| \leq 1}} |f_0(y)| = \sup_{\substack{\lambda \in \mathbb F \\ \|\lambda x\| \leq 1}} |f_0(\lambda x)| = \sup_{\substack{\lambda \in \mathbb F \\ |\lambda|\,\|x\| \leq 1}} |\lambda|\,\|x\| = 1.$$
+By Hahn–Banach ([Theorem 10.10](#r-10-10)), there is $f \in X^*$ with $f|_Y = f_0$ and $\|f\| = \|f_0\| = 1$. Since $f|_Y = f_0$, it holds for all $y \in Y$ that $f(y) = f_0(y)$, i.e. $f(\lambda x) = f_0(\lambda x) = \lambda\|x\|$ for all $\lambda \in \mathbb F$, and thus in particular for $\lambda = 1$:
+$$f(x) = f_0(x) = \|x\|.$$
+
+For the "in particular" statement: if $y \neq z$ in $X$, then $x := y - z \neq 0$, so by the above there is $f \in X^*$ with $f(y - z) = \|y - z\| \neq 0$. By linearity, $f(y) - f(z) = f(y - z) \neq 0$, i.e. $f(y) \neq f(z)$. $\square$
+:::
+:::
+
+::: {#r-10-12 .callout-caution .example-box}
+
+#### **Exercise 10.12** (Norm-preserving extensions in $(\mathbb R^3, \|\cdot\|_\infty)$).
+
+Let $X = \mathbb R^3$ with $\|\cdot\|_\infty$. Every linear functional $F : X \to \mathbb R$ is of the form
+$$F(x, y, z) = ax + by + cz$$
+for some $a, b, c \in \mathbb R$.
+
+a) Determine $\|F\|$ in terms of $a, b, c$.
+
+b) Set $Y = \mathbb R \cdot (1, 1, 0)$ and $f : Y \to \mathbb R$, $f(\lambda \cdot (1, 1, 0)) = 2 \cdot \lambda$. Compute $\|f\|$.
+
+c) Find all extensions $F$ of $f$ with $\|F\| = \|f\|$.
+
+::: {.callout-note .proof-box collapse="true"}
+
+#### Answer
+
+a) $\|F\| = |a| + |b| + |c|$. Indeed,
+$$|F(x, y, z)| = |ax + by + cz| \leq (|a| + |b| + |c|) \cdot \max\{|x|, |y|, |z|\}.$$
+Conversely, for $a, b, c \in \mathbb R$ consider $x, y, z \in \{\pm 1\}$ such that $ax = |a|$, $by = |b|$ and $cz = |c|$. Then $\|(x, y, z)\|_\infty = 1$ and $F(x, y, z) = |a| + |b| + |c|$.
+
+b) $\|f\| = 2$. Indeed, for $y = \lambda \cdot (1, 1, 0) \in Y$ we have $\|y\|_\infty = |\lambda|$ and $|f(y)| = 2|\lambda| = 2\|y\|_\infty$, so the ratio $|f(y)| / \|y\|_\infty$ equals $2$ for every $y \neq 0$.
+
+c) An extension $F$ satisfies $F(1, 1, 0) = f(1, 1, 0) = 2$, so $a + b = 2$. Moreover $\|F\| = 2$, so by a) $|a| + |b| + |c| = 2$. Hence
+$$2 = a + b \leq |a| + |b| \leq |a| + |b| + |c| = 2,$$
+so both inequalities are equalities. The second gives $c = 0$, and the first gives $a = |a|$ and $b = |b|$. So
+$$c = 0 \qquad \text{and} \qquad a, b \geq 0 \text{ with } a + b = 2,$$
+that is, $F(x, y, z) = ax + (2 - a) y$ for $a \in [0, 2]$. For example $a = b = 1$, or $a = 2, b = 0$. In particular, the norm-preserving extension given by Hahn–Banach ([Theorem 10.10](#r-10-10)) is in general not unique: here there are infinitely many.
+:::
+:::
+
+So, to answer the question from the start of the lecture: yes, $X^*$ has enough elements to separate points.
+
+## References {.unnumbered}
+
+1. []{#ref-1}M. Einsiedler and T. Ward, *Functional Analysis, Spectral Theory, and Applications*, Graduate Texts in Mathematics 276, Springer, Cham, 2017. Chapter 7 and Appendix A. [springer.com](https://www.springer.com/978-3-319-58539-0)
+2. []{#ref-2}Zorn's lemma, video. [youtube.com](https://www.youtube.com/watch?v=oRH-HTrAvxw)
+3. []{#ref-3}Cofiber, *Hahn–Banach Theorem explained: Extending linear functionals*, video, 2025. [youtube.com](https://www.youtube.com/watch?v=ue6ObigXJck)

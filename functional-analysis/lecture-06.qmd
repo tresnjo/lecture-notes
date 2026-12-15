@@ -30,7 +30,7 @@ Being isometric, it also preserves the inner product ([Proposition 6.6](#r-6-6) 
 
 #### **Theorem 6.3** (Riesz–Fischer). [[2, Thm. 9.1.3]](#ref-2)
 
-Let $(X, \mathcal B, \mu)$ be a measure space and $p \in [1, \infty)$. Then $L^p_\mu(X) = L^p(X, \mathcal B, \mu)$ of [Definition 1.20](lecture-01.qmd#r-1-20), with the norm $\|\cdot\|_p$, is a Banach space. In particular, $L^2_\mu(X)$ is a Hilbert space ([Example 5.10](lecture-05.qmd#r-5-10)).
+Let $(X, \mathcal B, \mu)$ be a measure space and $p \in [1, \infty)$. Then $L^p_\mu(X) = L^p(X, \mathcal B, \mu)$ of [Definition 1.14](lecture-01.qmd#r-1-14), with the norm $\|\cdot\|_p$, is a Banach space. In particular, $L^2_\mu(X)$ is a Hilbert space ([Example 5.10](lecture-05.qmd#r-5-10)).
 :::
 
 ## Geometric characterisation of Hilbert spaces
@@ -171,7 +171,7 @@ A Hilbert space $(\mathcal H, \langle \cdot, \cdot \rangle)$ is uniformly convex
 
 Let $x, y \in \overline B_1$. By the parallelogram identity,
 $$\Bigl\|\frac{x + y}{2}\Bigr\| = \Bigl(\frac12 \|x\|^2 + \frac12 \|y\|^2 - \frac14 \|x - y\|^2\Bigr)^{1/2} \leq \Bigl(1 - \frac14 \|x - y\|^2\Bigr)^{1/2} = 1 - \eta(\|x - y\|)$$
-for $\eta(r) = 1 - \bigl(1 - \tfrac14 r^2\bigr)^{1/2}$. $\square$
+for $\eta(r) = 1 - \bigl(1 - \tfrac14 r^2\bigr)^{1/2}$.^[Note that we never used completeness, so in fact every inner product space is uniformly convex.] $\square$
 :::
 :::
 
@@ -254,7 +254,7 @@ Two related facts [[1, Sec. 3.2]](#ref-1):
 - If $K$ is a *compact* subset of any normed space $V$, then for every $v_0 \in V$ a closest point $w \in K$ exists, since $k \mapsto \|k - v_0\|$ is continuous ([Lemma 1.4](lecture-01.qmd#r-1-4)) and so attains its infimum on $K$. Uniqueness may fail, see [Example 6.14](#r-6-14).
 - If $K \subseteq V$ is a *closed linear subspace* of a uniformly convex Banach space, Theorem 6.12 gives for every $v_0 \in V$ a unique closest point $w \in K$, and since $-K = K$,
 $$\|w - v_0\| = \inf_{k \in K} \|v_0 - k\| = \inf_{k \in K} \|v_0 + k\| = \|v_0 + K\|_{V/K},$$
-the quotient norm of [Lemma 1.19](lecture-01.qmd#r-1-19). We think of $w$ as the *projection* of $v_0$ onto $K$. [@fig-viz-quotient] shows this quantity $\|v + W\|_{V/W}$, the distance from $v$ to $W$, in $\mathbb R^2$.
+the quotient norm of [Lemma 1.13](lecture-01.qmd#r-1-13). We think of $w$ as the *projection* of $v_0$ onto $K$. [@fig-viz-quotient] shows this quantity $\|v + W\|_{V/W}$, the distance from $v$ to $W$, in $\mathbb R^2$.
 
 ::: {#r-6-13 .callout-caution .example-box}
 
@@ -318,22 +318,26 @@ meaning every $h \in \mathcal H$ can be written uniquely as $h = y + z$ with $y 
 
 #### Proof
 
-*$Y^\perp$ is a closed subspace.* For each $y \in Y$, the map $\varphi_y : \mathcal H \to \mathbb F$, $h \mapsto \langle h, y \rangle$, is a bounded linear functional ([Proposition 5.6](lecture-05.qmd#r-5-6)), so $\{y\}^\perp = \ker \varphi_y$ is a closed subspace ([Example 4.5](lecture-04.qmd#r-4-5)). Then $Y^\perp = \bigcap_{y \in Y} \{y\}^\perp$ is a closed subspace as well.
+*$Y^\perp$ is a closed subspace.* For each $y \in Y$, the map $\varphi_y : \mathcal H \to \mathbb F$, $h \mapsto \langle h, y \rangle$, is a bounded linear functional ([Proposition 5.6](lecture-05.qmd#r-5-6)), so $\{y\}^\perp = \ker \varphi_y$ is a closed subspace ([Proposition 4.5](lecture-04.qmd#r-4-5)). Then $Y^\perp = \bigcap_{y \in Y} \{y\}^\perp$ is a closed subspace as well: it is closed since, by De Morgan, $\bigl(\bigcap_{y \in Y} \{y\}^\perp\bigr)^c = \bigcup_{y \in Y} \bigl(\{y\}^\perp\bigr)^c$ is a union of open sets, and it is a subspace since if $h_1, h_2 \in Y^\perp$, then $h_1, h_2$ lie in every kernel $\ker \varphi_y$, and so does $\lambda_1 h_1 + \lambda_2 h_2$ because each kernel is a subspace, so $\lambda_1 h_1 + \lambda_2 h_2 \in Y^\perp$.
 
-*Uniqueness of the decomposition.* If $h \in Y \cap Y^\perp$, then $\langle h, h \rangle = 0$ and so $h = 0$. If $h = y + z = y' + z'$ with $y, y' \in Y$ and $z, z' \in Y^\perp$, then $y - y' = z' - z \in Y \cap Y^\perp = \{0\}$.
+*Uniqueness of the decomposition.* If $w \in Y \cap Y^\perp$, then $\langle w, w \rangle = 0$ and so $w = 0$, that is, $Y \cap Y^\perp = \{0\}$. If $h = y + z = y' + z'$ with $y, y' \in Y$ and $z, z' \in Y^\perp$, then $y - y' = z' - z \in Y \cap Y^\perp = \{0\}$. Thus $y = y'$ and $z = z'$.
 
-*Existence of the decomposition.* Let $h \in \mathcal H$. Since $\mathcal H$ is uniformly convex ([Lemma 6.10](#r-6-10)) and $Y$ is non-empty, closed and convex, [Theorem 6.12](#r-6-12) gives a unique $y_0 \in Y$ with
+*Existence of the decomposition.* Let $h \in \mathcal H$. Since $\mathcal H$ is uniformly convex ([Lemma 6.10](#r-6-10)) and $Y$ is non-empty, closed and convex (as a linear subspace, $Y$ contains $0$ and is closed under scalar multiplication and addition, so in particular $t y_1 + (1-t) y_2 \in Y$ for $y_1, y_2 \in Y$ and $t \in [0,1]$), [Theorem 6.12](#r-6-12) gives a unique $y_0 \in Y$ with
 $$\|h - y_0\| = \inf_{y \in Y} \|h - y\|.$$
 Set $z := h - y_0$. We show $z \in Y^\perp$. Take any $v \in Y$ and consider
 $$\begin{aligned} f(t) &= \|h - (y_0 + tv)\|^2 = \|z - tv\|^2 \\ &= \|z\|^2 - 2t \operatorname{Re} \langle z, v \rangle + t^2 \|v\|^2 \qquad (t \in \mathbb R). \end{aligned}$$
 Since $y_0 + tv \in Y$ and $y_0$ is the closest point to $h$ in $Y$, this quadratic polynomial has its minimum at $t = 0$, so
 $$0 = f'(0) = -2 \operatorname{Re} \langle z, v \rangle.$$
-If $\mathbb F = \mathbb R$, this gives $\langle z, v \rangle = 0$. If $\mathbb F = \mathbb C$, the same argument with $iv$ in place of $v$ gives $\operatorname{Re} \langle z, iv \rangle = \operatorname{Im} \langle z, v \rangle = 0$, hence $\langle z, v \rangle = 0$. So $h = y_0 + z$ with $y_0 \in Y$ and $z \in Y^\perp$.
+If $\mathbb F = \mathbb R$, this gives $\langle z, v \rangle = 0$. If $\mathbb F = \mathbb C$, $\operatorname{Re} \langle z, v \rangle = 0$ alone is not enough (as in the converse of Pythagoras, [Example 5.3](lecture-05.qmd#r-5-3), with $x = 1$, $y = i$), but the same argument with $iv$ in place of $v$ gives $\operatorname{Re} \langle z, iv \rangle = \operatorname{Im} \langle z, v \rangle = 0$, hence $\langle z, v \rangle = 0$. So $h = y_0 + z$ with $y_0 \in Y$ and $z \in Y^\perp$.
 
 *Pythagoras.* If $h = y + z$ with $y \in Y$ and $z \in Y^\perp$, then
 $$\|h\|^2 = \langle y, y \rangle + \underbrace{\langle y, z \rangle}_{0} + \underbrace{\langle z, y \rangle}_{0} + \langle z, z \rangle = \|y\|^2 + \|z\|^2.$$
 
-*$Y = Y^{\perp\perp}$.* Clearly $Y \subseteq Y^{\perp\perp}$. Let $h \in Y^{\perp\perp}$, and write $h = y + z$ with $y \in Y$ and $z \in Y^\perp$. We want to show $z = 0$. Since $h \in Y^{\perp\perp}$ and $z \in Y^\perp$,
+*$Y = Y^{\perp\perp}$.* We show both inclusions $Y \subseteq Y^{\perp\perp}$ and $Y^{\perp\perp} \subseteq Y$.
+
+($\subseteq$) Let $y \in Y$. For every $z \in Y^\perp$ we have $\langle y, z \rangle = \overline{\langle z, y \rangle} = 0$, since $z$ is orthogonal to every element of $Y$. So $y$ is orthogonal to every element of $Y^\perp$, that is, $y \in (Y^\perp)^\perp = Y^{\perp\perp}$.
+
+($\supseteq$) Let $h \in Y^{\perp\perp}$. Since $Y^{\perp\perp} \subseteq \mathcal H$, the decomposition shown above exists for $h$, so we can write $h = y + z$ with $y \in Y$ and $z \in Y^\perp$. We want to show $z = 0$. Since $h \in Y^{\perp\perp}$ and $z \in Y^\perp$,
 $$0 = \langle h, z \rangle = \langle y + z, z \rangle = \underbrace{\langle y, z \rangle}_{0} + \langle z, z \rangle,$$
 and so $z = 0$, that is, $h = y \in Y$. $\square$
 :::

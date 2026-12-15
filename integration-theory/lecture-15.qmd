@@ -168,7 +168,7 @@ Recall that an increasing function has a derivative a.e ([Theorem 14.7](lecture-
 
 #### **Example 15.6** (The FTC fails for the Cantor function).
 
-The Cantor ternary function $F_C$ ([Theorem 4.6](lecture-04.qmd#r-4-6)) is increasing and continuous, with $F_C(0) = 0$ and $F_C(1) = 1$. By [Corollary 4.7](lecture-04.qmd#r-4-7) (c), $F_C' = 0$ almost everywhere: $F_C$ is constant on each open interval removed in the construction of the Cantor set, and these intervals have total length $1$. Hence
+The Cantor ternary function $F_C$ ([Theorem 4.7](lecture-04.qmd#r-4-7)) is increasing and continuous, with $F_C(0) = 0$ and $F_C(1) = 1$. By [Corollary 4.8](lecture-04.qmd#r-4-8) (c), $F_C' = 0$ almost everywhere: $F_C$ is constant on each open interval removed in the construction of the Cantor set, and these intervals have total length $1$. Hence
 $$\int_0^1 F_C'(x)\,dx = 0 < 1 = F_C(1) - F_C(0).$$
 So the answer to the question above is no in general: being increasing, and even continuous, is not enough, and the inequality in the next theorem can be strict. The missing ingredient is absolute continuity, see [Theorem 15.8](lecture-15.qmd#r-15-8) (3): $F_C$ is not absolutely continuous, since the Cantor measure $\mu_C$ lives on the Cantor set, which has Lebesgue measure zero.
 :::

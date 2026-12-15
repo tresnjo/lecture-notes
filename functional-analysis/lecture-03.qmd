@@ -4,7 +4,7 @@ title: "The Space of Continuous Functions and Arzelà–Ascoli"
 
 ## Inequivalent complete norms
 
-In finite dimensions all norms are equivalent ([Proposition 1.11](lecture-01.qmd#r-1-11)). In infinite dimensions this fails badly: a vector space can carry two norms that are *both* complete, yet not equivalent in the sense of [Lemma 1.9](lecture-01.qmd#r-1-9).
+In finite dimensions all norms are equivalent ([Proposition 1.8](lecture-01.qmd#r-1-8)). In infinite dimensions this fails badly: a vector space can carry two norms that are *both* complete, yet not equivalent in the sense of [Lemma 1.6](lecture-01.qmd#r-1-6).
 
 ::: {#r-3-1 .callout-caution .example-box}
 
@@ -149,15 +149,15 @@ Interactive: the proof of [Lemma 3.3](#r-3-3) for a compact $X \subseteq \mathbb
 
 #### **Example 3.4** (Separable spaces).
 
-- $([0,1], |\cdot|)$ is compact by Heine–Borel ([Theorem 1.24](lecture-01.qmd#r-1-24)), and the rationals $\mathbb Q \cap [0,1]$ are a countable dense subset.
-- $(C([0,1]), \|\cdot\|_\infty)$ is *not* compact (its unit ball is not even compact, by [Proposition 2.22](lecture-02.qmd#r-2-22)), but it is still separable: the polynomials with rational coefficients are countable, and they are dense by the [Weierstrass approximation theorem](lecture-02.qmd#r-2-18).
+- $([0,1], |\cdot|)$ is compact by Heine–Borel ([Theorem 0.11](lecture-00.qmd#r-0-11)), and the rationals $\mathbb Q \cap [0,1]$ are a countable dense subset.
+- $(C([0,1]), \|\cdot\|_\infty)$ is *not* compact (its unit ball is not even compact, by [Proposition 2.23](lecture-02.qmd#r-2-23)), but it is still separable: the polynomials with rational coefficients are countable, and they are dense by the [Weierstrass approximation theorem](lecture-02.qmd#r-2-20).
 :::
 
 So separability does not require compactness; Lemma 3.3 only says that compactness is one way to get it.
 
 ## The Arzelà–Ascoli theorem
 
-Which subsets of $C(X)$ are compact? By [Proposition 2.22](lecture-02.qmd#r-2-22), closed and bounded is not enough. The answer needs one more condition, uniform control over how fast the functions vary.
+Which subsets of $C(X)$ are compact? By [Proposition 2.23](lecture-02.qmd#r-2-23), closed and bounded is not enough. The answer needs one more condition, uniform control over how fast the functions vary.
 
 We write $\overline A$ for the *closure* of a set $A$, the smallest closed set containing $A$, and call $A$ *relatively compact* if $\overline A$ is compact.
 
@@ -198,7 +198,7 @@ and so $|f(x) - f(y)| < 3\varepsilon$. Since $\varepsilon > 0$ was arbitrary, $F
 
 So let $(f_n)_n$ be a sequence in $F$. By [Lemma 3.3](#r-3-3), $X$ is separable. Let $D \subseteq X$ be a countable dense subset, and enumerate it as $D = \{x_1, x_2, \ldots\}$.
 
-For each $x \in X$, the sequence $(f_n(x))_n$ is bounded, since $F$ is bounded by assumption: $|f_n(x)| \leq \|f_n\|_\infty \leq C$. Therefore it contains a convergent subsequence, by Bolzano–Weierstrass ([Theorem 1.24](lecture-01.qmd#r-1-24)). The same bound $C$ holds for every subsequence, since its functions all lie in $F$, so Bolzano–Weierstrass can be applied again at each step below. We choose subsequences
+For each $x \in X$, the sequence $(f_n(x))_n$ is bounded, since $F$ is bounded by assumption: $|f_n(x)| \leq \|f_n\|_\infty \leq C$. Therefore it contains a convergent subsequence, by Bolzano–Weierstrass ([Theorem 0.11](lecture-00.qmd#r-0-11)). The same bound $C$ holds for every subsequence, since its functions all lie in $F$, so Bolzano–Weierstrass can be applied again at each step below. We choose subsequences
 $$(f_n)_n \supseteq (f^{(1)}_n)_n \supseteq (f^{(2)}_n)_n \supseteq \cdots$$
 as follows: choose a subsequence $(f^{(1)}_n)_n$ of $(f_n)_n$ such that $(f^{(1)}_n(x_1))_n$ converges. Then choose a subsequence $(f^{(2)}_n)_n$ of $(f^{(1)}_n)_n$ such that $(f^{(2)}_n(x_2))_n$ converges. Since $(f^{(2)}_n)_n$ is a subsequence of $(f^{(1)}_n)_n$, it still converges at $x_1$: a subsequence of a convergent sequence converges to the same limit. And so on. Then consider the *diagonal subsequence* $(g_n)_n$ with
 $$g_n := f^{(n)}_n.$$
@@ -344,7 +344,7 @@ Which of the following families are bounded, equicontinuous, relatively compact?
 
 Let $(f_n) \subseteq C([0,1])$ with $\|f_n\|_\infty \leq 1$, each $f_n$ differentiable, and suppose there is $c > 0$ with $\|f_n'\|_\infty < c$ for all $n$. We check the hypotheses of Arzelà–Ascoli for $F = \{f_n : n \in \mathbb N\}$.
 
-1. *The domain.* $[0,1]$ with $|\cdot|$ is a compact metric space: by Bolzano–Weierstrass ([Theorem 1.24](lecture-01.qmd#r-1-24)), every sequence in it has a convergent subsequence.
+1. *The domain.* $[0,1]$ with $|\cdot|$ is a compact metric space: by Bolzano–Weierstrass ([Theorem 0.11](lecture-00.qmd#r-0-11)), every sequence in it has a convergent subsequence.
 2. *Boundedness.* $|f_n(x)| \leq \|f_n\|_\infty \leq 1$ for all $x$ and $n$.
 3. *Equicontinuity.* By the mean value theorem, for $x, y \in [0,1]$ there is $\xi$ between them with
 $$|f_n(x) - f_n(y)| = |f_n'(\xi)|\, |x - y| \leq c\, |x - y|,$$
@@ -354,7 +354,7 @@ for every $n$ at once. Given $\varepsilon > 0$, $\delta = \varepsilon / c$ works
 
 ## The Stone–Weierstrass theorem
 
-The Weierstrass approximation theorem ([Theorem 2.19](lecture-02.qmd#r-2-19)) says that polynomials are dense in $C([a,b])$. Its far-reaching generalisation replaces polynomials by any algebra of functions that can tell points apart.
+The Weierstrass approximation theorem ([Theorem 2.20](lecture-02.qmd#r-2-20)) says that polynomials are dense in $C([a,b])$. Its far-reaching generalisation replaces polynomials by any algebra of functions that can tell points apart.
 
 ::: {#r-3-8 .callout-note .definition-box}
 

@@ -19,8 +19,11 @@ Links into my other notes carry a short prefix: **IT** ([Integration Theory](../
 
 ## Lectures
 
+**Lecture 0 — Preliminaries**
+: Fields · Finite-dimensional vector spaces · Topology · Bolzano–Weierstrass · Product topology and Tychonoff's theorem · Convex hulls
+
 **Lecture 1 — Norms**
-: Norms and normed vector spaces · The induced metric and topology · Continuous maps · Equivalence of norms · Semi-norms and Hausdorff spaces · The quotient norm · $L^p$ spaces · Strict sub-additivity · Bolzano–Weierstrass
+: Norms and normed vector spaces · The induced metric and topology · Equivalence of norms · Semi-norms · The quotient norm · $L^p$ spaces · Strict sub-additivity
 
 **Lecture 2 — Banach Spaces**
 : Cauchy sequences and completeness · Closed subspaces and quotients · Hamel and Schauder bases · Completion · Heine–Borel in infinite dimensions
@@ -29,7 +32,7 @@ Links into my other notes carry a short prefix: **IT** ([Integration Theory](../
 : Compact metric spaces and separability · The Arzelà–Ascoli theorem · Algebras and the Stone–Weierstrass theorem
 
 **Lecture 4 — Bounded Linear Maps and Dual Spaces**
-: The operator norm · Continuity and boundedness · Dual spaces and the dual of $L^p$ · $B(V, W)$ is Banach · Differentiation is unbounded
+: The operator norm · Continuity and boundedness · Dual spaces · $B(V, W)$ is Banach · Differentiation is unbounded
 
 **Lecture 5 — Inner Product Spaces and Hilbert Spaces**
 : Inner products and sesquilinear forms · Cauchy–Schwarz · The parallelogram identity · Hilbert spaces · $L^2$ in quantum mechanics · Polarization
@@ -41,11 +44,22 @@ Links into my other notes carry a short prefix: **IT** ([Integration Theory](../
 : Interior, closure, exterior and boundary · Baire spaces · $\mathbb Q$ is not a Baire space · The Baire category theorem · Nowhere dense and meagre sets
 
 **Lecture 8 — The Open Mapping Theorem**
-: Meagre sets in Baire spaces · Complete spaces without isolated points are uncountable · The open mapping theorem · The bounded inverse theorem · Continuous bijections of compact spaces · The Volterra operator
+: Meagre sets in Baire spaces · Complete spaces without isolated points are uncountable · The open mapping theorem · The bounded inverse theorem · Continuous bijections of compact spaces · The Volterra operator · The backward heat equation
 
 **Lecture 9 — The Closed Graph Theorem and Banach–Steinhaus**
 : The closed graph theorem · The graph of differentiation is closed · The uniform boundedness principle · Strong convergence
 
+**Lecture 10 — Zorn's Lemma and the Hahn–Banach Theorem**
+: Total and partial orders · Maximal elements · Zorn's lemma · Sublinear maps · The Hahn–Banach lemma · The Hahn–Banach theorem · Separation of points
+
+**Lecture 11 — Reflexive Spaces**
+: The bidual · Embedding into the bidual · Reflexive spaces · Reflexive spaces are complete · Finite-dimensional spaces are reflexive · Hilbert spaces are reflexive · $c_0$ is not reflexive · Subspaces and quotients of reflexive spaces · Higher duals
+
+**Lecture 12 — Pairings and Weak Topologies**
+: Pairings · Bounded pairings · Induced maps to the dual · Pairings of sequence spaces · The dual of $L^1$ · Duality of $L^p$ spaces · Reflexivity of $L^p$ · The weak topology · Weak convergence · The weak$^*$ topology · Weak and weak$^*$ topologies are Hausdorff
+
+**Lecture 13 — Banach–Alaoglu**
+: The Banach–Alaoglu theorem · Extreme points · The Krein–Milman theorem
 
 More lectures will be added as the course goes on.
 
@@ -118,6 +132,8 @@ Every definition, theorem, proposition, lemma, corollary, example and remark in 
 | $G_T$ | Graph $\{(x, T(x)) : x \in X\}$ of $T$ |
 | $D(f) = f'$ | Differentiation operator |
 | $T_n \to T$ strongly | $T_n(x) \to T(x)$ for every $x$ |
+| $a \preceq b$ | Partial (or total) order relation |
+| $p$ | Sublinear map, $p(x_1+x_2) \le p(x_1)+p(x_2)$, $p(\lambda x) = \lambda p(x)$ for $\lambda \ge 0$ |
 
 ## References {.unnumbered}
 

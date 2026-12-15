@@ -21,8 +21,42 @@ KINDS = {"definition": "definition", "theorem": "theorem", "proposition": "propo
 # keep their review history and a new box gets a fresh card.
 GUID_KEYS = {
     "functional-analysis": {
+        # Lecture 4: Example 4.8 (dual of L^p) moved to Lecture 12, rest shifted down by one
+        "r-4-8": "r-4-9", "r-4-9": "r-4-10", "r-4-10": "r-4-11",
+        # Lecture 2: Definition 2.16 (Isometry) inserted, Examples 2.16-2.22 shifted up by one
+        "r-2-16": "r-2-16:isometry", "r-2-17": "r-2-16", "r-2-18": "r-2-17", "r-2-20": "r-2-19", "r-2-21": "r-2-20", "r-2-22": "r-2-21", "r-2-23": "r-2-22",
+        "Remark 2.19 ($C_b(\mathbb R)$ contains $C_c(\mathbb R)$ and is complete, but is not its completion)": "Remark 2.18 ($C_b(\mathbb R)$ contains $C_c(\mathbb R)$ and is complete, but is not its completion)",
+        # Lecture 9: Proposition 9.1 (products of Banach spaces) added, rest shifted by one
+        "r-9-1": "r-9-1:product-banach",
+        "r-9-2": "r-9-1", "r-9-3": "r-9-2", "r-9-4": "r-9-3", "r-9-5": "r-9-4", "r-9-6": "r-9-5",
         "r-8-10": "r-8-9",                  # Volterra operator (was Example 8.9)
         "r-8-9": "r-8-9:continuous-bijection",  # Proposition 8.9, added later
+        # Lecture 1 split into Preliminaries (Lecture 0) and Lecture 1
+        "r-0-1": "r-1-25",
+        "r-0-2": "r-1-26",
+        "r-0-3": "r-1-12",
+        "r-0-4": "r-0-4:injective-surjective",  # Theorem 0.4, added later; 0.4-0.13 shifted up by one
+        "r-0-5": "r-1-6",
+        "r-0-6": "r-1-7",
+        "r-0-7": "r-1-8",
+        "r-0-8": "r-1-15",
+        "r-0-9": "r-1-16",
+        "r-0-10": "r-0-9:compactness-lemma",  # Lemma 0.9, added later
+        "r-0-11": "r-1-24",
+        "r-0-12": "r-0-11", "r-0-13": "r-0-12", "r-0-14": "r-0-13",
+        "r-1-6": "r-1-9",
+        "r-1-7": "r-1-10",
+        "r-1-8": "r-1-11",
+        "r-1-9": "r-1-13",
+        "r-1-10": "r-1-14",
+        "r-1-11": "r-1-17",
+        "r-1-12": "r-1-18",
+        "r-1-13": "r-1-19",
+        "r-1-14": "r-1-20",
+        "r-1-15": "r-1-21",
+        "r-1-16": "r-1-16:lp-spaces",
+        "r-1-17": "r-1-22",
+        "r-1-18": "r-1-23",
     },
 }
 
@@ -91,6 +125,14 @@ def clean_md(md, media, img_dir):
             media.add(src.group(1))
         return f'\n\n<div class="fig"><img src="{src.group(1)}"><div class="cap">\n\n{cap}\n\n</div></div>\n\n'
     md = re.sub(r"::: \{#fig-[^}]*\}\n.*?\n:::\n?", fig, md, flags=re.S)
+    # inline footnotes ^[...] become a parenthetical (no footnote section on a card)
+    while "^[" in md:
+        i = md.index("^["); d = 0
+        for j in range(i + 1, len(md)):
+            d += {"[": 1, "]": -1}.get(md[j], 0)
+            if d == 0:
+                break
+        md = md[:i] + " (" + md[i + 2:j] + ")" + md[j + 1:]
     md = re.sub(r"\[\[[^\]]*\]\]\(#ref-\d+\)", "", md)
     md = re.sub(r"\(\[@fig-[^\]]*\]\)", "", md)
     md = re.sub(r"\[@fig-[^\]]*\]", "the figure", md)
@@ -162,7 +204,8 @@ def main():
     for f in files:
         text = open(f).read()
         lnum = int(re.search(r"\d+", f).group())
-        ltitle = re.search(r'^title:\s*"(.*)"', text, re.M).group(1)
+        ltitle = (re.search(r'^title:\s*"(.*)"', text, re.M) or re.search(r'^#\s+(.*?)\s*\{\.unnumbered\}', text, re.M)).group(1)
+        ltitle = re.sub(r'^\d+[\s\u00a0]+', '', ltitle)  # a manually numbered heading, e.g. "13  Pairings"
         lectures.append({"num": lnum, "title": ltitle, "deck_id": stable_id(slug, f),
                          "deck_name": f"{book}::{lnum:02d} {ltitle}"})
         for box_id, kind, title, body, proof, pkind in parse_boxes(text):

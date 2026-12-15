@@ -28,6 +28,7 @@ book:
 
   chapters:
     - index.qmd
+    - lecture-00.qmd
     - lecture-01.qmd
     - lecture-02.qmd
     - lecture-03.qmd
@@ -37,6 +38,10 @@ book:
     - lecture-07.qmd
     - lecture-08.qmd
     - lecture-09.qmd
+    - lecture-10.qmd
+    - lecture-11.qmd
+    - lecture-12.qmd
+    - lecture-13.qmd
 
 language:
   title-block-published: "Last edited"

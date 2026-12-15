@@ -2,17 +2,17 @@
 Runs before every render (pre-render in _quarto.yml)."""
 import re, glob, json, os
 
-PARTS = {"Normed spaces": range(1, 100)}
+PARTS = {"Normed spaces": range(0, 100)}
 
 # named concepts -> lecture that introduces them
 CONCEPTS = [
     (1, "norms", r"\bnorms?\b"),
     (1, "convexity", r"[Cc]onvex"),
     (1, "the induced metric", r"induced metric|associated metric"),
-    (1, "the metric topology", r"metric topology|topology induced"),
+    (0, "the metric topology", r"metric topology|topology induced"),
     (1, "equivalent norms", r"equivalent norms|[Ee]quivalence of norms"),
     (1, "semi-norms", r"[Ss]emi-norm"),
-    (1, "Hausdorff spaces", r"Hausdorff"),
+    (0, "Hausdorff spaces", r"Hausdorff"),
     (1, "the quotient norm", r"quotient norm"),
     (1, "strict sub-additivity", r"[Ss]trictly sub-additive"),
 ]
@@ -27,9 +27,9 @@ lec, text = {}, {}
 for f in files:
     n = int(re.search(r"lecture-(\d+)", f).group(1))
     raw = open(f, encoding="utf-8").read()
-    title = re.search(r'^title:\s*"(.*)"', raw, re.M)
+    title = re.search(r'^title:\s*"(.*)"', raw, re.M) or re.search(r'^#\s+(.*?)\s*\{\.unnumbered\}', raw, re.M)
     part = next(p for p, r in PARTS.items() if n in r) 
-    lec[n] = {"n": n, "title": title.group(1) if title else "Chapter %d" % n,
+    lec[n] = {"n": n, "title": re.sub(r'^\d+[\s\u00a0]+', '', title.group(1)) if title else "Chapter %d" % n,
               "href": f.replace(".qmd", ".html"), "part": part,
               "results": len(re.findall(r"^::: \{#r-", raw, re.M))}
     text[n] = clean(raw)

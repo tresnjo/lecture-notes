@@ -1,0 +1,92 @@
+# 13  Banach–Alaoglu {.unnumbered}
+
+## The Banach–Alaoglu theorem
+
+::: {#r-13-1 .callout-important .theorem-box}
+
+#### **Theorem 13.1** (Banach–Alaoglu). [[1, Ch. 8]](#ref-1)
+
+Let $X$ be a normed space. Then the closed unit ball
+$$\overline{B_1^{X^*}} = \{f \in X^* : \|f\| \leq 1\}$$
+is compact in the weak$^*$ topology ([Definition 12.14](lecture-12.qmd#r-12-14)).
+
+::: {.callout-note .proof-box collapse="true"}
+
+#### Proof
+
+For $x \in X$ consider
+$$D_x := \overline{B_{\|x\|}^{\mathbb F}} = \begin{cases} [-\|x\|, \|x\|], & \text{if } \mathbb F = \mathbb R, \\ \{z \in \mathbb C : |z| \leq \|x\|\}, & \text{if } \mathbb F = \mathbb C. \end{cases}$$
+Form the product
+$$K := \prod_{x \in X} D_x.$$
+By Tychonoff's theorem ([Theorem 0.13](lecture-00.qmd#r-0-13)), $K$ is compact with respect to the product topology ([Definition 0.12](lecture-00.qmd#r-0-12)) on $K$.
+
+Define $\Phi : \overline{B_1^{X^*}} \to K$ by
+$$\Phi(f) := (f(x))_{x \in X} \in K$$
+for $f \in X^*$ with $\|f\| \leq 1$. Then $\Phi$ is well-defined, since
+$$|f(x)| \leq \|f\| \cdot \|x\| \leq \|x\|$$
+and so $f(x) \in D_x$ for every $f \in \overline{B_1^{X^*}}$. Note that $\Phi$ is injective. Since the weak$^*$ topology on $X^*$ is the topology of pointwise convergence, it follows that $\Phi$ is a homeomorphism onto its image.
+
+We show $\Phi(\overline{B_1^{X^*}}) \subseteq K$ is closed. Then $\Phi(\overline{B_1^{X^*}})$ and hence $\overline{B_1^{X^*}}$ is compact ([Lemma 0.10](lecture-00.qmd#r-0-10)) (and Hausdorff). Note that $\Phi(\overline{B_1^{X^*}})$ consists precisely of the "linear" elements of $K$, if we think of $K$ as a subset of $\{X \to \mathbb F\}$. Given $x_1, x_2 \in X$ and $\alpha_1, \alpha_2 \in \mathbb F$, the set
+$$C_{x_1, x_2, \alpha_1, \alpha_2} := \{(z_x)_{x \in X} \in K : \alpha_1 z_{x_1} + \alpha_2 z_{x_2} = z_{\alpha_1 x_1 + \alpha_2 x_2}\}$$
+is closed in $K$. (Why?)^[It is the preimage of the closed set $\{0\}$ under the map $\alpha_1 \pi_{x_1} + \alpha_2 \pi_{x_2} - \pi_{\alpha_1 x_1 + \alpha_2 x_2} : K \to \mathbb F$, which is continuous since each projection is.] Then
+$$\Phi(\overline{B_1^{X^*}}) = \bigcap_{\substack{x_1, x_2 \in X \\ \alpha_1, \alpha_2 \in \mathbb F}} C_{x_1, x_2, \alpha_1, \alpha_2} \subseteq K$$
+is closed. $\square$
+:::
+:::
+
+Compare this with [Proposition 2.23](lecture-02.qmd#r-2-23): if $X^*$ is infinite-dimensional, then $\overline{B_1^{X^*}}$ is not compact in the norm topology. Passing to the weaker weak$^*$ topology makes it compact.
+
+## Extreme points
+
+::: {#r-13-2 .callout-note .definition-box}
+
+#### **Definition 13.2** (Extreme point). [[1, Ch. 8]](#ref-1)
+
+Let $X$ be a normed space, and let $K \subseteq X$ be a closed convex set ([Definition 1.1](lecture-01.qmd#r-1-1)). An element $x \in K$ is an *extreme point* of $K$, denoted $x \in \partial_e K$, if there are no $x_1, x_2 \in K$ and $t \in (0, 1)$ such that $x = t x_1 + (1 - t) x_2$ (convex combination) and $x_1 \neq x_2$.
+:::
+
+::: {#r-13-3 .callout-caution .example-box}
+
+#### **Example 13.3** (Extreme points in $\mathbb R^2$).
+
+$$\begin{aligned}
+K_1 &= \{(x, y) \in \mathbb R^2 : x^2 + y^2 \leq 1\}, & \partial_e K_1 &= \{(x, y) \in \mathbb R^2 : x^2 + y^2 = 1\}, \\
+K_2 &= \{(x, y) \in \mathbb R^2 : |x|, |y| \leq 1\}, & \partial_e K_2 &= \{(1, 1), (-1, 1), (1, -1), (-1, -1)\}, \\
+K_3 &= \{(x, y) \in \mathbb R^2 : x \geq 0\}, & \partial_e K_3 &= \emptyset.
+\end{aligned}$$
+For $K_1$: an interior point $p$ is the midpoint of $p \pm \delta v$ for small $\delta > 0$, so it is not extreme. If $|p| = 1$ and $p = t p_1 + (1-t) p_2$, then $1 \leq t|p_1| + (1-t)|p_2| \leq 1$ forces $|p_1| = |p_2| = 1$ with $p_1, p_2$ pointing in the same direction, so $p_1 = p_2$.
+:::
+
+```{=html}
+<div id="fig-l13-extreme-points" class="quarto-float quarto-figure quarto-figure-center anchored"><figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-l13-extreme-points-caption"><div class="themed-figure" style="max-width: 620px; margin: 0 auto;"><img src="images/l13-extreme-points-light.svg" class="light-content figure-img" alt="Three sets in the plane: a closed disc whose extreme points form the unit circle, a closed square whose extreme points are the four corners, and the half-plane x at least 0, which has no extreme points."><img src="images/l13-extreme-points-dark.svg" class="dark-content figure-img" alt="Three sets in the plane: a closed disc whose extreme points form the unit circle, a closed square whose extreme points are the four corners, and the half-plane x at least 0, which has no extreme points."></div></div><figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-l13-extreme-points-caption">Figure&nbsp;13.1: The sets \(K_1, K_2, K_3\) of Example 13.3, with their extreme points highlighted.</figcaption></figure></div>
+```
+
+::: {#r-13-4 .callout-important .theorem-box}
+
+#### **Theorem 13.4** (Krein–Milman, special case). [[1, Ch. 8]](#ref-1)
+
+Let $X$ be a normed space, and $K := \overline{B_1^{X^*}} \subseteq X^*$, the closed unit ball in $X^*$. Then $K$ has an extreme point. In fact, $K$ is the weak$^*$ closed convex hull ([Definition 0.14](lecture-00.qmd#r-0-14)) of $\partial_e K$.
+
+::: {.callout-note .proof-box collapse="true"}
+
+#### Proof
+
+A subset $F \subseteq K$ is a *face* if it is convex and if $f = t f_1 + (1-t) f_2$ with $t \in (0, 1)$ and $f \in F$ and $f_1, f_2 \in K$ forces $f_1, f_2 \in F$.
+
+For example, $F = \{(-1, y) : |y| \leq 1\}$ is a face of $K = \{(x, y) : |x|, |y| \leq 1\}$.
+
+Note that $\{f\}$ is a face if and only if $f \in \partial_e K$.
+
+Let $\mathcal F$ be the family of (non-empty) closed faces of $K$, ordered by reverse inclusion:
+$$F_1 \leq F_2 \quad :\Longleftrightarrow \quad F_1 \supseteq F_2.$$
+Every chain $(F_\lambda)_{\lambda \in \Lambda}$ in $\mathcal F$ has an upper bound, namely $\bigcap_{\lambda \in \Lambda} F_\lambda$. (It is non-empty, using that $K$ is compact by Banach–Alaoglu ([Theorem 13.1](#r-13-1)).)
+
+By Zorn's lemma, we get a maximal face $F_0 \in \mathcal F$. If $F_0 = \{f\}$, then $f \in \partial_e K$. So assume there are $f_1 \neq f_2$ in $F_0$. Find $x \in X$ with $f_1(x) \neq f_2(x)$. WLOG $|f_1(x)| \neq |f_2(x)|$. (How exactly?)^[If $|f_1(x)| = |f_2(x)|$, replace $f_2$ by $g = \frac12(f_1 + f_2) \in F_0$. Since $f_1(x) \neq f_2(x)$ have the same modulus, $|g(x)| < |f_1(x)|$, as for the disc in [Example 13.3](#r-13-3).] Set
+$$m := \sup_{f \in F_0} |f(x)|, \qquad F_0' = \{f \in F_0 : |f(x)| = m\}.$$
+Then $F_0'$ is a closed face with $F_0 \supsetneq F_0'$, a contradiction. $\square$
+:::
+:::
+
+## References {.unnumbered}
+
+1. []{#ref-1}M. Einsiedler and T. Ward, *Functional Analysis, Spectral Theory, and Applications*, Graduate Texts in Mathematics 276, Springer, Cham, 2017. Chapter 8. [springer.com](https://www.springer.com/978-3-319-58539-0)

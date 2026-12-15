@@ -66,7 +66,7 @@ Let $X$ be a normed space. A *closed subspace* $Y \subseteq X$ is a subset that 
 2. a *closed set*: for every sequence $(y_n) \subseteq Y$ with $y_n \to x$ in $X$, we have $x \in Y$.
 :::
 
-In a metric space, the sequence characterisation in condition 2 agrees with the topological definition ([Definition 1.6](lecture-01.qmd#r-1-6)) of a closed set as the complement of an open set. So to check that a subspace is closed, it suffices to check that every sequence in it that converges in $X$ has its limit in the subspace.
+In a metric space, the sequence characterisation in condition 2 agrees with the topological definition ([Definition 0.5](lecture-00.qmd#r-0-5)) of a closed set as the complement of an open set. So to check that a subspace is closed, it suffices to check that every sequence in it that converges in $X$ has its limit in the subspace.
 
 ::: {#r-2-6 .callout-important .proposition-box}
 
@@ -107,7 +107,7 @@ Note that the forward direction does not use completeness of $X$: in *any* metri
 1. *Bounded functions.* For any set $X$, the space $B(X) = \{f : X \to \mathbb R \mid f \text{ bounded}\}$ with $\|f\|_\infty = \sup_{x \in X} |f(x)|$ is a Banach space, by the argument of [Example 2.4](#r-2-4) without the continuity step.
 2. *Bounded continuous functions.* If $X$ is a topological space, $C_b(X) = \{f \in B(X) \mid f \text{ continuous}\}$ is a closed subspace of $B(X)$, since uniform limits of continuous functions are continuous. By [Proposition 2.6](#r-2-6) it is a Banach space. If $X$ is compact, every continuous $f : X \to \mathbb R$ is bounded, since $|f|$ attains its maximum on $X$; so then $C(X) = C_b(X)$, and $C(X)$ with $\|\cdot\|_\infty$ is a Banach space.
 3. *Continuously differentiable functions.* $C^1([0,1])$ with $\|f\|_{C^1} = \max\{\|f\|_\infty, \|f'\|_\infty\}$ is a Banach space.
-4. *$L^p$ spaces.* For $p \in [1, \infty)$ and a measure space $(X, \mathcal A, \mu)$, the space $L^p(X, \mathcal A, \mu)$ of [Definition 1.20](lecture-01.qmd#r-1-20) is a Banach space [[3, Ch. 9]](#ref-3).
+4. *$L^p$ spaces.* For $p \in [1, \infty)$ and a measure space $(X, \mathcal A, \mu)$, the space $L^p(X, \mathcal A, \mu)$ of [Definition 1.14](lecture-01.qmd#r-1-14) is a Banach space [[3, Ch. 9]](#ref-3).
 5. *Essentially bounded functions.* Let $(X, \mathcal B, \mu)$ be a measure space. Set
 $$\mathscr L^\infty(X) := \{f \in B(X) : f \text{ measurable}\}.$$
 Then $(\mathscr L^\infty(X), \|\cdot\|_\infty)$ is a Banach space by (1) and [Proposition 2.6](#r-2-6), since it is a closed subspace of $B(X)$: a uniform limit is in particular a pointwise limit, and pointwise limits of measurable functions are measurable ([IT Proposition 5.6](../integration-theory/lecture-05.html#r-5-6)). Set
@@ -160,10 +160,10 @@ so $(f_n)$ is Cauchy in $\|\cdot\|_\infty$. But $f \notin C^1[0,1]$, as it is no
 
 If $(V, \|\cdot\|)$ is a Banach space and $W \subseteq V$ is a closed subspace, then the quotient space $V/W$ with the quotient norm
 $$\|v + W\|_{V/W} = \inf_{w \in W} \|v + w\|$$
-of [Lemma 1.19](lecture-01.qmd#r-1-19) is a Banach space.
+of [Lemma 1.13](lecture-01.qmd#r-1-13) is a Banach space.
 :::
 
-The hypothesis that $W$ is closed cannot be dropped; see [Example 2.20](#r-2-20).
+The hypothesis that $W$ is closed cannot be dropped; see [Example 2.21](#r-2-21).
 
 ## Incomplete spaces and completions
 
@@ -192,7 +192,7 @@ A subset $B \subseteq V$ of a vector space $V$ is a *Hamel basis* if
 The *dimension* of $V$ is the cardinality of a Hamel basis.
 :::
 
-This is the notion of basis from linear algebra, used for instance in [Theorem 1.12](lecture-01.qmd#r-1-12). The emphasis is on *finite*: no limits are involved, so the definition makes sense without any norm.
+This is the notion of basis from linear algebra, used for instance in [Theorem 0.3](lecture-00.qmd#r-0-3). The emphasis is on *finite*: no limits are involved, so the definition makes sense without any norm.
 
 ::: {#r-2-13 .callout-tip .remark-box}
 
@@ -224,24 +224,37 @@ An incomplete space can always be enlarged to a complete one.
 Let $(V, \|\cdot\|)$ be a normed vector space. Then there exists a Banach space $(B, \|\cdot\|)$ which contains $V$ as a dense subspace, and whose norm restricts to the original norm on $V$.
 :::
 
-Recall that $V \subseteq B$ is *dense* if every point of $B$ can be approximated arbitrarily well by points of $V$, as $\mathbb Q \subseteq \mathbb R$. The completion is *unique up to isometric isomorphism*: if $B$ and $B'$ are two completions of $V$, the identity on $V$ extends to a linear bijection $B \to B'$ that preserves the norm. This is because every point of $B$ is a limit of a Cauchy sequence in $V$, and that sequence also converges in $B'$.
+::: {#r-2-16 .callout-note .definition-box}
 
-::: {#r-2-16 .callout-caution .example-box}
+#### **Definition 2.16** (Isometry).
 
-#### **Example 2.16** ($C_0(\mathbb R)$ is a Banach space).
+Let $V, W$ be normed spaces. A map $\varphi : V \to W$ is *isometric* (an *isometry*) if $\|\varphi(x) - \varphi(y)\| = \|x - y\|$ for all $x, y \in V$. For linear $\varphi$ this is the same as $\|\varphi(x)\| = \|x\|$ for all $x \in V$. A bijective linear isometry is called an *isometric isomorphism*.
 
-Let $C_0(\mathbb R) = \{f : \mathbb R \to \mathbb R \text{ continuous} \mid f(x) \to 0 \text{ as } |x| \to \infty\}$, with $\|\cdot\|_\infty$.
-
-- *Subspace of $C_b(\mathbb R)$.* Every $f \in C_0(\mathbb R)$ is bounded: there is $R$ with $|f(x)| \leq 1$ for $|x| > R$, and on the compact interval $[-R, R]$, $f$ is continuous and hence bounded. If $f, g \to 0$ at infinity, so does $\lambda f + g$. So $C_0(\mathbb R)$ is a subspace of the Banach space $C_b(\mathbb R)$ ([Example 2.8](#r-2-8)).
-- *Closed.* Let $f_n \in C_0(\mathbb R)$ with $f_n \to f$ in $C_b(\mathbb R)$; the uniform limit $f$ is again continuous and bounded. It remains to show that $f$ vanishes at infinity. Let $\varepsilon > 0$. Pick $n$ with $\|f - f_n\|_\infty < \varepsilon/2$, and then $R$ with $|f_n(x)| < \varepsilon/2$ for $|x| > R$. For $|x| > R$,
-$$|f(x)| \leq |f(x) - f_n(x)| + |f_n(x)| < \tfrac{\varepsilon}{2} + \tfrac{\varepsilon}{2} = \varepsilon.$$
-
-So $f \in C_0(\mathbb R)$, and $C_0(\mathbb R)$ is a closed subspace of $C_b(\mathbb R)$, hence a Banach space by [Proposition 2.6](#r-2-6).
+An isometry is always injective: if $\varphi(x) = \varphi(y)$, then $\|x - y\| = \|\varphi(x) - \varphi(y)\| = 0$, so $x = y$.
 :::
+
+Recall that $V \subseteq B$ is *dense* if every point of $B$ can be approximated arbitrarily well by points of $V$, as $\mathbb Q \subseteq \mathbb R$. The completion is *unique up to isometric isomorphism*: if $B$ and $B'$ are two completions of $V$, the identity on $V$ extends to a linear bijection $B \to B'$ that preserves the norm. This is because every point of $B$ is a limit of a Cauchy sequence in $V$, and that sequence also converges in $B'$.
 
 ::: {#r-2-17 .callout-caution .example-box}
 
-#### **Example 2.17** (Completing the compactly supported functions).
+#### **Example 2.17** ($C_0(\mathbb R)$ is a Banach space).
+
+Let $C_0(\mathbb R) = \{f : \mathbb R \to \mathbb R \text{ continuous} \mid f(x) \to 0 \text{ as } |x| \to \infty\}$, with $\|\cdot\|_\infty$.
+
+- *(a) $C_0(\mathbb R) \subseteq C_b(\mathbb R)$.* Every $f \in C_0(\mathbb R)$ is continuous, so we only need that it is bounded. Since $f(x) \to 0$, there is $R$ with $|f(x)| \leq 1$ for $|x| > R$. On the compact interval $[-R, R]$, the continuous $f$ is bounded, say by $M$. So $|f| \leq \max\{1, M\}$ everywhere.
+- *(b) Closed under linear combinations.* The zero function lies in $C_0(\mathbb R)$. For $f, g \in C_0(\mathbb R)$ and $\lambda \in \mathbb R$, the function $\lambda f + g$ is continuous, and it vanishes at infinity, since
+$$|\lambda f(x) + g(x)| \leq |\lambda|\, |f(x)| + |g(x)| \to 0 \qquad \text{as } |x| \to \infty.$$
+By (a) and (b), $C_0(\mathbb R)$ is a subspace of the Banach space $C_b(\mathbb R)$ ([Example 2.8](#r-2-8)).
+- *(c) Closed.* Let $f_n \in C_0(\mathbb R)$ with $f_n \to f$ in $C_b(\mathbb R)$; the uniform limit $f$ is again continuous and bounded. It remains to show that $f$ vanishes at infinity. Let $\varepsilon > 0$. Pick $n$ with $\|f - f_n\|_\infty < \varepsilon/2$, and then $R$ with $|f_n(x)| < \varepsilon/2$ for $|x| > R$. For $|x| > R$,
+$$|f(x)| \leq |f(x) - f_n(x)| + |f_n(x)| < \tfrac{\varepsilon}{2} + \tfrac{\varepsilon}{2} = \varepsilon.$$
+So $f \in C_0(\mathbb R)$.
+
+Thus $C_0(\mathbb R)$ is a closed subspace of $C_b(\mathbb R)$, hence a Banach space by [Proposition 2.6](#r-2-6).
+:::
+
+::: {#r-2-18 .callout-caution .example-box}
+
+#### **Example 2.18** (Completing the compactly supported functions).
 
 Let $C_c(\mathbb R)$ be the space of continuous functions $f : \mathbb R \to \mathbb R$ with compact support, with $\|\cdot\|_\infty$. It is not complete. Let $f(x) = e^{-|x|}$ and
 $$f_n(x) = \max\bigl(e^{-|x|} - e^{-n}, 0\bigr),$$
@@ -249,7 +262,8 @@ which is continuous and supported in $[-n, n]$ ([@fig-l02-truncation]). Since $0
 
 The completion of $C_c(\mathbb R)$ is
 $$C_0(\mathbb R) = \{f : \mathbb R \to \mathbb R \text{ continuous} \mid f(x) \to 0 \text{ as } |x| \to \infty\},$$
-the continuous functions that vanish at infinity. By [Example 2.16](#r-2-16), $C_0(\mathbb R)$ is a Banach space, and $C_c(\mathbb R) \subseteq C_0(\mathbb R)$ is dense, since every $f \in C_0(\mathbb R)$ is the uniform limit of continuous cut-offs $f\chi_n$, where $\chi_n$ is continuous, equals $1$ on $[-n, n]$ and vanishes outside $[-n-1, n+1]$.
+the continuous functions that vanish at infinity. By [Example 2.17](#r-2-17), $C_0(\mathbb R)$ is a Banach space, and $C_c(\mathbb R) \subseteq C_0(\mathbb R)$ is dense: given $f \in C_0(\mathbb R)$ and $\varepsilon > 0$, there is $R > 0$ with $|f(x)| < \varepsilon$ for $|x| \geq R$. Take $g = f\chi_R$, where $\chi_R$ is continuous, $0 \leq \chi_R \leq 1$, equals $1$ on $[-R, R]$ and vanishes outside $[-R-1, R+1]$. Then $g \in C_c(\mathbb R)$, and since $f - g = f(1 - \chi_R)$ vanishes on $[-R, R]$,
+$$\|f - g\|_\infty = \sup_{|x| \geq R} |f(x)|\,(1 - \chi_R(x)) \leq \varepsilon.$$
 :::
 
 ::: {#fig-l02-truncation}
@@ -262,16 +276,16 @@ The function $e^{-|x|}$ (dashed) and the compactly supported approximations $f_1
 
 ::: {.callout-tip .remark-box}
 
-#### **Remark 2.18** ($C_b(\mathbb R)$ contains $C_c(\mathbb R)$ and is complete, but is not its completion).
+#### **Remark 2.19** ($C_b(\mathbb R)$ contains $C_c(\mathbb R)$ and is complete, but is not its completion).
 
 $C_c(\mathbb R)$ is also a subspace of the Banach space $C_b(\mathbb R)$, but it is *not dense* there: for the constant function $1$ and any $g \in C_c(\mathbb R)$, $\|1 - g\|_\infty \geq 1$, since $g = 0$ outside a compact set. So $C_b(\mathbb R)$ is complete, but it is not a completion of $C_c(\mathbb R)$. The closure of $C_c(\mathbb R)$ in $C_b(\mathbb R)$ is exactly $C_0(\mathbb R)$, and that closure is a completion.
 :::
 
 The polynomials of [Example 2.11](#r-2-11) are completed in the same way, by a classical theorem.
 
-::: {#r-2-19 .callout-important .theorem-box}
+::: {#r-2-20 .callout-important .theorem-box}
 
-#### **Theorem 2.19** (Weierstrass approximation theorem).[^taylor]
+#### **Theorem 2.20** (Weierstrass approximation theorem).[^taylor]
 
 If $f : [a, b] \to \mathbb R$ is continuous, then
 $$\forall \varepsilon > 0\ \exists \text{ a polynomial } p : \quad \|f - p\|_\infty < \varepsilon.$$
@@ -281,9 +295,9 @@ In [Lecture 3](lecture-03.qmd), we generalize this result to the [Stone–Weiers
 
 So the polynomials are dense in $C([a, b])$, and the completion of $(\mathbb R[x], \|\cdot\|_\infty)$ on $[0,1]$ is $C([0,1])$.
 
-::: {#r-2-20 .callout-caution .example-box}
+::: {#r-2-21 .callout-caution .example-box}
 
-#### **Example 2.20** (A quotient by a non-closed subspace).
+#### **Example 2.21** (A quotient by a non-closed subspace).
 
 Take $V = C([0,1])$ with $\|\cdot\|_\infty$, a Banach space by [Example 2.4](#r-2-4), and $W = \mathbb R[x]$, the polynomials on $[0,1]$. By [Example 2.11](#r-2-11), $W$ is a subspace that is *not closed*. By the Weierstrass theorem it is even dense, so for every $v \in V$,
 $$\|v + W\|_{V/W} = \inf_{w \in W} \|v + w\|_\infty = 0.$$
@@ -294,19 +308,19 @@ In particular $e^x + W \neq 0 + W$ as cosets, yet $\|e^x + W\|_{V/W} = 0$. The q
 
 In finite dimensions, closed and bounded sets are compact.
 
-::: {#r-2-21 .callout-important .theorem-box}
+::: {#r-2-22 .callout-important .theorem-box}
 
-#### **Theorem 2.21** (Heine–Borel in finite dimensions).
+#### **Theorem 2.22** (Heine–Borel in finite dimensions).
 
 Let $V$ be a finite-dimensional normed vector space. Then
 $$S \subseteq V \text{ is compact} \iff S \text{ is closed and bounded}.$$
 :::
 
-This holds for every norm on $V$: all norms on a finite-dimensional space are equivalent ([Proposition 1.11](lecture-01.qmd#r-1-11)), so they induce the same topology as the Euclidean norm, for which the theorem is the classical Heine–Borel theorem. In particular, the closed unit ball of a finite-dimensional normed space is compact. This fails in every infinite-dimensional space.
+This holds for every norm on $V$: all norms on a finite-dimensional space are equivalent ([Proposition 1.8](lecture-01.qmd#r-1-8)), so they induce the same topology as the Euclidean norm, for which the theorem is the classical Heine–Borel theorem. In particular, the closed unit ball of a finite-dimensional normed space is compact. This fails in every infinite-dimensional space.
 
-::: {#r-2-22 .callout-important .proposition-box}
+::: {#r-2-23 .callout-important .proposition-box}
 
-#### **Proposition 2.22** (Non-compactness of the unit ball). [[1, Prop. 2.35]](#ref-1)
+#### **Proposition 2.23** (Non-compactness of the unit ball). [[1, Prop. 2.35]](#ref-1)
 
 The closed unit ball $\overline B{}^1_V = \{v \in V \mid \|v\| \leq 1\}$ of an infinite-dimensional normed space $V$ is not compact.
 
@@ -318,7 +332,7 @@ We construct a sequence $(v_n)$ in $\overline B{}^1_V$ with
 $$\|v_n - v_m\| \geq \tfrac12 \qquad \text{for all } n \neq m.$$
 Such a sequence has no convergent subsequence, since no subsequence is Cauchy, so $\overline B{}^1_V$ is not (sequentially) compact.
 
-Choose any $v_1 \in V$ with $\|v_1\| = 1$. Suppose we have found $v_1, \ldots, v_k \in \overline B{}^1_V$ with $\|v_n - v_m\| \geq \frac12$ for $n \neq m$ in $\{1, \ldots, k\}$. Set $W = \operatorname{span}\{v_1, \ldots, v_k\}$. Then $W$ is finite-dimensional, hence complete (all norms on it are equivalent, [Proposition 1.11](lecture-01.qmd#r-1-11)), and thus closed, since a complete subset of any metric space is closed ([Example 2.7](#r-2-7)). Since $\dim V = \infty$, we have $V/W \neq \{0\}$, and by [Lemma 1.19](lecture-01.qmd#r-1-19), $V/W$ carries the quotient norm. Rescaling a nonzero coset, we can choose $v \in V$ with $\|v + W\|_{V/W} = 1$.
+Choose any $v_1 \in V$ with $\|v_1\| = 1$. Suppose we have found $v_1, \ldots, v_k \in \overline B{}^1_V$ with $\|v_n - v_m\| \geq \frac12$ for $n \neq m$ in $\{1, \ldots, k\}$. Set $W = \operatorname{span}\{v_1, \ldots, v_k\}$. Then $W$ is finite-dimensional, hence complete (all norms on it are equivalent, [Proposition 1.8](lecture-01.qmd#r-1-8)), and thus closed, since a complete subset of any metric space is closed ([Example 2.7](#r-2-7)). Since $\dim V = \infty$, we have $V/W \neq \{0\}$, and by [Lemma 1.13](lecture-01.qmd#r-1-13), $V/W$ carries the quotient norm. Rescaling a nonzero coset, we can choose $v \in V$ with $\|v + W\|_{V/W} = 1$.
 
 Since this infimum equals $1 < 2$, there is $w \in W$ with $\|v + w\| \leq 2$. Note that $v + w \neq 0$, since otherwise $v \in W$ and $\|v + W\|_{V/W} = 0$. Set
 $$v_{k+1} = \frac{v + w}{\|v + w\|}.$$
@@ -328,6 +342,7 @@ since $w - \|v + w\|\, w' \in W$. As $v_1, \ldots, v_k \in W$, we get $\|v_{k+1}
 :::
 :::
 
+In particular, for $V = X^*$ with $X$ a normed space, which is a normed space and in fact always a Banach space ([Lemma 4.8](lecture-04.qmd#r-4-8)), the closed unit ball of $X^*$ is not compact in the norm topology if $X^*$ is infinite-dimensional. It will turn out, however, that the closed unit ball can become compact in a weaker topology ([Lecture 12](lecture-12.qmd#weak-topologies) and [Lecture 13](lecture-13.qmd#r-13-1)).
 
 [^taylor]: One has to be careful here. The theorem only says that the polynomials are *dense* in $(C[a,b], \|\cdot\|_\infty)$: every continuous function can be approximated arbitrarily well in the *uniform* sense, i.e. in the supremum norm. It does not say that any fixed method of approximation works; that has to be shown separately. A common example is the Taylor series: a continuous, nowhere differentiable function has no Taylor series.
 

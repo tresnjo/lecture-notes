@@ -1,0 +1,312 @@
+# Preliminaries {.unnumbered}
+
+This chapter collects background used throughout the notes: fields, finite-dimensional vector spaces, basic topology and the Bolzano–Weierstrass theorem.
+
+## Fields
+
+::: {#r-0-1 .callout-note .definition-box}
+
+#### **Definition 0.1** (Field). [[1]](#ref-1)
+
+A *field* is a set $F$ together with two binary operations $+$ and $\cdot$, such that $F$ is closed under each ($a + b \in F$ and $a \cdot b \in F$ for all $a, b \in F$), and the following five axioms hold for all $a, b, c \in F$:
+
+1. *Commutativity.* $a + b = b + a$ and $a \cdot b = b \cdot a$.
+2. *Associativity.* $(a + b) + c = a + (b + c)$ and $(a \cdot b) \cdot c = a \cdot (b \cdot c)$.
+3. *Existence of identities.* There exist distinct elements $0$ and $1$ in $F$ such that $0 + a = a$ and $1 \cdot a = a$.
+4. *Existence of inverses.* For each $a$ in $F$ and nonzero $b$ in $F$, there exist $c, d$ in $F$ such that $a + c = 0$ and $b \cdot d = 1$.
+5. *Distributivity.* $a \cdot (b + c) = a \cdot b + a \cdot c$.
+:::
+
+::: {#r-0-2 .callout-caution .example-box}
+
+#### **Example 0.2** (Fields and non-fields).
+
+With the usual addition and multiplication:
+
+1. *$\mathbb Q$ is a field.* Sums and products of fractions are fractions, $-\frac pq$ is the additive inverse of $\frac pq$, and for $\frac pq \neq 0$ the multiplicative inverse is $\frac qp \in \mathbb Q$.
+2. *$\mathbb R$ is a field.*
+3. *The irrationals $\mathbb R \setminus \mathbb Q$ are not a field.* They are not closed under either operation: $\sqrt 2 + (-\sqrt 2) = 0$ and $\sqrt 2 \cdot \sqrt 2 = 2$ are rational. They also contain neither $0$ nor $1$.
+4. *$\mathbb Z$ is not a field.* Axioms 1, 2, 3 and 5 hold, and every integer has an additive inverse, but $2$ has no multiplicative inverse in $\mathbb Z$: the only candidate is $\frac12 \notin \mathbb Z$. So axiom 4 fails.
+:::
+
+In these notes, the field of scalars is $\mathbb F = \mathbb R$ or $\mathbb F = \mathbb C$.
+
+## Finite-dimensional vector spaces
+
+::: {#r-0-3 .callout-important .theorem-box}
+
+#### **Theorem 0.3** (Finite-dimensional vector spaces are isomorphic to $\mathbb R^n$).
+
+Let $V$ be a finite-dimensional vector space over $\mathbb R$ with $\dim V = n$. Then $V \cong \mathbb R^n$.
+
+::: {.callout-note .proof-box collapse="true"}
+
+#### Proof
+
+Since $\dim V = n$, there exists a basis $\{e_1, \ldots, e_n\}$ of $V$. Define
+$$T : \mathbb R^n \to V, \qquad T(\alpha_1, \ldots, \alpha_n) = \sum_{k=1}^n \alpha_k e_k.$$
+
+**Linearity.** For $x = (\alpha_1, \ldots, \alpha_n)$, $y = (\beta_1, \ldots, \beta_n) \in \mathbb R^n$ and $\lambda \in \mathbb R$,
+$$T(x + \lambda y) = \sum_{k=1}^n (\alpha_k + \lambda \beta_k) e_k = T(x) + \lambda T(y).$$
+
+**Surjectivity.** Since $\{e_1, \ldots, e_n\}$ spans $V$, every $v \in V$ can be written $v = \sum_k \alpha_k e_k = T(\alpha_1, \ldots, \alpha_n)$.
+
+**Injectivity.** For a linear map, $T(x) = T(y) \Rightarrow x = y$ amounts to $T(x) = 0 \Rightarrow x = 0$. If $T(x) = \sum_k \alpha_k e_k = 0$, linear independence of the basis gives $\alpha_k = 0$ for all $k$, so $\ker T = \{0\}$.
+
+Hence $T$ is a bijective linear map, i.e. a linear isomorphism, and $V \cong \mathbb R^n$. $\square$
+:::
+:::
+
+::: {#r-0-4 .callout-important .theorem-box}
+
+#### **Theorem 0.4** (Injective implies surjective in finite dimensions).
+
+Let $V, W$ be finite-dimensional vector spaces with $\dim V = \dim W = n$, and let $T : V \to W$ be an injective linear map. Then $T$ is surjective, hence a linear isomorphism.
+
+::: {.callout-note .proof-box collapse="true"}
+
+#### Proof
+
+By the rank–nullity theorem,
+$$\dim V = \dim \ker T + \dim \operatorname{im} T.$$
+Since $T$ is injective, $\ker T = \{0\}$, so $\dim \operatorname{im} T = \dim V = n$. Thus $\operatorname{im} T$ is a subspace of $W$ of dimension $n = \dim W$. A basis of $\operatorname{im} T$ consists of $n$ linearly independent vectors in $W$, hence is a basis of $W$, so $\operatorname{im} T = W$. $\square$
+:::
+:::
+
+## Topology
+
+::: {#r-0-5 .callout-note .definition-box}
+
+#### **Definition 0.5** (Topological space).
+
+A *topological space* is a pair $(X, \mathcal O)$, where $\mathcal O \subseteq \mathcal P(X)$ is a *topology* on $X$, meaning
+
+1. $\emptyset, X \in \mathcal O$;
+2. $O, O' \in \mathcal O \Rightarrow O \cap O' \in \mathcal O$ (closed under finite intersections);
+3. $\{O_i\}_{i \in I} \subseteq \mathcal O \Rightarrow \bigcup_{i \in I} O_i \in \mathcal O$ (closed under arbitrary unions).
+
+The elements of $\mathcal O$ are called *open sets*, and a set is called *closed* if its complement is open.
+:::
+
+Open and closed are not opposites: $\emptyset$ and $X$ are always both, and in any topology the majority of sets are typically neither open nor closed, such as $[0, 1) \subseteq \mathbb R$.
+
+Given a metric $d$ on a set $X$, we induce a topology as follows.
+
+::: {#r-0-6 .callout-note .definition-box}
+
+#### **Definition 0.6** (Metric topology).
+
+Given a metric space $(X, d)$, the *topology induced by $d$* is
+$$\mathcal O_d = \{ U \subseteq X \mid \forall x \in U\ \exists \varepsilon > 0 : B_\varepsilon(x) \subseteq U \},$$
+where $B_\varepsilon(x) = \{ y \in X \mid d(x, y) < \varepsilon \}$ is the open ball of radius $\varepsilon$ centred at $x$.
+
+::: {.callout-note .proof-box collapse="true"}
+
+#### Proof that $\mathcal O_d$ is a topology
+
+**$\emptyset$ and $X$.** The condition is vacuous for $\emptyset$, and every ball $B_\varepsilon(x)$ lies in $X$.
+
+**Finite intersections.** Let $U, U' \in \mathcal O_d$ and $x \in U \cap U'$. There are $\varepsilon, \varepsilon' > 0$ with $B_\varepsilon(x) \subseteq U$ and $B_{\varepsilon'}(x) \subseteq U'$. With $\delta = \min(\varepsilon, \varepsilon')$ we get $B_\delta(x) \subseteq U \cap U'$, so $U \cap U' \in \mathcal O_d$.
+
+**Arbitrary unions.** Let $\{U_i\}_{i \in I} \subseteq \mathcal O_d$ and $x \in \bigcup_i U_i$. Then $x \in U_j$ for some $j$, and some ball $B_\varepsilon(x) \subseteq U_j \subseteq \bigcup_i U_i$. Hence $\bigcup_i U_i \in \mathcal O_d$. $\square$
+:::
+:::
+
+So a set is open when every one of its points has a small ball around it that stays inside the set ([@fig-l01-open-set]).
+
+::: {#fig-l01-open-set}
+```{=html}
+<div class="themed-figure" style="max-width: 380px; margin: 0 auto;"><img src="images/l01-open-set-light.svg" class="light-content figure-img" alt="An open set U with a ball of radius epsilon around a point x contained in U, and a smaller ball around a point y close to the edge."><img src="images/l01-open-set-dark.svg" class="dark-content figure-img" alt="An open set U with a ball of radius epsilon around a point x contained in U, and a smaller ball around a point y close to the edge."></div>
+```
+
+An open set $U$: every point has a ball around it inside $U$. Points near the edge, like $y$, need a smaller radius.
+:::
+
+::: {#r-0-7 .callout-note .definition-box}
+
+#### **Definition 0.7** (Continuous map).
+
+A map $f : X \to Y$ between topological spaces $(X, \mathcal O_X)$ and $(Y, \mathcal O_Y)$ is *continuous* if preimages of open sets are open:
+$$U \in \mathcal O_Y \implies f^{-1}(U) \in \mathcal O_X.$$
+:::
+
+This is the same idea as for measurable functions ([IT Definition 5.2](../integration-theory/lecture-05.html#r-5-2)) in integration theory, where preimages of measurable sets are required to be measurable. There the structure on the sets is a $\sigma$-algebra; here it is a topology instead.
+
+::: {#r-0-8 .callout-note .definition-box}
+
+#### **Definition 0.8** (Hausdorff space).
+
+A topological space $(X, \mathcal O)$ is *Hausdorff* if for all $x \neq y$ in $X$ there exist open sets $U_x, U_y \in \mathcal O$ with $x \in U_x$, $y \in U_y$ and $U_x \cap U_y = \emptyset$.
+:::
+
+In other words, any two distinct points can be separated by neighbourhoods that do not intersect ([@fig-l01-hausdorff]). The standard topology on $\mathbb R$ is Hausdorff. Unless otherwise stated, we assume throughout that topological spaces are Hausdorff. An exception is the topology induced by a semi-norm ([Remark 1.10](lecture-01.qmd#r-1-10)).
+
+Hausdorff is an important property whenever we want to do analysis, since it gives uniqueness of limits. Here $x_n \to x$ means that every open set containing $x$ contains $x_n$ for all sufficiently large $n$. If the same sequence converged to two points $x \neq y$, take disjoint open sets $U_x \ni x$ and $U_y \ni y$. Then $x_n \in U_x$ for $n \geq N_1$ and $x_n \in U_y$ for $n \geq N_2$, so $x_n \in U_x \cap U_y = \emptyset$ for $n \geq \max(N_1, N_2)$, a contradiction.
+
+::: {#r-0-9 .callout-caution .example-box}
+
+#### **Example 0.9** (A non-Hausdorff space).
+
+Let $X = \mathbb R$ and
+$$\mathcal O = \{\emptyset, \mathbb R\} \cup \{(a, \infty) \mid a \in \mathbb R\}.$$
+This is a topology, but it is not Hausdorff: for $x < y$, every open set containing $x$ is of the form $(a, \infty)$ with $a < x$ (or $\mathbb R$), and so also contains $y$.
+:::
+
+::: {#fig-l01-hausdorff}
+```{=html}
+<div class="themed-figure" style="max-width: 560px; margin: 0 auto;"><img src="images/l01-hausdorff-light.svg" class="light-content figure-img" alt="Left: two points with disjoint neighbourhoods. Right: on the real line with the rays (a, infinity) as open sets, every open set containing x also contains the larger point y."><img src="images/l01-hausdorff-dark.svg" class="dark-content figure-img" alt="Left: two points with disjoint neighbourhoods. Right: on the real line with the rays (a, infinity) as open sets, every open set containing x also contains the larger point y."></div>
+```
+
+Left: in a Hausdorff space, $x$ and $y$ have disjoint neighbourhoods. Right: in Example 0.9, every open set $(a, \infty)$ containing $x$ also contains every $y > x$.
+:::
+
+::: {#r-0-10 .callout-important .lemma-box}
+
+#### **Lemma 0.10** (Compactness and continuous maps).
+
+Let $X, Y$ be topological spaces and $f : X \to Y$ continuous.
+
+1. If $X$ is compact and $C \subseteq X$ is closed, then $C$ is compact.
+2. If $K \subseteq X$ is compact, then $f(K)$ is compact.
+3. If $X$ is a metric space, then every compact $K \subseteq X$ is closed.
+
+::: {.callout-note .proof-box collapse="true"}
+
+#### Proof
+
+*1.* Let $\{U_i\}$ be an open cover of $C$. Since $C$ is closed, $X \setminus C$ is open, and $\{U_i\} \cup \{X \setminus C\}$ is an open cover of $X$. As $X$ is compact, finitely many of these sets cover $X$. Removing $X \setminus C$, which contains no point of $C$, the remaining finitely many $U_i$ still cover $C$.
+
+*2.* Let $\{V_i\}$ be an open cover of $f(K)$. Since $f$ is continuous, each $f^{-1}(V_i)$ is open, and these sets cover $K$: for $k \in K$, $f(k)$ lies in some $V_i$, so $k \in f^{-1}(V_i)$. As $K$ is compact, $K \subseteq f^{-1}(V_1) \cup \cdots \cup f^{-1}(V_n)$ for finitely many of them. Pushing forward, every $y = f(k) \in f(K)$ lies in some $V_i$ with $i \leq n$, so $f(K) \subseteq V_1 \cup \cdots \cup V_n$.
+
+*3.* Let $x \in \overline K$, say $x = \lim_n k_n$ with $k_n \in K$. Since $K$ is compact, a subsequence $(k_{n_j})$ converges to some $k \in K$. Limits in a metric space are unique, so $x = k \in K$. Hence $\overline K = K$. $\square$
+:::
+:::
+
+## Bolzano–Weierstrass
+
+::: {#r-0-11 .callout-important .theorem-box}
+
+#### **Theorem 0.11** (Bolzano–Weierstrass).
+
+Every bounded sequence in $\mathbb R^d$ has a convergent subsequence.
+:::
+
+Since a limit of points in a closed set stays in the set, Theorem 0.11 gives the *Heine–Borel theorem*: closed and bounded subsets of $\mathbb R^d$ are (sequentially) compact.
+
+## Product topology
+
+::: {#r-0-12 .callout-note .definition-box}
+
+#### **Definition 0.12** (Product topology). [[2, §19]](#ref-2)
+
+Let $(X_i)_{i \in I}$ be topological spaces, for an arbitrary index set $I$. The *product topology* on
+$$\prod_{i \in I} X_i = \{(x_i)_{i \in I} : x_i \in X_i \text{ for all } i \in I\}$$
+is the weakest topology such that each projection $\pi_j : \prod_{i \in I} X_i \to X_j$, $(x_i)_{i \in I} \mapsto x_j$, is continuous, for $j \in I$. It is also referred to as the *Tychonoff topology*.
+:::
+
+::: {#r-0-13 .callout-important .theorem-box}
+
+#### **Theorem 0.13** (Tychonoff's theorem). [[2, Thm. 37.3]](#ref-2)
+
+Let $(X_i)_{i \in I}$ be compact topological spaces, for an arbitrary index set $I$. Then $\prod_{i \in I} X_i$ is compact in the product topology.
+:::
+
+## Convex hulls
+
+::: {#r-0-14 .callout-note .definition-box}
+
+#### **Definition 0.14** (Convex hull).
+
+Let $V$ be a vector space over $\mathbb F$ and $S \subseteq V$. A *convex combination* of $x_1, \ldots, x_n \in S$ is a vector $\sum_{j=1}^n t_j x_j$ with $t_j \geq 0$ and $\sum_{j=1}^n t_j = 1$. The *convex hull* $\operatorname{conv}(S)$ of $S$ is the set of all convex combinations of points of $S$. It is the smallest convex set ([Definition 1.1](lecture-01.qmd#r-1-1)) containing $S$. If $V$ is a normed space, the *closed convex hull* $\overline{\operatorname{conv}}(S)$ is the closure of $\operatorname{conv}(S)$, the smallest closed convex set containing $S$.
+:::
+
+::: {#fig-l00-convex-hull}
+```{=html}
+<div id="viz-convex-hull" class="viz"></div>
+<script>
+(function() {
+  if (typeof React === 'undefined') return;
+  const { useState, useRef, useMemo } = React;
+  // The convex hull of a finite set S in R^2: click to add a point, drag to move it, double-click a point to remove it.
+  // "Show convex combinations" samples random convex combinations of points of S; they fill out exactly conv(S).
+  const INIT = [[-2.2, -1.1], [0.4, -1.5], [2.1, -0.3], [1.1, 1.5], [-1.6, 1.2], [-0.5, 0.2], [0.9, 0.1], [-0.2, -0.7]];
+  const hull = (P) => {
+    const idx = P.map((p, i) => i).sort((a, b) => P[a][0] - P[b][0] || P[a][1] - P[b][1]);
+    if (idx.length < 3) return idx;
+    const cr = (o, a, b) => (P[a][0] - P[o][0]) * (P[b][1] - P[o][1]) - (P[a][1] - P[o][1]) * (P[b][0] - P[o][0]);
+    const lo = [], up = [];
+    for (const i of idx) { while (lo.length >= 2 && cr(lo[lo.length - 2], lo[lo.length - 1], i) <= 1e-12) lo.pop(); lo.push(i); }
+    for (const i of idx.slice().reverse()) { while (up.length >= 2 && cr(up[up.length - 2], up[up.length - 1], i) <= 1e-12) up.pop(); up.push(i); }
+    return lo.slice(0, -1).concat(up.slice(0, -1));
+  };
+  function Hull() {
+    const BLUE = "#5a88c8", PLUM = "#9a5a8f", GOLD = "#b08a1e", BORDER = "rgba(128,128,128,0.35)";
+    const TEXT = "var(--bs-body-color, #222)", MUTED = "var(--bs-secondary-color, #777)", BG = "var(--bs-body-bg, #fff)";
+    const PAL = '"Palatino Linotype", Palatino, "Book Antiqua", "URW Palladio L", "TeX Gyre Pagella", P052, serif';
+    const [P, setP] = useState(INIT);
+    const [show, setShow] = useState(false);
+    const [seed, setSeed] = useState(1);
+    const W = 560, H = 330, S = 3.2, sc = W / (2 * S) * 0.92, cx = W / 2, cy = H / 2;
+    const X = (x) => cx + x * sc, Y = (y) => cy - y * sc;
+    const H_ = hull(P), onHull = new Set(H_);
+    const samples = useMemo(() => {
+      if (!show || P.length === 0) return [];
+      let s = seed * 9301 + 49297; const rnd = () => (s = (s * 9301 + 49297) % 233280) / 233280;
+      const out = [];
+      for (let k = 0; k < 500; k++) {
+        const m = 1 + Math.floor(rnd() * Math.min(3, P.length));
+        const ids = Array.from({ length: m }, () => Math.floor(rnd() * P.length));
+        const e = ids.map(() => -Math.log(rnd() + 1e-12)), z = e.reduce((a, b) => a + b, 0);
+        let x = 0, y = 0; ids.forEach((i, j) => { x += e[j] / z * P[i][0]; y += e[j] / z * P[i][1]; });
+        out.push([x, y]);
+      }
+      return out;
+    }, [show, P, seed]);
+    const svg = useRef(null), drag = useRef(null), moved = useRef(false);
+    const toWorld = (ev) => { const r = svg.current.getBoundingClientRect(); return [((ev.clientX - r.left) / r.width * W - cx) / sc, (cy - (ev.clientY - r.top) / r.height * H) / sc]; };
+    const clamp = (w) => [Math.max(-S * 0.98, Math.min(S * 0.98, w[0])), Math.max(-1.9, Math.min(1.9, w[1]))];
+    const nearest = (w) => { let b = -1, d = 0.22; P.forEach((p, i) => { const q = Math.hypot(p[0] - w[0], p[1] - w[1]); if (q < d) { d = q; b = i; } }); return b; };
+    const down = (ev) => {
+      ev.preventDefault(); const w = toWorld(ev), i = nearest(w); moved.current = false;
+      if (i >= 0) { drag.current = i; ev.currentTarget.setPointerCapture(ev.pointerId); }
+      else { setP(P.concat([clamp(w)])); }
+    };
+    const move = (ev) => { if (drag.current === null) return; moved.current = true; const w = clamp(toWorld(ev)), i = drag.current; setP((Q) => Q.map((p, j) => j === i ? w : p)); };
+    const up = () => { drag.current = null; };
+    const dbl = (ev) => { const i = nearest(toWorld(ev)); if (i >= 0 && P.length > 1) setP(P.filter((_, j) => j !== i)); };
+    const btn = (on) => ({ font: "inherit", fontFamily: PAL, fontSize: 16, padding: "1px 2px", margin: "0 12px 0 0", background: "transparent", color: on ? TEXT : MUTED,
+      border: "none", borderBottom: "1.5px solid " + (on ? GOLD : "transparent"), borderRadius: 0, cursor: "pointer" });
+    const poly = H_.map((i) => X(P[i][0]).toFixed(1) + "," + Y(P[i][1]).toFixed(1)).join(" ");
+    const it = (s) => el("span", { style: { fontStyle: "italic" } }, s);
+    return el("div", { style: { fontFamily: PAL, color: TEXT } },
+      el("div", { style: { marginBottom: 4 } },
+        el("button", { style: btn(show), onClick: () => { setShow(!show); setSeed(seed + 1); } }, "show convex combinations"),
+        el("button", { style: btn(false), onClick: () => { setP(INIT); setShow(false); } }, "reset")),
+      el("svg", { ref: svg, width: "100%", viewBox: "0 0 " + W + " " + H, style: { display: "block", touchAction: "none", userSelect: "none", WebkitUserSelect: "none", cursor: "crosshair" },
+          onPointerDown: down, onPointerMove: move, onPointerUp: up, onPointerCancel: up, onDoubleClick: dbl },
+        el("rect", { x: 1, y: 1, width: W - 2, height: H - 2, fill: "none", stroke: BORDER }),
+        H_.length >= 3 && el("polygon", { points: poly, fill: BLUE, fillOpacity: 0.16, stroke: BLUE, strokeWidth: 2, strokeLinejoin: "round" }),
+        H_.length === 2 && el("line", { x1: X(P[H_[0]][0]), y1: Y(P[H_[0]][1]), x2: X(P[H_[1]][0]), y2: Y(P[H_[1]][1]), stroke: BLUE, strokeWidth: 2 }),
+        samples.map((q, k) => el("circle", { key: "s" + k, cx: X(q[0]), cy: Y(q[1]), r: 1.6, fill: GOLD, fillOpacity: 0.7 })),
+        P.map((p, i) => el("circle", { key: i, cx: X(p[0]), cy: Y(p[1]), r: onHull.has(i) ? 6.5 : 4.5, fill: PLUM, stroke: BG, strokeWidth: 1.5, style: { cursor: "grab" } }))
+      ),
+      el("div", { style: { display: "flex", gap: 22, flexWrap: "wrap", fontSize: 16, marginTop: 4, justifyContent: "center", fontVariantNumeric: "lining-nums" } },
+        el("span", { style: { color: PLUM } }, "|", it("S"), "| = ", P.length),
+        el("span", { style: { color: BLUE } }, "corners of conv(", it("S"), ") = ", H_.length),
+        el("span", { style: { color: MUTED, fontStyle: "italic" } }, "click to add, drag to move, double-click to remove"))
+    );
+  }
+  var el = React.createElement;
+  var root = document.getElementById('viz-convex-hull');
+  if (root) ReactDOM.createRoot(root).render(React.createElement(Hull));
+})();
+</script>
+```
+
+The convex hull of a finite set $S$ of points (dots) is the shaded polygon; its corners are drawn larger. Click to add a point, drag to move one, and double-click to remove one. "Show convex combinations" draws random convex combinations of points of $S$, which all land in $\operatorname{conv}(S)$.
+:::
+
+## References {.unnumbered}
+
+1. []{#ref-1}Abide By Reason, *What is a Field? A Quick Explanation | Linear Algebra*, video lecture. [youtube.com](https://www.youtube.com/watch?v=PsQNU7xrRG8)
+2. []{#ref-2}J. R. Munkres, *Topology*, 2nd edition, Prentice Hall, 2000. §19 and §37.

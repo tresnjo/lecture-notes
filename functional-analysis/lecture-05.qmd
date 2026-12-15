@@ -158,7 +158,7 @@ Conversely, a norm comes from an inner product if and only if it satisfies the p
 
 No. $(\mathbb R^2, \|\cdot\|_1)$ is finite-dimensional and complete, but it is not a Hilbert space: for $v = (1, 0)$ and $w = (0, 1)$,
 $$\|v + w\|_1^2 + \|v - w\|_1^2 = 8 \neq 4 = 2\|v\|_1^2 + 2\|w\|_1^2,$$
-so $\|\cdot\|_1$ fails the parallelogram identity, and no inner product can induce it. However, every finite-dimensional *inner product* space is a Hilbert space, since every finite-dimensional normed space is complete: all norms on it are equivalent ([Proposition 1.11](lecture-01.qmd#r-1-11)), and it is complete for the Euclidean norm.
+so $\|\cdot\|_1$ fails the parallelogram identity, and no inner product can induce it. However, every finite-dimensional *inner product* space is a Hilbert space, since every finite-dimensional normed space is complete: all norms on it are equivalent ([Proposition 1.8](lecture-01.qmd#r-1-8)), and it is complete for the Euclidean norm.
 :::
 
 ::: {#r-5-10 .callout-caution .example-box}
@@ -169,7 +169,7 @@ so $\|\cdot\|_1$ fails the parallelogram identity, and no inner product can indu
 $$\langle v, w \rangle = \sum_{i=1}^d v_i \overline{w_i}, \qquad \|v\|_2 = \Bigl(\sum_{i=1}^d |v_i|^2\Bigr)^{1/2}.$$
 2. $\ell^2(\mathbb N)$, the square-summable sequences, with
 $$\langle v, w \rangle = \sum_{i=1}^\infty v_i \overline{w_i}, \qquad \|v\|_2 = \Bigl(\sum_{i=1}^\infty |v_i|^2\Bigr)^{1/2}.$$
-3. $L^2_\mu(X)$ for a measure space $(X, \mathcal B, \mu)$ ([Definition 1.20](lecture-01.qmd#r-1-20)), with
+3. $L^2_\mu(X)$ for a measure space $(X, \mathcal B, \mu)$ ([Definition 1.14](lecture-01.qmd#r-1-14)), with
 $$\langle f, g \rangle = \int_X f \overline g \, d\mu, \qquad \|f\|_2 = \Bigl(\int_X |f|^2 \, d\mu\Bigr)^{1/2}.$$
 The inner product is well defined: $(|f| - |g|)^2 \geq 0$ gives $2|f||g| \leq |f|^2 + |g|^2$, so
 $$\int_X |f \overline g| \, d\mu \leq \frac12 \int_X |f|^2 \, d\mu + \frac12 \int_X |g|^2 \, d\mu < \infty.$$

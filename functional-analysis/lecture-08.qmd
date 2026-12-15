@@ -17,13 +17,19 @@ Let $X$ be a Baire space and $Y \subseteq X$. Then:
 
 #### Proof
 
+The argument is close to the proof of [Proposition 7.13](lecture-07.qmd#r-7-13): part 1 ($\Rightarrow$) passes to the closures $\overline{Y_n}$ as in (1) $\Rightarrow$ (2) there, and part 2 takes complements as in (2) $\Leftrightarrow$ (3).
+
 *1. ($\Rightarrow$)* If $Y$ is meagre, write $Y = \bigcup_{n=1}^\infty Y_n$ with each $Y_n$ nowhere dense. Set
 $$F := \bigcup_{n=1}^\infty \overline{Y_n}.$$
 Then $F$ is $F_\sigma$ (a countable union of closed sets), and $Y \subseteq F$. Since each $\overline{Y_n}$ is closed with empty interior ($Y_n$ nowhere dense), $F$ is a countable union of closed nowhere dense sets, so $F^\circ = \emptyset$ by the Baire property of $X$.
 
 *1. ($\Leftarrow$)* Suppose $Y \subseteq \bigcup_{n=1}^\infty C_n$ with each $C_n$ closed and $\bigl(\bigcup_n C_n\bigr)^\circ = \emptyset$. Set $Y_n := Y \cap C_n$. Since $C_n$ is closed and contains $Y_n$, it contains $\overline{Y_n}$, so
 $$\bigl(\overline{Y_n}\bigr)^\circ \subseteq C_n^\circ \subseteq \Bigl(\bigcup_n C_n\Bigr)^\circ = \emptyset,$$
-and each $Y_n$ is nowhere dense. Since $Y = \bigcup_n Y_n$, $Y$ is meagre.
+and each $Y_n$ is nowhere dense. Moreover $Y = \bigcup_n Y_n$: intersecting $Y \subseteq \bigcup_n C_n$ with $Y$ gives
+$$Y = Y \cap Y \subseteq Y \cap \bigcup_n C_n = \bigcup_n (Y \cap C_n) = \bigcup_n Y_n,$$
+and conversely each $Y_n = Y \cap C_n \subseteq Y$, so
+$$\bigcup_n Y_n = \bigcup_n (Y \cap C_n) \subseteq Y.$$
+Thus $Y$ is a countable union of nowhere dense sets, that is, $Y$ is meagre.
 
 *2.* Follows from 1 by taking complements: $Y$ co-meagre $\iff$ $X \setminus Y$ meagre $\iff$ $X \setminus Y \subseteq F$ for some $F_\sigma$-set $F$ with empty interior $\iff$ $Y \supseteq X \setminus F$, where $X \setminus F$ is a $G_\delta$-set, and dense since $F^\circ = \emptyset$ ([Example 7.12](lecture-07.qmd#r-7-12)). $\square$
 :::
@@ -33,7 +39,7 @@ and each $Y_n$ is nowhere dense. Since $Y = \bigcup_n Y_n$, $Y$ is meagre.
 
 #### **Example 8.2** (Complete metric spaces without isolated points are uncountable).
 
-Let $X$ be a nonempty complete metric space without isolated points. Then $X$ is uncountable.
+Let $X$ be a nonempty complete metric space without isolated points ([IT Definition 4.5](../integration-theory/lecture-04.html#r-4-5)). Then $X$ is uncountable.
 
 ::: {.callout-note .proof-box collapse="true"}
 
@@ -181,7 +187,7 @@ Let $X, Y$ be compact metric spaces and $f : X \to Y$ a continuous bijection. Th
 
 We show that $f$ maps closed sets to closed sets. Then for every closed $C \subseteq X$, the preimage $(f^{-1})^{-1}(C) = f(C)$ is closed, so $f^{-1}$ is continuous.
 
-Let $C \subseteq X$ be closed. Then $C$ is compact: given an open cover of $C$, adding the open set $X \setminus C$ gives an open cover of $X$, which has a finite subcover. Since $f$ is continuous, $f(C)$ is compact. A compact subset of a metric space is closed, so $f(C) \subseteq Y$ is closed. $\square$
+Let $C \subseteq X$ be closed. By [Lemma 0.10](lecture-00.qmd#r-0-10), $C$ is compact (part 1), so $f(C)$ is compact since $f$ is continuous (part 2), and hence $f(C) \subseteq Y$ is closed (part 3). $\square$
 :::
 :::
 
@@ -214,7 +220,30 @@ which after integration and imposing the initial condition gives
 $$u(t, t_0) = \mathbf 1 + \frac{1}{i\hbar} \int_{t_0}^t H(t_1)\, u(t_1, t_0)\, dt_1.$$
 This is a so-called *Volterra integral equation of the second kind* [[2]](#ref-2).
 
+::: {#r-8-11 .callout-caution .example-box}
+
+#### **Example 8.11** (The backward heat equation).
+
+Let $H = L^2([0, 2\pi])$, with the orthonormal basis $e_k(x) = e^{ikx}/\sqrt{2\pi}$, $k \in \mathbb Z$. Writing $\hat f(k) = \langle f, e_k \rangle$, every $f \in H$ is $f = \sum_k \hat f(k) e_k$ with $\|f\|^2 = \sum_k |\hat f(k)|^2$ (Parseval). Fix $t > 0$ and define $T : H \to H$ by
+$$T(f) = \sum_{k \in \mathbb Z} e^{-k^2 t} \hat f(k)\, e_k.$$
+The periodic heat equation
+$$\partial_t u = \partial_x^2 u, \qquad u(0, \cdot) = f, \qquad u(t, 0) = u(t, 2\pi),$$
+has the solution $u(t, \cdot) = T(f)$, so $T$ maps an initial temperature $f$ to the temperature at time $t$. Then $T$ is linear, and since $e^{-k^2 t} \leq 1$,
+$$\|T(f)\|^2 = \sum_k e^{-2k^2 t} |\hat f(k)|^2 \leq \|f\|^2,$$
+so $T$ is bounded.
+
+*Injectivity.* If $T(f) = 0$, then $e^{-k^2 t} \hat f(k) = 0$ for all $k$, so $\hat f = 0$ and $f = 0$.
+
+*Not surjective.* Let $\hat g(k) = \frac{1}{1 + |k|}$. Then $\sum_k |\hat g(k)|^2 < \infty$, so $g = \sum_k \hat g(k) e_k \in H$. If $T(f) = g$, then necessarily
+$$\hat f(k) = \frac{e^{k^2 t}}{1 + |k|},$$
+which does not tend to $0$, so $\sum_k |\hat f(k)|^2 = \infty$ and no such $f \in H$ exists.
+
+So $T$ is linear, bounded and injective, but not surjective, and [Proposition 8.8](#r-8-8) does not apply. Indeed, $T^{-1}$ (defined on the range of $T$) is unbounded: $T^{-1}(e_k) = e^{k^2 t} e_k$, so $\|T^{-1}(e_k)\| = e^{k^2 t} \to \infty$. Physically, $T$ smears out $f$, and the high frequencies are damped so strongly that the information they carry is effectively lost. Trying to recover $f$ from the measured temperature $g = T(f)$ is therefore *unstable*. Problems of this kind are called *ill-posed*, and are treated with regularization methods [[3]](#ref-3), [[4]](#ref-4).
+:::
+
 ## References {.unnumbered}
 
 1. []{#ref-1}M. Einsiedler and T. Ward, *Functional Analysis, Spectral Theory, and Applications*, Graduate Texts in Mathematics 276, Springer, Cham, 2017. Chapter 4. [springer.com](https://www.springer.com/978-3-319-58539-0)
 2. []{#ref-2}Wikipedia, *[Volterra integral equation](https://en.wikipedia.org/wiki/Volterra_integral_equation)*.
+3. []{#ref-3}H. W. Engl, M. Hanke and A. Neubauer, *Regularization of Inverse Problems*, Mathematics and Its Applications 375, Kluwer, Dordrecht, 1996. [springer.com](https://link.springer.com/book/9780792341574)
+4. []{#ref-4}A. Kirsch, *An Introduction to the Mathematical Theory of Inverse Problems*, 2nd ed., Applied Mathematical Sciences 120, Springer, New York, 2011. [doi.org](https://doi.org/10.1007/978-1-4419-8474-6)

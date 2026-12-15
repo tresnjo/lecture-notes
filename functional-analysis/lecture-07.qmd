@@ -144,7 +144,7 @@ Let $X$ be a complete metric space, and let $C_1, C_2, \ldots \subseteq X$ be cl
 
 Let $x_0 \in X$ and $\varepsilon > 0$. We will find $x \in B_\varepsilon(x_0)$ with $x \notin C_n$ for all $n$. Then $x \in B_\varepsilon(x_0) \setminus \bigcup_n C_n$, so we have found a point in the ball that is not in the union, and thus $B_\varepsilon(x_0)$ cannot be a subset of it: $B_\varepsilon(x_0) \not\subseteq \bigcup_n C_n$. Since $x_0$ and $\varepsilon$ are arbitrary, no open ball is contained in $\bigcup_n C_n$, meaning it has empty interior.
 
-*Step 1.* Since $C_1^\circ = \emptyset$, we have $B_\varepsilon(x_0) \not\subseteq C_1$, which allows us to pick $x_1 \in B_\varepsilon(x_0) \setminus C_1$. Since $B_\varepsilon(x_0) \setminus C_1 = B_\varepsilon(x_0) \cap C_1^c$ is open (an intersection of two open sets, as $C_1$ is closed), by the definition of open sets ([Definition 1.7](lecture-01.qmd#r-1-7)) we can choose $r_1 > 0$ with $r_1 < 1$ and
+*Step 1.* Since $C_1^\circ = \emptyset$, we have $B_\varepsilon(x_0) \not\subseteq C_1$, which allows us to pick $x_1 \in B_\varepsilon(x_0) \setminus C_1$. Since $B_\varepsilon(x_0) \setminus C_1 = B_\varepsilon(x_0) \cap C_1^c$ is open (an intersection of two open sets, as $C_1$ is closed), by the definition of open sets ([Definition 0.6](lecture-00.qmd#r-0-6)) we can choose $r_1 > 0$ with $r_1 < 1$ and
 $$\overline{B_{r_1}}(x_1) \subseteq B_\varepsilon(x_0) \quad \text{and} \quad \overline{B_{r_1}}(x_1) \cap C_1 = \emptyset.$$
 
 *Step 2.* Since $C_2^\circ = \emptyset$, we have $B_{r_1}(x_1) \not\subseteq C_2$, which allows us to pick $x_2 \in B_{r_1}(x_1) \setminus C_2$. Choose $r_2 > 0$ with $r_2 < \frac12$ and
@@ -427,7 +427,7 @@ Every finite-dimensional normed space is a Baire space.
 
 #### Proof
 
-Every finite-dimensional normed vector space is complete, since all norms on it are equivalent ([Proposition 1.11](lecture-01.qmd#r-1-11)) and it is isomorphic to $\mathbb R^n$ or $\mathbb C^n$ ([Theorem 1.12](lecture-01.qmd#r-1-12)), which is complete. So it is a Banach space. Every normed vector space is a metric space with $d(x, y) = \|x - y\|$, and completeness of the normed space is completeness of this metric space. By the Baire category theorem ([Theorem 7.9](#r-7-9)), it is a Baire space. $\square$
+Every finite-dimensional normed vector space is complete, since all norms on it are equivalent ([Proposition 1.8](lecture-01.qmd#r-1-8)) and it is isomorphic to $\mathbb R^n$ or $\mathbb C^n$ ([Theorem 0.3](lecture-00.qmd#r-0-3)), which is complete. So it is a Banach space. Every normed vector space is a metric space with $d(x, y) = \|x - y\|$, and completeness of the normed space is completeness of this metric space. By the Baire category theorem ([Theorem 7.9](#r-7-9)), it is a Baire space. $\square$
 :::
 :::
 
