@@ -1501,6 +1501,12 @@ window.Quarto = {
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="./lecture-00.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preliminaries</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="./lecture-01.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Norms</span></span></a>
   </div>
@@ -1551,6 +1557,30 @@ window.Quarto = {
   <div class="sidebar-item-container"> 
   <a href="./lecture-09.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">The Closed Graph Theorem and Banach–Steinhaus</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./lecture-10.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Zorn’s Lemma and the Hahn–Banach Theorem</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./lecture-11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">11&nbsp; Reflexive Spaces</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./lecture-12.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">12&nbsp; Pairings and Weak Topologies</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./lecture-13.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">13&nbsp; Banach–Alaoglu</span></a>
   </div>
 </li>
     </ul>
@@ -1803,7 +1833,7 @@ Figure&nbsp;5.1: The parallelogram spanned by <span class="math inline">\(v\)</s
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>No.&nbsp;<span class="math inline">\((\mathbb R^2, \|\cdot\|_1)\)</span> is finite-dimensional and complete, but it is not a Hilbert space: for <span class="math inline">\(v = (1, 0)\)</span> and <span class="math inline">\(w = (0, 1)\)</span>, <span class="math display">\[\|v + w\|_1^2 + \|v - w\|_1^2 = 8 \neq 4 = 2\|v\|_1^2 + 2\|w\|_1^2,\]</span> so <span class="math inline">\(\|\cdot\|_1\)</span> fails the parallelogram identity, and no inner product can induce it. However, every finite-dimensional <em>inner product</em> space is a Hilbert space, since every finite-dimensional normed space is complete: all norms on it are equivalent (<a href="./lecture-01.html#r-1-11">Proposition 1.11</a>), and it is complete for the Euclidean norm.</p>
+<p>No.&nbsp;<span class="math inline">\((\mathbb R^2, \|\cdot\|_1)\)</span> is finite-dimensional and complete, but it is not a Hilbert space: for <span class="math inline">\(v = (1, 0)\)</span> and <span class="math inline">\(w = (0, 1)\)</span>, <span class="math display">\[\|v + w\|_1^2 + \|v - w\|_1^2 = 8 \neq 4 = 2\|v\|_1^2 + 2\|w\|_1^2,\]</span> so <span class="math inline">\(\|\cdot\|_1\)</span> fails the parallelogram identity, and no inner product can induce it. However, every finite-dimensional <em>inner product</em> space is a Hilbert space, since every finite-dimensional normed space is complete: all norms on it are equivalent (<a href="./lecture-01.html#r-1-8">Proposition 1.8</a>), and it is complete for the Euclidean norm.</p>
 </div>
 </div>
 <div id="r-5-10" class="example-box callout callout-style-default callout-caution no-icon callout-titled">
@@ -1819,7 +1849,7 @@ Figure&nbsp;5.1: The parallelogram spanned by <span class="math inline">\(v\)</s
 <ol type="1">
 <li><span class="math inline">\(\mathbb R^d\)</span> or <span class="math inline">\(\mathbb C^d\)</span> with the canonical inner product <span class="math display">\[\langle v, w \rangle = \sum_{i=1}^d v_i \overline{w_i}, \qquad \|v\|_2 = \Bigl(\sum_{i=1}^d |v_i|^2\Bigr)^{1/2}.\]</span></li>
 <li><span class="math inline">\(\ell^2(\mathbb N)\)</span>, the square-summable sequences, with <span class="math display">\[\langle v, w \rangle = \sum_{i=1}^\infty v_i \overline{w_i}, \qquad \|v\|_2 = \Bigl(\sum_{i=1}^\infty |v_i|^2\Bigr)^{1/2}.\]</span></li>
-<li><span class="math inline">\(L^2_\mu(X)\)</span> for a measure space <span class="math inline">\((X, \mathcal B, \mu)\)</span> (<a href="./lecture-01.html#r-1-20">Definition 1.20</a>), with <span class="math display">\[\langle f, g \rangle = \int_X f \overline g \, d\mu, \qquad \|f\|_2 = \Bigl(\int_X |f|^2 \, d\mu\Bigr)^{1/2}.\]</span> The inner product is well defined: <span class="math inline">\((|f| - |g|)^2 \geq 0\)</span> gives <span class="math inline">\(2|f||g| \leq |f|^2 + |g|^2\)</span>, so <span class="math display">\[\int_X |f \overline g| \, d\mu \leq \frac12 \int_X |f|^2 \, d\mu + \frac12 \int_X |g|^2 \, d\mu &lt; \infty.\]</span></li>
+<li><span class="math inline">\(L^2_\mu(X)\)</span> for a measure space <span class="math inline">\((X, \mathcal B, \mu)\)</span> (<a href="./lecture-01.html#r-1-14">Definition 1.14</a>), with <span class="math display">\[\langle f, g \rangle = \int_X f \overline g \, d\mu, \qquad \|f\|_2 = \Bigl(\int_X |f|^2 \, d\mu\Bigr)^{1/2}.\]</span> The inner product is well defined: <span class="math inline">\((|f| - |g|)^2 \geq 0\)</span> gives <span class="math inline">\(2|f||g| \leq |f|^2 + |g|^2\)</span>, so <span class="math display">\[\int_X |f \overline g| \, d\mu \leq \frac12 \int_X |f|^2 \, d\mu + \frac12 \int_X |g|^2 \, d\mu &lt; \infty.\]</span></li>
 </ol>
 </div>
 </div>

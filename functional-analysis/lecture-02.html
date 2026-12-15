@@ -1501,6 +1501,12 @@ window.Quarto = {
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="./lecture-00.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preliminaries</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="./lecture-01.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Norms</span></span></a>
   </div>
@@ -1551,6 +1557,30 @@ window.Quarto = {
   <div class="sidebar-item-container"> 
   <a href="./lecture-09.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">The Closed Graph Theorem and Banach–Steinhaus</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./lecture-10.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Zorn’s Lemma and the Hahn–Banach Theorem</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./lecture-11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">11&nbsp; Reflexive Spaces</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./lecture-12.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">12&nbsp; Pairings and Weak Topologies</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./lecture-13.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">13&nbsp; Banach–Alaoglu</span></a>
   </div>
 </li>
     </ul>
@@ -1687,7 +1717,7 @@ Figure&nbsp;2.1: The truncations of <span class="math inline">\(\sqrt 2\)</span>
 </ol>
 </div>
 </div>
-<p>In a metric space, the sequence characterisation in condition 2 agrees with the topological definition (<a href="./lecture-01.html#r-1-6">Definition 1.6</a>) of a closed set as the complement of an open set. So to check that a subspace is closed, it suffices to check that every sequence in it that converges in <span class="math inline">\(X\)</span> has its limit in the subspace.</p>
+<p>In a metric space, the sequence characterisation in condition 2 agrees with the topological definition (<a href="./lecture-00.html#r-0-5">Definition 0.5</a>) of a closed set as the complement of an open set. So to check that a subspace is closed, it suffices to check that every sequence in it that converges in <span class="math inline">\(X\)</span> has its limit in the subspace.</p>
 <div id="r-2-6" class="proposition-box callout callout-style-default callout-important no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -1762,7 +1792,7 @@ Figure&nbsp;2.1: The truncations of <span class="math inline">\(\sqrt 2\)</span>
 <li><em>Bounded functions.</em> For any set <span class="math inline">\(X\)</span>, the space <span class="math inline">\(B(X) = \{f : X \to \mathbb R \mid f \text{ bounded}\}\)</span> with <span class="math inline">\(\|f\|_\infty = \sup_{x \in X} |f(x)|\)</span> is a Banach space, by the argument of <a href="#r-2-4">Example 2.4</a> without the continuity step.</li>
 <li><em>Bounded continuous functions.</em> If <span class="math inline">\(X\)</span> is a topological space, <span class="math inline">\(C_b(X) = \{f \in B(X) \mid f \text{ continuous}\}\)</span> is a closed subspace of <span class="math inline">\(B(X)\)</span>, since uniform limits of continuous functions are continuous. By <a href="#r-2-6">Proposition 2.6</a> it is a Banach space. If <span class="math inline">\(X\)</span> is compact, every continuous <span class="math inline">\(f : X \to \mathbb R\)</span> is bounded, since <span class="math inline">\(|f|\)</span> attains its maximum on <span class="math inline">\(X\)</span>; so then <span class="math inline">\(C(X) = C_b(X)\)</span>, and <span class="math inline">\(C(X)\)</span> with <span class="math inline">\(\|\cdot\|_\infty\)</span> is a Banach space.</li>
 <li><em>Continuously differentiable functions.</em> <span class="math inline">\(C^1([0,1])\)</span> with <span class="math inline">\(\|f\|_{C^1} = \max\{\|f\|_\infty, \|f'\|_\infty\}\)</span> is a Banach space.</li>
-<li><em><span class="math inline">\(L^p\)</span> spaces.</em> For <span class="math inline">\(p \in [1, \infty)\)</span> and a measure space <span class="math inline">\((X, \mathcal A, \mu)\)</span>, the space <span class="math inline">\(L^p(X, \mathcal A, \mu)\)</span> of <a href="./lecture-01.html#r-1-20">Definition 1.20</a> is a Banach space <a href="#ref-3">[3, Ch. 9]</a>.</li>
+<li><em><span class="math inline">\(L^p\)</span> spaces.</em> For <span class="math inline">\(p \in [1, \infty)\)</span> and a measure space <span class="math inline">\((X, \mathcal A, \mu)\)</span>, the space <span class="math inline">\(L^p(X, \mathcal A, \mu)\)</span> of <a href="./lecture-01.html#r-1-14">Definition 1.14</a> is a Banach space <a href="#ref-3">[3, Ch. 9]</a>.</li>
 <li><em>Essentially bounded functions.</em> Let <span class="math inline">\((X, \mathcal B, \mu)\)</span> be a measure space. Set <span class="math display">\[\mathscr L^\infty(X) := \{f \in B(X) : f \text{ measurable}\}.\]</span> Then <span class="math inline">\((\mathscr L^\infty(X), \|\cdot\|_\infty)\)</span> is a Banach space by (1) and <a href="#r-2-6">Proposition 2.6</a>, since it is a closed subspace of <span class="math inline">\(B(X)\)</span>: a uniform limit is in particular a pointwise limit, and pointwise limits of measurable functions are measurable (<a href="../integration-theory/lecture-05.html#r-5-6">IT Proposition 5.6</a>). Set <span class="math display">\[W_\mu(X) := \{f \in \mathscr L^\infty(X) : f = 0\ \mu\text{-a.e.}\}\]</span> and <span class="math display">\[L^\infty_\mu(X) := \mathscr L^\infty(X) / W_\mu(X).\]</span> Then <span class="math inline">\(W_\mu(X)\)</span> is a closed subspace of <span class="math inline">\(\mathscr L^\infty(X)\)</span>, and thus <span class="math inline">\(L^\infty_\mu(X)\)</span> is a Banach space by <a href="#r-2-10">Lemma 2.10</a>. The quotient norm is <span class="math display">\[\begin{aligned} \|f\|_{L^\infty_\mu(X)} &amp;= \|f + W_\mu(X)\|_{\mathscr L^\infty(X)/W_\mu(X)} \\ &amp;= \inf\{\alpha \geq 0 : |f| \leq \alpha\ \mu\text{-a.e.}\}. \end{aligned}\]</span> This is called the <em>essential supremum norm</em>.</li>
 </ol>
 <div class="proof-box callout callout-style-default callout-note no-icon callout-titled">
@@ -1826,10 +1856,10 @@ Figure&nbsp;2.1: The truncations of <span class="math inline">\(\sqrt 2\)</span>
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>If <span class="math inline">\((V, \|\cdot\|)\)</span> is a Banach space and <span class="math inline">\(W \subseteq V\)</span> is a closed subspace, then the quotient space <span class="math inline">\(V/W\)</span> with the quotient norm <span class="math display">\[\|v + W\|_{V/W} = \inf_{w \in W} \|v + w\|\]</span> of <a href="./lecture-01.html#r-1-19">Lemma 1.19</a> is a Banach space.</p>
+<p>If <span class="math inline">\((V, \|\cdot\|)\)</span> is a Banach space and <span class="math inline">\(W \subseteq V\)</span> is a closed subspace, then the quotient space <span class="math inline">\(V/W\)</span> with the quotient norm <span class="math display">\[\|v + W\|_{V/W} = \inf_{w \in W} \|v + w\|\]</span> of <a href="./lecture-01.html#r-1-13">Lemma 1.13</a> is a Banach space.</p>
 </div>
 </div>
-<p>The hypothesis that <span class="math inline">\(W\)</span> is closed cannot be dropped; see <a href="#r-2-20">Example 2.20</a>.</p>
+<p>The hypothesis that <span class="math inline">\(W\)</span> is closed cannot be dropped; see <a href="#r-2-21">Example 2.21</a>.</p>
 </section>
 </section>
 <section id="incomplete-spaces-and-completions" class="level2 page-columns page-full">
@@ -1866,7 +1896,7 @@ Figure&nbsp;2.1: The truncations of <span class="math inline">\(\sqrt 2\)</span>
 <p>The <em>dimension</em> of <span class="math inline">\(V\)</span> is the cardinality of a Hamel basis.</p>
 </div>
 </div>
-<p>This is the notion of basis from linear algebra, used for instance in <a href="./lecture-01.html#r-1-12">Theorem 1.12</a>. The emphasis is on <em>finite</em>: no limits are involved, so the definition makes sense without any norm.</p>
+<p>This is the notion of basis from linear algebra, used for instance in <a href="./lecture-00.html#r-0-3">Theorem 0.3</a>. The emphasis is on <em>finite</em>: no limits are involved, so the definition makes sense without any norm.</p>
 <div id="r-2-13" class="remark-box callout callout-style-default callout-tip no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -1912,37 +1942,52 @@ Figure&nbsp;2.1: The truncations of <span class="math inline">\(\sqrt 2\)</span>
 <p>Let <span class="math inline">\((V, \|\cdot\|)\)</span> be a normed vector space. Then there exists a Banach space <span class="math inline">\((B, \|\cdot\|)\)</span> which contains <span class="math inline">\(V\)</span> as a dense subspace, and whose norm restricts to the original norm on <span class="math inline">\(V\)</span>.</p>
 </div>
 </div>
-<p>Recall that <span class="math inline">\(V \subseteq B\)</span> is <em>dense</em> if every point of <span class="math inline">\(B\)</span> can be approximated arbitrarily well by points of <span class="math inline">\(V\)</span>, as <span class="math inline">\(\mathbb Q \subseteq \mathbb R\)</span>. The completion is <em>unique up to isometric isomorphism</em>: if <span class="math inline">\(B\)</span> and <span class="math inline">\(B'\)</span> are two completions of <span class="math inline">\(V\)</span>, the identity on <span class="math inline">\(V\)</span> extends to a linear bijection <span class="math inline">\(B \to B'\)</span> that preserves the norm. This is because every point of <span class="math inline">\(B\)</span> is a limit of a Cauchy sequence in <span class="math inline">\(V\)</span>, and that sequence also converges in <span class="math inline">\(B'\)</span>.</p>
-<div id="r-2-16" class="example-box callout callout-style-default callout-caution no-icon callout-titled">
+<div id="r-2-16" class="definition-box callout callout-style-default callout-note no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Caution</span><strong>Example 2.16</strong> (<span class="math inline">\(C_0(\mathbb R)\)</span> is a Banach space).
+<span class="screen-reader-only">Note</span><strong>Definition 2.16</strong> (Isometry).
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Let <span class="math inline">\(C_0(\mathbb R) = \{f : \mathbb R \to \mathbb R \text{ continuous} \mid f(x) \to 0 \text{ as } |x| \to \infty\}\)</span>, with <span class="math inline">\(\|\cdot\|_\infty\)</span>.</p>
-<ul>
-<li><em>Subspace of <span class="math inline">\(C_b(\mathbb R)\)</span>.</em> Every <span class="math inline">\(f \in C_0(\mathbb R)\)</span> is bounded: there is <span class="math inline">\(R\)</span> with <span class="math inline">\(|f(x)| \leq 1\)</span> for <span class="math inline">\(|x| &gt; R\)</span>, and on the compact interval <span class="math inline">\([-R, R]\)</span>, <span class="math inline">\(f\)</span> is continuous and hence bounded. If <span class="math inline">\(f, g \to 0\)</span> at infinity, so does <span class="math inline">\(\lambda f + g\)</span>. So <span class="math inline">\(C_0(\mathbb R)\)</span> is a subspace of the Banach space <span class="math inline">\(C_b(\mathbb R)\)</span> (<a href="#r-2-8">Example 2.8</a>).</li>
-<li><em>Closed.</em> Let <span class="math inline">\(f_n \in C_0(\mathbb R)\)</span> with <span class="math inline">\(f_n \to f\)</span> in <span class="math inline">\(C_b(\mathbb R)\)</span>; the uniform limit <span class="math inline">\(f\)</span> is again continuous and bounded. It remains to show that <span class="math inline">\(f\)</span> vanishes at infinity. Let <span class="math inline">\(\varepsilon &gt; 0\)</span>. Pick <span class="math inline">\(n\)</span> with <span class="math inline">\(\|f - f_n\|_\infty &lt; \varepsilon/2\)</span>, and then <span class="math inline">\(R\)</span> with <span class="math inline">\(|f_n(x)| &lt; \varepsilon/2\)</span> for <span class="math inline">\(|x| &gt; R\)</span>. For <span class="math inline">\(|x| &gt; R\)</span>, <span class="math display">\[|f(x)| \leq |f(x) - f_n(x)| + |f_n(x)| &lt; \tfrac{\varepsilon}{2} + \tfrac{\varepsilon}{2} = \varepsilon.\]</span></li>
-</ul>
-<p>So <span class="math inline">\(f \in C_0(\mathbb R)\)</span>, and <span class="math inline">\(C_0(\mathbb R)\)</span> is a closed subspace of <span class="math inline">\(C_b(\mathbb R)\)</span>, hence a Banach space by <a href="#r-2-6">Proposition 2.6</a>.</p>
+<p>Let <span class="math inline">\(V, W\)</span> be normed spaces. A map <span class="math inline">\(\varphi : V \to W\)</span> is <em>isometric</em> (an <em>isometry</em>) if <span class="math inline">\(\|\varphi(x) - \varphi(y)\| = \|x - y\|\)</span> for all <span class="math inline">\(x, y \in V\)</span>. For linear <span class="math inline">\(\varphi\)</span> this is the same as <span class="math inline">\(\|\varphi(x)\| = \|x\|\)</span> for all <span class="math inline">\(x \in V\)</span>. A bijective linear isometry is called an <em>isometric isomorphism</em>.</p>
+<p>An isometry is always injective: if <span class="math inline">\(\varphi(x) = \varphi(y)\)</span>, then <span class="math inline">\(\|x - y\| = \|\varphi(x) - \varphi(y)\| = 0\)</span>, so <span class="math inline">\(x = y\)</span>.</p>
 </div>
 </div>
+<p>Recall that <span class="math inline">\(V \subseteq B\)</span> is <em>dense</em> if every point of <span class="math inline">\(B\)</span> can be approximated arbitrarily well by points of <span class="math inline">\(V\)</span>, as <span class="math inline">\(\mathbb Q \subseteq \mathbb R\)</span>. The completion is <em>unique up to isometric isomorphism</em>: if <span class="math inline">\(B\)</span> and <span class="math inline">\(B'\)</span> are two completions of <span class="math inline">\(V\)</span>, the identity on <span class="math inline">\(V\)</span> extends to a linear bijection <span class="math inline">\(B \to B'\)</span> that preserves the norm. This is because every point of <span class="math inline">\(B\)</span> is a limit of a Cauchy sequence in <span class="math inline">\(V\)</span>, and that sequence also converges in <span class="math inline">\(B'\)</span>.</p>
 <div id="r-2-17" class="example-box callout callout-style-default callout-caution no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Caution</span><strong>Example 2.17</strong> (Completing the compactly supported functions).
+<span class="screen-reader-only">Caution</span><strong>Example 2.17</strong> (<span class="math inline">\(C_0(\mathbb R)\)</span> is a Banach space).
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Let <span class="math inline">\(C_0(\mathbb R) = \{f : \mathbb R \to \mathbb R \text{ continuous} \mid f(x) \to 0 \text{ as } |x| \to \infty\}\)</span>, with <span class="math inline">\(\|\cdot\|_\infty\)</span>.</p>
+<ul>
+<li><em>(a) <span class="math inline">\(C_0(\mathbb R) \subseteq C_b(\mathbb R)\)</span>.</em> Every <span class="math inline">\(f \in C_0(\mathbb R)\)</span> is continuous, so we only need that it is bounded. Since <span class="math inline">\(f(x) \to 0\)</span>, there is <span class="math inline">\(R\)</span> with <span class="math inline">\(|f(x)| \leq 1\)</span> for <span class="math inline">\(|x| &gt; R\)</span>. On the compact interval <span class="math inline">\([-R, R]\)</span>, the continuous <span class="math inline">\(f\)</span> is bounded, say by <span class="math inline">\(M\)</span>. So <span class="math inline">\(|f| \leq \max\{1, M\}\)</span> everywhere.</li>
+<li><em>(b) Closed under linear combinations.</em> The zero function lies in <span class="math inline">\(C_0(\mathbb R)\)</span>. For <span class="math inline">\(f, g \in C_0(\mathbb R)\)</span> and <span class="math inline">\(\lambda \in \mathbb R\)</span>, the function <span class="math inline">\(\lambda f + g\)</span> is continuous, and it vanishes at infinity, since <span class="math display">\[|\lambda f(x) + g(x)| \leq |\lambda|\, |f(x)| + |g(x)| \to 0 \qquad \text{as } |x| \to \infty.\]</span> By (a) and (b), <span class="math inline">\(C_0(\mathbb R)\)</span> is a subspace of the Banach space <span class="math inline">\(C_b(\mathbb R)\)</span> (<a href="#r-2-8">Example 2.8</a>).</li>
+<li><em>(c) Closed.</em> Let <span class="math inline">\(f_n \in C_0(\mathbb R)\)</span> with <span class="math inline">\(f_n \to f\)</span> in <span class="math inline">\(C_b(\mathbb R)\)</span>; the uniform limit <span class="math inline">\(f\)</span> is again continuous and bounded. It remains to show that <span class="math inline">\(f\)</span> vanishes at infinity. Let <span class="math inline">\(\varepsilon &gt; 0\)</span>. Pick <span class="math inline">\(n\)</span> with <span class="math inline">\(\|f - f_n\|_\infty &lt; \varepsilon/2\)</span>, and then <span class="math inline">\(R\)</span> with <span class="math inline">\(|f_n(x)| &lt; \varepsilon/2\)</span> for <span class="math inline">\(|x| &gt; R\)</span>. For <span class="math inline">\(|x| &gt; R\)</span>, <span class="math display">\[|f(x)| \leq |f(x) - f_n(x)| + |f_n(x)| &lt; \tfrac{\varepsilon}{2} + \tfrac{\varepsilon}{2} = \varepsilon.\]</span> So <span class="math inline">\(f \in C_0(\mathbb R)\)</span>.</li>
+</ul>
+<p>Thus <span class="math inline">\(C_0(\mathbb R)\)</span> is a closed subspace of <span class="math inline">\(C_b(\mathbb R)\)</span>, hence a Banach space by <a href="#r-2-6">Proposition 2.6</a>.</p>
+</div>
+</div>
+<div id="r-2-18" class="example-box callout callout-style-default callout-caution no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Caution</span><strong>Example 2.18</strong> (Completing the compactly supported functions).
 </div>
 </div>
 <div class="callout-body-container callout-body">
 <p>Let <span class="math inline">\(C_c(\mathbb R)\)</span> be the space of continuous functions <span class="math inline">\(f : \mathbb R \to \mathbb R\)</span> with compact support, with <span class="math inline">\(\|\cdot\|_\infty\)</span>. It is not complete. Let <span class="math inline">\(f(x) = e^{-|x|}\)</span> and <span class="math display">\[f_n(x) = \max\bigl(e^{-|x|} - e^{-n}, 0\bigr),\]</span> which is continuous and supported in <span class="math inline">\([-n, n]\)</span> (<a href="#fig-l02-truncation" class="quarto-xref">Figure&nbsp;<span>2.2</span></a>). Since <span class="math inline">\(0 \leq f - f_n \leq e^{-n}\)</span>, the sequence converges uniformly to <span class="math inline">\(f\)</span>, and in particular it is Cauchy. But <span class="math inline">\(f\)</span> is positive everywhere, so its support is all of <span class="math inline">\(\mathbb R\)</span> and <span class="math inline">\(f \notin C_c(\mathbb R)\)</span>.</p>
-<p>The completion of <span class="math inline">\(C_c(\mathbb R)\)</span> is <span class="math display">\[C_0(\mathbb R) = \{f : \mathbb R \to \mathbb R \text{ continuous} \mid f(x) \to 0 \text{ as } |x| \to \infty\},\]</span> the continuous functions that vanish at infinity. By <a href="#r-2-16">Example 2.16</a>, <span class="math inline">\(C_0(\mathbb R)\)</span> is a Banach space, and <span class="math inline">\(C_c(\mathbb R) \subseteq C_0(\mathbb R)\)</span> is dense, since every <span class="math inline">\(f \in C_0(\mathbb R)\)</span> is the uniform limit of continuous cut-offs <span class="math inline">\(f\chi_n\)</span>, where <span class="math inline">\(\chi_n\)</span> is continuous, equals <span class="math inline">\(1\)</span> on <span class="math inline">\([-n, n]\)</span> and vanishes outside <span class="math inline">\([-n-1, n+1]\)</span>.</p>
+<p>The completion of <span class="math inline">\(C_c(\mathbb R)\)</span> is <span class="math display">\[C_0(\mathbb R) = \{f : \mathbb R \to \mathbb R \text{ continuous} \mid f(x) \to 0 \text{ as } |x| \to \infty\},\]</span> the continuous functions that vanish at infinity. By <a href="#r-2-17">Example 2.17</a>, <span class="math inline">\(C_0(\mathbb R)\)</span> is a Banach space, and <span class="math inline">\(C_c(\mathbb R) \subseteq C_0(\mathbb R)\)</span> is dense: given <span class="math inline">\(f \in C_0(\mathbb R)\)</span> and <span class="math inline">\(\varepsilon &gt; 0\)</span>, there is <span class="math inline">\(R &gt; 0\)</span> with <span class="math inline">\(|f(x)| &lt; \varepsilon\)</span> for <span class="math inline">\(|x| \geq R\)</span>. Take <span class="math inline">\(g = f\chi_R\)</span>, where <span class="math inline">\(\chi_R\)</span> is continuous, <span class="math inline">\(0 \leq \chi_R \leq 1\)</span>, equals <span class="math inline">\(1\)</span> on <span class="math inline">\([-R, R]\)</span> and vanishes outside <span class="math inline">\([-R-1, R+1]\)</span>. Then <span class="math inline">\(g \in C_c(\mathbb R)\)</span>, and since <span class="math inline">\(f - g = f(1 - \chi_R)\)</span> vanishes on <span class="math inline">\([-R, R]\)</span>, <span class="math display">\[\|f - g\|_\infty = \sup_{|x| \geq R} |f(x)|\,(1 - \chi_R(x)) \leq \varepsilon.\]</span></p>
 </div>
 </div>
 <div id="fig-l02-truncation" class="quarto-float quarto-figure quarto-figure-center anchored">
@@ -1961,7 +2006,7 @@ Figure&nbsp;2.2: The function <span class="math inline">\(e^{-|x|}\)</span> (das
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span><strong>Remark 2.18</strong> (<span class="math inline">\(C_b(\mathbb R)\)</span> contains <span class="math inline">\(C_c(\mathbb R)\)</span> and is complete, but is not its completion).
+<span class="screen-reader-only">Tip</span><strong>Remark 2.19</strong> (<span class="math inline">\(C_b(\mathbb R)\)</span> contains <span class="math inline">\(C_c(\mathbb R)\)</span> and is complete, but is not its completion).
 </div>
 </div>
 <div class="callout-body-container callout-body">
@@ -1969,13 +2014,13 @@ Figure&nbsp;2.2: The function <span class="math inline">\(e^{-|x|}\)</span> (das
 </div>
 </div>
 <p>The polynomials of <a href="#r-2-11">Example 2.11</a> are completed in the same way, by a classical theorem.</p>
-<div id="r-2-19" class="theorem-box callout callout-style-default callout-important no-icon callout-titled">
+<div id="r-2-20" class="theorem-box callout callout-style-default callout-important no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Important</span><strong>Theorem 2.19</strong> (Weierstrass approximation theorem).<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a>
+<span class="screen-reader-only">Important</span><strong>Theorem 2.20</strong> (Weierstrass approximation theorem).<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a>
 </div>
 </div>
 <div class="callout-body-container callout-body">
@@ -1984,13 +2029,13 @@ Figure&nbsp;2.2: The function <span class="math inline">\(e^{-|x|}\)</span> (das
 </div>
 <div class="no-row-height column-margin column-container"><div id="fn1"><p><sup>1</sup>&nbsp;One has to be careful here. The theorem only says that the polynomials are <em>dense</em> in <span class="math inline">\((C[a,b], \|\cdot\|_\infty)\)</span>: every continuous function can be approximated arbitrarily well in the <em>uniform</em> sense, i.e.&nbsp;in the supremum norm. It does not say that any fixed method of approximation works; that has to be shown separately. A common example is the Taylor series: a continuous, nowhere differentiable function has no Taylor series.</p></div></div><p>In <a href="./lecture-03.html">Lecture 3</a>, we generalize this result to the <a href="./lecture-03.html#r-3-11">Stone–Weierstrass theorem</a>.</p>
 <p>So the polynomials are dense in <span class="math inline">\(C([a, b])\)</span>, and the completion of <span class="math inline">\((\mathbb R[x], \|\cdot\|_\infty)\)</span> on <span class="math inline">\([0,1]\)</span> is <span class="math inline">\(C([0,1])\)</span>.</p>
-<div id="r-2-20" class="example-box callout callout-style-default callout-caution no-icon callout-titled">
+<div id="r-2-21" class="example-box callout callout-style-default callout-caution no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Caution</span><strong>Example 2.20</strong> (A quotient by a non-closed subspace).
+<span class="screen-reader-only">Caution</span><strong>Example 2.21</strong> (A quotient by a non-closed subspace).
 </div>
 </div>
 <div class="callout-body-container callout-body">
@@ -2001,33 +2046,33 @@ Figure&nbsp;2.2: The function <span class="math inline">\(e^{-|x|}\)</span> (das
 <section id="non-compactness-of-the-unit-ball" class="level2">
 <h2 class="anchored" data-anchor-id="non-compactness-of-the-unit-ball">Non-compactness of the unit ball</h2>
 <p>In finite dimensions, closed and bounded sets are compact.</p>
-<div id="r-2-21" class="theorem-box callout callout-style-default callout-important no-icon callout-titled">
+<div id="r-2-22" class="theorem-box callout callout-style-default callout-important no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Important</span><strong>Theorem 2.21</strong> (Heine–Borel in finite dimensions).
+<span class="screen-reader-only">Important</span><strong>Theorem 2.22</strong> (Heine–Borel in finite dimensions).
 </div>
 </div>
 <div class="callout-body-container callout-body">
 <p>Let <span class="math inline">\(V\)</span> be a finite-dimensional normed vector space. Then <span class="math display">\[S \subseteq V \text{ is compact} \iff S \text{ is closed and bounded}.\]</span></p>
 </div>
 </div>
-<p>This holds for every norm on <span class="math inline">\(V\)</span>: all norms on a finite-dimensional space are equivalent (<a href="./lecture-01.html#r-1-11">Proposition 1.11</a>), so they induce the same topology as the Euclidean norm, for which the theorem is the classical Heine–Borel theorem. In particular, the closed unit ball of a finite-dimensional normed space is compact. This fails in every infinite-dimensional space.</p>
-<div id="r-2-22" class="proposition-box callout callout-style-default callout-important no-icon callout-titled">
+<p>This holds for every norm on <span class="math inline">\(V\)</span>: all norms on a finite-dimensional space are equivalent (<a href="./lecture-01.html#r-1-8">Proposition 1.8</a>), so they induce the same topology as the Euclidean norm, for which the theorem is the classical Heine–Borel theorem. In particular, the closed unit ball of a finite-dimensional normed space is compact. This fails in every infinite-dimensional space.</p>
+<div id="r-2-23" class="proposition-box callout callout-style-default callout-important no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Important</span><strong>Proposition 2.22</strong> (Non-compactness of the unit ball). <a href="#ref-1">[1, Prop. 2.35]</a>
+<span class="screen-reader-only">Important</span><strong>Proposition 2.23</strong> (Non-compactness of the unit ball). <a href="#ref-1">[1, Prop. 2.35]</a>
 </div>
 </div>
 <div class="callout-body-container callout-body">
 <p>The closed unit ball <span class="math inline">\(\overline B{}^1_V = \{v \in V \mid \|v\| \leq 1\}\)</span> of an infinite-dimensional normed space <span class="math inline">\(V\)</span> is not compact.</p>
 <div class="proof-box callout callout-style-default callout-note no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-26-contents" aria-controls="callout-26" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-27-contents" aria-controls="callout-27" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
@@ -2036,16 +2081,17 @@ Figure&nbsp;2.2: The function <span class="math inline">\(e^{-|x|}\)</span> (das
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-26" class="callout-26-contents callout-collapse collapse">
+<div id="callout-27" class="callout-27-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>We construct a sequence <span class="math inline">\((v_n)\)</span> in <span class="math inline">\(\overline B{}^1_V\)</span> with <span class="math display">\[\|v_n - v_m\| \geq \tfrac12 \qquad \text{for all } n \neq m.\]</span> Such a sequence has no convergent subsequence, since no subsequence is Cauchy, so <span class="math inline">\(\overline B{}^1_V\)</span> is not (sequentially) compact.</p>
-<p>Choose any <span class="math inline">\(v_1 \in V\)</span> with <span class="math inline">\(\|v_1\| = 1\)</span>. Suppose we have found <span class="math inline">\(v_1, \ldots, v_k \in \overline B{}^1_V\)</span> with <span class="math inline">\(\|v_n - v_m\| \geq \frac12\)</span> for <span class="math inline">\(n \neq m\)</span> in <span class="math inline">\(\{1, \ldots, k\}\)</span>. Set <span class="math inline">\(W = \operatorname{span}\{v_1, \ldots, v_k\}\)</span>. Then <span class="math inline">\(W\)</span> is finite-dimensional, hence complete (all norms on it are equivalent, <a href="./lecture-01.html#r-1-11">Proposition 1.11</a>), and thus closed, since a complete subset of any metric space is closed (<a href="#r-2-7">Example 2.7</a>). Since <span class="math inline">\(\dim V = \infty\)</span>, we have <span class="math inline">\(V/W \neq \{0\}\)</span>, and by <a href="./lecture-01.html#r-1-19">Lemma 1.19</a>, <span class="math inline">\(V/W\)</span> carries the quotient norm. Rescaling a nonzero coset, we can choose <span class="math inline">\(v \in V\)</span> with <span class="math inline">\(\|v + W\|_{V/W} = 1\)</span>.</p>
+<p>Choose any <span class="math inline">\(v_1 \in V\)</span> with <span class="math inline">\(\|v_1\| = 1\)</span>. Suppose we have found <span class="math inline">\(v_1, \ldots, v_k \in \overline B{}^1_V\)</span> with <span class="math inline">\(\|v_n - v_m\| \geq \frac12\)</span> for <span class="math inline">\(n \neq m\)</span> in <span class="math inline">\(\{1, \ldots, k\}\)</span>. Set <span class="math inline">\(W = \operatorname{span}\{v_1, \ldots, v_k\}\)</span>. Then <span class="math inline">\(W\)</span> is finite-dimensional, hence complete (all norms on it are equivalent, <a href="./lecture-01.html#r-1-8">Proposition 1.8</a>), and thus closed, since a complete subset of any metric space is closed (<a href="#r-2-7">Example 2.7</a>). Since <span class="math inline">\(\dim V = \infty\)</span>, we have <span class="math inline">\(V/W \neq \{0\}\)</span>, and by <a href="./lecture-01.html#r-1-13">Lemma 1.13</a>, <span class="math inline">\(V/W\)</span> carries the quotient norm. Rescaling a nonzero coset, we can choose <span class="math inline">\(v \in V\)</span> with <span class="math inline">\(\|v + W\|_{V/W} = 1\)</span>.</p>
 <p>Since this infimum equals <span class="math inline">\(1 &lt; 2\)</span>, there is <span class="math inline">\(w \in W\)</span> with <span class="math inline">\(\|v + w\| \leq 2\)</span>. Note that <span class="math inline">\(v + w \neq 0\)</span>, since otherwise <span class="math inline">\(v \in W\)</span> and <span class="math inline">\(\|v + W\|_{V/W} = 0\)</span>. Set <span class="math display">\[v_{k+1} = \frac{v + w}{\|v + w\|}.\]</span> Then <span class="math inline">\(\|v_{k+1}\| = 1\)</span>, and for every <span class="math inline">\(w' \in W\)</span>, <span class="math display">\[\|v_{k+1} - w'\| = \frac{\bigl\|v + w - \|v + w\|\, w'\bigr\|}{\|v + w\|} \geq \frac{\|v + W\|_{V/W}}{\|v + w\|} \geq \frac12,\]</span> since <span class="math inline">\(w - \|v + w\|\, w' \in W\)</span>. As <span class="math inline">\(v_1, \ldots, v_k \in W\)</span>, we get <span class="math inline">\(\|v_{k+1} - v_n\| \geq \frac12\)</span> for <span class="math inline">\(n \leq k\)</span>. Inductively, this gives the sequence <span class="math inline">\((v_n)\)</span>. <span class="math inline">\(\square\)</span></p>
 </div>
 </div>
 </div>
 </div>
 </div>
+<p>In particular, for <span class="math inline">\(V = X^*\)</span> with <span class="math inline">\(X\)</span> a normed space, which is a normed space and in fact always a Banach space (<a href="./lecture-04.html#r-4-8">Lemma 4.8</a>), the closed unit ball of <span class="math inline">\(X^*\)</span> is not compact in the norm topology if <span class="math inline">\(X^*\)</span> is infinite-dimensional. It will turn out, however, that the closed unit ball can become compact in a weaker topology (<a href="./lecture-12.html#weak-topologies">Lecture 12</a> and <a href="./lecture-13.html#r-13-1">Lecture 13</a>).</p>
 </section>
 <section id="references" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="references">References</h2>

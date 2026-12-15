@@ -1501,6 +1501,12 @@ window.Quarto = {
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="./lecture-00.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preliminaries</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="./lecture-01.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Norms</span></span></a>
   </div>
@@ -1551,6 +1557,30 @@ window.Quarto = {
   <div class="sidebar-item-container"> 
   <a href="./lecture-09.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">The Closed Graph Theorem and Banach–Steinhaus</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./lecture-10.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Zorn’s Lemma and the Hahn–Banach Theorem</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./lecture-11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">11&nbsp; Reflexive Spaces</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./lecture-12.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">12&nbsp; Pairings and Weak Topologies</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./lecture-13.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">13&nbsp; Banach–Alaoglu</span></a>
   </div>
 </li>
     </ul>
@@ -1814,7 +1844,7 @@ Figure&nbsp;7.2: Straight lines <span class="math inline">\(C_1, \ldots, C_4\)</
 <div class="callout-body-container callout-body">
 <p>Let <span class="math inline">\(X\)</span> be a complete metric space, and let <span class="math inline">\(C_1, C_2, \ldots \subseteq X\)</span> be closed subsets with empty interior. We need to show that <span class="math inline">\(\bigcup_n C_n\)</span> has empty interior.</p>
 <p>Let <span class="math inline">\(x_0 \in X\)</span> and <span class="math inline">\(\varepsilon &gt; 0\)</span>. We will find <span class="math inline">\(x \in B_\varepsilon(x_0)\)</span> with <span class="math inline">\(x \notin C_n\)</span> for all <span class="math inline">\(n\)</span>. Then <span class="math inline">\(x \in B_\varepsilon(x_0) \setminus \bigcup_n C_n\)</span>, so we have found a point in the ball that is not in the union, and thus <span class="math inline">\(B_\varepsilon(x_0)\)</span> cannot be a subset of it: <span class="math inline">\(B_\varepsilon(x_0) \not\subseteq \bigcup_n C_n\)</span>. Since <span class="math inline">\(x_0\)</span> and <span class="math inline">\(\varepsilon\)</span> are arbitrary, no open ball is contained in <span class="math inline">\(\bigcup_n C_n\)</span>, meaning it has empty interior.</p>
-<p><em>Step 1.</em> Since <span class="math inline">\(C_1^\circ = \emptyset\)</span>, we have <span class="math inline">\(B_\varepsilon(x_0) \not\subseteq C_1\)</span>, which allows us to pick <span class="math inline">\(x_1 \in B_\varepsilon(x_0) \setminus C_1\)</span>. Since <span class="math inline">\(B_\varepsilon(x_0) \setminus C_1 = B_\varepsilon(x_0) \cap C_1^c\)</span> is open (an intersection of two open sets, as <span class="math inline">\(C_1\)</span> is closed), by the definition of open sets (<a href="./lecture-01.html#r-1-7">Definition 1.7</a>) we can choose <span class="math inline">\(r_1 &gt; 0\)</span> with <span class="math inline">\(r_1 &lt; 1\)</span> and <span class="math display">\[\overline{B_{r_1}}(x_1) \subseteq B_\varepsilon(x_0) \quad \text{and} \quad \overline{B_{r_1}}(x_1) \cap C_1 = \emptyset.\]</span></p>
+<p><em>Step 1.</em> Since <span class="math inline">\(C_1^\circ = \emptyset\)</span>, we have <span class="math inline">\(B_\varepsilon(x_0) \not\subseteq C_1\)</span>, which allows us to pick <span class="math inline">\(x_1 \in B_\varepsilon(x_0) \setminus C_1\)</span>. Since <span class="math inline">\(B_\varepsilon(x_0) \setminus C_1 = B_\varepsilon(x_0) \cap C_1^c\)</span> is open (an intersection of two open sets, as <span class="math inline">\(C_1\)</span> is closed), by the definition of open sets (<a href="./lecture-00.html#r-0-6">Definition 0.6</a>) we can choose <span class="math inline">\(r_1 &gt; 0\)</span> with <span class="math inline">\(r_1 &lt; 1\)</span> and <span class="math display">\[\overline{B_{r_1}}(x_1) \subseteq B_\varepsilon(x_0) \quad \text{and} \quad \overline{B_{r_1}}(x_1) \cap C_1 = \emptyset.\]</span></p>
 <p><em>Step 2.</em> Since <span class="math inline">\(C_2^\circ = \emptyset\)</span>, we have <span class="math inline">\(B_{r_1}(x_1) \not\subseteq C_2\)</span>, which allows us to pick <span class="math inline">\(x_2 \in B_{r_1}(x_1) \setminus C_2\)</span>. Choose <span class="math inline">\(r_2 &gt; 0\)</span> with <span class="math inline">\(r_2 &lt; \frac12\)</span> and <span class="math display">\[\overline{B_{r_2}}(x_2) \subseteq B_{r_1}(x_1) \quad \text{and} \quad \overline{B_{r_2}}(x_2) \cap C_2 = \emptyset.\]</span></p>
 <p><em>Inductively</em>, pick <span class="math inline">\(x_n \in X\)</span> and <span class="math inline">\(r_n &gt; 0\)</span> with <span class="math inline">\(r_n &lt; \frac{1}{2^{n-1}}\)</span> and <span class="math display">\[B_\varepsilon(x_0) \supseteq \overline{B_{r_1}}(x_1) \supseteq \overline{B_{r_2}}(x_2) \supseteq \cdots \supseteq \overline{B_{r_n}}(x_n) \supseteq \cdots\]</span> and <span class="math inline">\(\overline{B_{r_n}}(x_n) \cap C_n = \emptyset\)</span> for all <span class="math inline">\(n\)</span>.</p>
 <p>For <span class="math inline">\(m \geq n\)</span> the balls are nested, so <span class="math inline">\(x_m \in \overline{B_{r_n}}(x_n)\)</span> and <span class="math inline">\(d(x_m, x_n) \leq r_n\)</span>. Since <span class="math inline">\(r_n \to 0\)</span>, the sequence <span class="math inline">\((x_n)_n\)</span> is Cauchy. Since <span class="math inline">\(X\)</span> is complete, the limit <span class="math inline">\(x := \lim_{n \to \infty} x_n\)</span> exists. For each <span class="math inline">\(n\)</span>, the closed ball <span class="math inline">\(\overline{B_{r_n}}(x_n)\)</span> contains all <span class="math inline">\(x_m\)</span> with <span class="math inline">\(m \geq n\)</span>, and hence their limit: <span class="math inline">\(x \in \overline{B_{r_n}}(x_n)\)</span>, so <span class="math inline">\(x \notin C_n\)</span>.</p>
@@ -2102,7 +2132,7 @@ Figure&nbsp;7.3: Interactive: the proof of the Baire category theorem, step by s
 </div>
 <div id="callout-14" class="callout-14-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Every finite-dimensional normed vector space is complete, since all norms on it are equivalent (<a href="./lecture-01.html#r-1-11">Proposition 1.11</a>) and it is isomorphic to <span class="math inline">\(\mathbb R^n\)</span> or <span class="math inline">\(\mathbb C^n\)</span> (<a href="./lecture-01.html#r-1-12">Theorem 1.12</a>), which is complete. So it is a Banach space. Every normed vector space is a metric space with <span class="math inline">\(d(x, y) = \|x - y\|\)</span>, and completeness of the normed space is completeness of this metric space. By the Baire category theorem (<a href="#r-7-9">Theorem 7.9</a>), it is a Baire space. <span class="math inline">\(\square\)</span></p>
+<p>Every finite-dimensional normed vector space is complete, since all norms on it are equivalent (<a href="./lecture-01.html#r-1-8">Proposition 1.8</a>) and it is isomorphic to <span class="math inline">\(\mathbb R^n\)</span> or <span class="math inline">\(\mathbb C^n\)</span> (<a href="./lecture-00.html#r-0-3">Theorem 0.3</a>), which is complete. So it is a Banach space. Every normed vector space is a metric space with <span class="math inline">\(d(x, y) = \|x - y\|\)</span>, and completeness of the normed space is completeness of this metric space. By the Baire category theorem (<a href="#r-7-9">Theorem 7.9</a>), it is a Baire space. <span class="math inline">\(\square\)</span></p>
 </div>
 </div>
 </div>

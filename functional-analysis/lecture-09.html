@@ -36,6 +36,7 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-search/fuse.min.js"></script>
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
+<link href="./lecture-10.html" rel="next">
 <link href="./lecture-08.html" rel="prev">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
@@ -1500,6 +1501,12 @@ window.Quarto = {
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="./lecture-00.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preliminaries</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="./lecture-01.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Norms</span></span></a>
   </div>
@@ -1552,6 +1559,30 @@ window.Quarto = {
  <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">The Closed Graph Theorem and Banach–Steinhaus</span></span></a>
   </div>
 </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./lecture-10.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Zorn’s Lemma and the Hahn–Banach Theorem</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./lecture-11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">11&nbsp; Reflexive Spaces</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./lecture-12.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">12&nbsp; Pairings and Weak Topologies</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./lecture-13.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">13&nbsp; Banach–Alaoglu</span></a>
+  </div>
+</li>
     </ul>
     </div>
 </nav>
@@ -1593,18 +1624,18 @@ window.Quarto = {
 
 <section id="the-closed-graph-theorem" class="level2">
 <h2 class="anchored" data-anchor-id="the-closed-graph-theorem">The closed graph theorem</h2>
-<p>For normed spaces <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span>, we equip <span class="math inline">\(X \times Y\)</span> with the norm <span class="math inline">\(\|(x, y)\| = \|x\| + \|y\|\)</span>. A sequence <span class="math inline">\((x_n, y_n)\)</span> converges to <span class="math inline">\((x, y)\)</span> in this norm if and only if <span class="math inline">\(x_n \to x\)</span> and <span class="math inline">\(y_n \to y\)</span>, so it induces the product topology. If <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> are Banach spaces, then so is <span class="math inline">\(X \times Y\)</span>.</p>
-<div id="r-9-1" class="theorem-box callout callout-style-default callout-important no-icon callout-titled">
+<p>For normed spaces <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span>, we equip <span class="math inline">\(X \times Y\)</span> with the norm <span class="math inline">\(\|(x, y)\| = \|x\| + \|y\|\)</span>. A sequence <span class="math inline">\((x_n, y_n)\)</span> converges to <span class="math inline">\((x, y)\)</span> in this norm if and only if <span class="math inline">\(x_n \to x\)</span> and <span class="math inline">\(y_n \to y\)</span>, so it induces the product topology.</p>
+<div id="r-9-1" class="proposition-box callout callout-style-default callout-important no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Important</span><strong>Theorem 9.1</strong> (Closed graph theorem). <a href="#ref-1">[1, Thm. 4.28]</a>
+<span class="screen-reader-only">Important</span><strong>Proposition 9.1</strong> (Products of Banach spaces).
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Let <span class="math inline">\(T : X \to Y\)</span> be a linear map between Banach spaces. Then <span class="math inline">\(T\)</span> is bounded if and only if the graph <span class="math display">\[G_T := \{(x, T(x)) : x \in X\} \subseteq X \times Y\]</span> is closed (in the product topology on <span class="math inline">\(X \times Y\)</span>).</p>
+<p>If <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> are Banach spaces, then so is <span class="math inline">\(X \times Y\)</span>.</p>
 <div class="proof-box callout callout-style-default callout-note no-icon callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -1617,8 +1648,37 @@ window.Quarto = {
 </div>
 <div id="callout-1" class="callout-1-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
+<p>Let <span class="math inline">\((x_n, y_n)\)</span> be Cauchy in <span class="math inline">\(X \times Y\)</span>. Since <span class="math display">\[\|x_n - x_m\| \leq \|x_n - x_m\| + \|y_n - y_m\| = \|(x_n, y_n) - (x_m, y_m)\|,\]</span> <span class="math inline">\((x_n)\)</span> is Cauchy in <span class="math inline">\(X\)</span>, and likewise <span class="math inline">\((y_n)\)</span> is Cauchy in <span class="math inline">\(Y\)</span>. By completeness, <span class="math inline">\(x_n \to x \in X\)</span> and <span class="math inline">\(y_n \to y \in Y\)</span>, and so <span class="math display">\[\|(x_n, y_n) - (x, y)\| = \|x_n - x\| + \|y_n - y\| \to 0,\]</span> that is, <span class="math inline">\((x_n, y_n) \to (x, y) \in X \times Y\)</span>. <span class="math inline">\(\square\)</span></p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div id="r-9-2" class="theorem-box callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span><strong>Theorem 9.2</strong> (Closed graph theorem). <a href="#ref-1">[1, Thm. 4.28]</a>
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Let <span class="math inline">\(T : X \to Y\)</span> be a linear map between Banach spaces. Then <span class="math inline">\(T\)</span> is bounded if and only if the graph <span class="math display">\[G_T := \{(x, T(x)) : x \in X\} \subseteq X \times Y\]</span> is closed (in the product topology on <span class="math inline">\(X \times Y\)</span>).</p>
+<div class="proof-box callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Proof
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
 <p>(<span class="math inline">\(\Rightarrow\)</span>) Assume <span class="math inline">\(T\)</span> is bounded. Let <span class="math inline">\((x_n, y_n) \in G_T\)</span> with <span class="math inline">\((x_n, y_n) \to (x, y)\)</span> in <span class="math inline">\(X \times Y\)</span>. Then <span class="math inline">\(x_n \to x\)</span> and <span class="math inline">\(y_n \to y\)</span>. For each <span class="math inline">\(n\)</span> we have <span class="math inline">\(y_n = T(x_n)\)</span>. Since <span class="math inline">\(T\)</span> is bounded, it is continuous (<a href="./lecture-04.html#r-4-4">Lemma 4.4</a>), hence <span class="math display">\[T(x) = T\Bigl(\lim_n x_n\Bigr) = \lim_n T(x_n) = \lim_n y_n = y.\]</span> Thus <span class="math inline">\((x, y) \in G_T\)</span>, and <span class="math inline">\(G_T\)</span> is closed.</p>
-<p>(<span class="math inline">\(\Leftarrow\)</span>) Consider the norm <span class="math inline">\(\|\cdot\|_{X \times Y}\)</span> on <span class="math inline">\(X \times Y\)</span> above, for which <span class="math inline">\(X \times Y\)</span> is a Banach space. Assume <span class="math inline">\(G_T\)</span> is closed. Since <span class="math inline">\(T\)</span> is linear, <span class="math inline">\(G_T\)</span> is a linear subspace, so <span class="math inline">\(G_T\)</span> is a closed subspace of a Banach space, and thus itself a Banach space (<a href="./lecture-02.html#r-2-6">Proposition 2.6</a>).</p>
+<p>(<span class="math inline">\(\Leftarrow\)</span>) Consider the norm <span class="math inline">\(\|\cdot\|_{X \times Y}\)</span> on <span class="math inline">\(X \times Y\)</span> above, for which <span class="math inline">\(X \times Y\)</span> is a Banach space (<a href="#r-9-1">Proposition 9.1</a>). Assume <span class="math inline">\(G_T\)</span> is closed. Since <span class="math inline">\(T\)</span> is linear, <span class="math inline">\(G_T\)</span> is a linear subspace, so <span class="math inline">\(G_T\)</span> is a closed subspace of a Banach space, and thus itself a Banach space (<a href="./lecture-02.html#r-2-6">Proposition 2.6</a>).</p>
 <p>Consider the projection <span class="math inline">\(P : G_T \to X\)</span> given by <span class="math inline">\(P(x, T(x)) = x\)</span>. Then <span class="math inline">\(P\)</span> is bijective, linear, and bounded, since <span class="math inline">\(\|P(x, T(x))\| = \|x\| \leq \|(x, T(x))\|\)</span>. By the bounded inverse theorem (<a href="./lecture-08.html#r-8-8">Proposition 8.8</a>), which follows from the open mapping theorem, the map <span class="math inline">\(P^{-1} : X \to G_T\)</span> is bounded. Then <span class="math display">\[\|T(x)\| \leq \|T(x)\| + \|x\| = \|(x, T(x))\| = \|P^{-1}(x)\| \leq \|P^{-1}\| \cdot \|x\|,\]</span> and so <span class="math inline">\(\|T\| \leq \|P^{-1}\|\)</span>. Hence <span class="math inline">\(T\)</span> is bounded. <span class="math inline">\(\square\)</span></p>
 </div>
 </div>
@@ -1635,19 +1695,19 @@ Figure&nbsp;9.1: The closed graph condition, drawn schematically in <span class=
 </figcaption>
 </figure>
 </div>
-<div id="r-9-2" class="example-box callout callout-style-default callout-caution no-icon callout-titled">
+<div id="r-9-3" class="example-box callout callout-style-default callout-caution no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Caution</span><strong>Example 9.2</strong> (The graph of differentiation is closed).
+<span class="screen-reader-only">Caution</span><strong>Example 9.3</strong> (The graph of differentiation is closed).
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Recall that differentiation <span class="math inline">\(D : C^1[0,1] \to C[0,1]\)</span>, <span class="math inline">\(D(f) = f'\)</span>, with the supremum norm on both spaces, is not bounded (<a href="./lecture-04.html#r-4-11">Example 4.11</a>). Show that the graph of <span class="math inline">\(D\)</span> is nevertheless closed.</p>
+<p>Recall that differentiation <span class="math inline">\(D : C^1[0,1] \to C[0,1]\)</span>, <span class="math inline">\(D(f) = f'\)</span>, with the supremum norm on both spaces, is not bounded (<a href="./lecture-04.html#r-4-10">Example 4.10</a>). Show that the graph of <span class="math inline">\(D\)</span> is nevertheless closed.</p>
 <div class="proof-box callout callout-style-default callout-note no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
@@ -1656,10 +1716,10 @@ Figure&nbsp;9.1: The closed graph condition, drawn schematically in <span class=
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>Let <span class="math inline">\((f_n)_n\)</span> in <span class="math inline">\(C^1\)</span> with <span class="math inline">\(f_n \to f\)</span> and <span class="math inline">\(f_n' \to g\)</span> in <span class="math inline">\(\|\cdot\|_\infty\)</span>, for some <span class="math inline">\(f \in C^1\)</span> and <span class="math inline">\(g \in C\)</span>. Since <span class="math display">\[f_n(x) = f_n(0) + \int_0^x f_n'(t)\, dt,\]</span> letting <span class="math inline">\(n \to \infty\)</span> gives <span class="math display">\[f(x) = f(0) + \int_0^x g(t)\, dt,\]</span> where the uniform convergence <span class="math inline">\(f_n' \to g\)</span> allows us to exchange the limit and the integral. By the fundamental theorem of calculus (<a href="../integration-theory/lecture-12.html#r-12-2">IT Theorem 12.2</a>), <span class="math inline">\(f' = g\)</span>, and so <span class="math inline">\((f, g) = (f, D(f)) \in G_D\)</span>.</p>
-<p>But we have also seen that <span class="math inline">\(D\)</span> is not a bounded operator (<a href="./lecture-04.html#r-4-11">Example 4.11</a>). This is nevertheless not a contradiction to the closed graph theorem, since <span class="math inline">\(C^1[0,1]\)</span> under the supremum norm is not a Banach space (<a href="./lecture-02.html#r-2-9">Example 2.9</a>).</p>
+<p>But we have also seen that <span class="math inline">\(D\)</span> is not a bounded operator (<a href="./lecture-04.html#r-4-10">Example 4.10</a>). This is nevertheless not a contradiction to the closed graph theorem, since <span class="math inline">\(C^1[0,1]\)</span> under the supremum norm is not a Banach space (<a href="./lecture-02.html#r-2-9">Example 2.9</a>).</p>
 </div>
 </div>
 </div>
@@ -1668,19 +1728,19 @@ Figure&nbsp;9.1: The closed graph condition, drawn schematically in <span class=
 </section>
 <section id="the-uniform-boundedness-principle" class="level2">
 <h2 class="anchored" data-anchor-id="the-uniform-boundedness-principle">The uniform boundedness principle</h2>
-<div id="r-9-3" class="theorem-box callout callout-style-default callout-important no-icon callout-titled">
+<div id="r-9-4" class="theorem-box callout callout-style-default callout-important no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Important</span><strong>Theorem 9.3</strong> (Banach–Steinhaus, uniform boundedness principle). <a href="#ref-1">[1, Thm. 4.1]</a>
+<span class="screen-reader-only">Important</span><strong>Theorem 9.4</strong> (Banach–Steinhaus, uniform boundedness principle). <a href="#ref-1">[1, Thm. 4.1]</a>
 </div>
 </div>
 <div class="callout-body-container callout-body">
 <p>Let <span class="math inline">\(X\)</span> be a Banach space and <span class="math inline">\(Y\)</span> a normed space, and let <span class="math inline">\((T_\alpha)_{\alpha \in A}\)</span> be a collection of operators <span class="math inline">\(T_\alpha \in B(X, Y)\)</span>. Suppose that <span class="math inline">\((T_\alpha)_{\alpha \in A}\)</span> is <em>pointwise bounded</em>, i.e.&nbsp;for every <span class="math inline">\(x \in X\)</span> there is <span class="math inline">\(K_x \geq 0\)</span> such that <span class="math inline">\(\|T_\alpha(x)\| \leq K_x\)</span> for all <span class="math inline">\(\alpha \in A\)</span>. Then <span class="math inline">\((T_\alpha)_\alpha\)</span> is <em>uniformly bounded</em>, i.e.&nbsp;there exists <span class="math inline">\(K \geq 0\)</span> such that <span class="math inline">\(\|T_\alpha\| \leq K\)</span> for all <span class="math inline">\(\alpha \in A\)</span>.</p>
 <div class="proof-box callout callout-style-default callout-note no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
@@ -1689,7 +1749,7 @@ Figure&nbsp;9.1: The closed graph condition, drawn schematically in <span class=
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-5" class="callout-5-contents callout-collapse collapse">
+<div id="callout-7" class="callout-7-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>For <span class="math inline">\(n \in \mathbb N\)</span> set <span class="math display">\[X_n := \Bigl\{x \in X : \sup_{\alpha \in A} \|T_\alpha(x)\| \leq n\Bigr\}.\]</span></p>
 <p><em>Why is <span class="math inline">\(X_n\)</span> closed?</em> The norm <span class="math inline">\(\|\cdot\|_Y\)</span> is continuous: this follows from the reverse triangle inequality, <span class="math inline">\(\bigl|\|y_1\| - \|y_2\|\bigr| \leq \|y_1 - y_2\|\)</span>, so <span class="math inline">\(\|\cdot\|_Y : Y \to \mathbb R\)</span> is (Lipschitz) continuous. For fixed <span class="math inline">\(\alpha \in A\)</span>, since <span class="math inline">\(T_\alpha\)</span> is bounded (hence continuous) and <span class="math inline">\(\|\cdot\|_Y\)</span> is continuous, the composition <span class="math inline">\(x \mapsto \|T_\alpha(x)\|\)</span> is continuous <span class="math inline">\(X \to \mathbb R\)</span>. So <span class="math display">\[C_{\alpha, n} := \{x \in X : \|T_\alpha(x)\| \leq n\}\]</span> is closed, being the preimage of the closed set <span class="math inline">\([0, n]\)</span> under a continuous map. Since <span class="math inline">\(\sup_{\alpha \in A} \|T_\alpha(x)\| \leq n \iff \|T_\alpha(x)\| \leq n\)</span> for all <span class="math inline">\(\alpha \in A\)</span>, we have <span class="math display">\[X_n = \bigcap_{\alpha \in A} C_{\alpha, n},\]</span> an intersection of closed sets, hence closed.</p>
@@ -1702,13 +1762,13 @@ Figure&nbsp;9.1: The closed graph condition, drawn schematically in <span class=
 </div>
 </div>
 </div>
-<div id="r-9-4" class="definition-box callout callout-style-default callout-note no-icon callout-titled">
+<div id="r-9-5" class="definition-box callout callout-style-default callout-note no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span><strong>Definition 9.4</strong> (Strong convergence). <a href="#ref-1">[1, Def. 4.2]</a>
+<span class="screen-reader-only">Note</span><strong>Definition 9.5</strong> (Strong convergence). <a href="#ref-1">[1, Def. 4.2]</a>
 </div>
 </div>
 <div class="callout-body-container callout-body">
@@ -1716,19 +1776,19 @@ Figure&nbsp;9.1: The closed graph condition, drawn schematically in <span class=
 <p>If there is <span class="math inline">\(T \in B(X, Y)\)</span> with <span class="math inline">\(T_n(x) \to T(x)\)</span> for all <span class="math inline">\(x \in X\)</span>, then we say that <span class="math inline">\((T_n)_n\)</span> <em>converges strongly</em> to <span class="math inline">\(T\)</span>. In other words, <span class="math inline">\((T_n)_n\)</span> converges pointwise to <span class="math inline">\(T\)</span>.</p>
 </div>
 </div>
-<div id="r-9-5" class="theorem-box callout callout-style-default callout-important no-icon callout-titled">
+<div id="r-9-6" class="theorem-box callout callout-style-default callout-important no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Important</span><strong>Corollary 9.5</strong> (Strong limits are bounded linear). <a href="#ref-1">[1, Cor. 4.3]</a>
+<span class="screen-reader-only">Important</span><strong>Corollary 9.6</strong> (Strong limits are bounded linear). <a href="#ref-1">[1, Cor. 4.3]</a>
 </div>
 </div>
 <div class="callout-body-container callout-body">
 <p>Let <span class="math inline">\(X\)</span> be a Banach space, let <span class="math inline">\(Y\)</span> be a normed space, and let <span class="math inline">\((T_n)_n\)</span> be a strongly convergent sequence in <span class="math inline">\(B(X, Y)\)</span>. Then there exists <span class="math inline">\(T \in B(X, Y)\)</span> such that <span class="math inline">\((T_n)_n\)</span> converges strongly to <span class="math inline">\(T\)</span>.</p>
 <div class="proof-box callout callout-style-default callout-note no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-10-contents" aria-controls="callout-10" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
@@ -1737,10 +1797,10 @@ Figure&nbsp;9.1: The closed graph condition, drawn schematically in <span class=
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-8" class="callout-8-contents callout-collapse collapse">
+<div id="callout-10" class="callout-10-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>Define <span class="math inline">\(T : X \to Y\)</span> by <span class="math display">\[T(x) := \lim_{n \to \infty} T_n(x).\]</span> Then <span class="math inline">\(T\)</span> is linear, since limits respect addition and scalar multiplication: <span class="math display">\[T(x + \lambda y) = \lim_n T_n(x + \lambda y) = \lim_n \bigl(T_n(x) + \lambda T_n(y)\bigr) = T(x) + \lambda T(y).\]</span></p>
-<p><em>We show that <span class="math inline">\(T\)</span> is bounded.</em> For each <span class="math inline">\(x \in X\)</span>, the set <span class="math inline">\(\{T_n(x) : n \in \mathbb N\}\)</span> is bounded (since convergent), so there exists <span class="math inline">\(K_x \geq 0\)</span> such that <span class="math inline">\(\|T_n(x)\| \leq K_x\)</span> for all <span class="math inline">\(n \in \mathbb N\)</span>. By the uniform boundedness principle (<a href="#r-9-3">Theorem 9.3</a>), we get <span class="math inline">\(K \geq 0\)</span> such that <span class="math inline">\(\|T_n\| \leq K\)</span> for all <span class="math inline">\(n\)</span>. Then, by continuity of the norm, <span class="math display">\[\|T(x)\| = \lim_n \|T_n(x)\| \leq K \|x\|\]</span> for all <span class="math inline">\(x \in X\)</span>, and so <span class="math inline">\(\|T\| \leq K\)</span>. <span class="math inline">\(\square\)</span></p>
+<p><em>We show that <span class="math inline">\(T\)</span> is bounded.</em> For each <span class="math inline">\(x \in X\)</span>, the set <span class="math inline">\(\{T_n(x) : n \in \mathbb N\}\)</span> is bounded (since convergent), so there exists <span class="math inline">\(K_x \geq 0\)</span> such that <span class="math inline">\(\|T_n(x)\| \leq K_x\)</span> for all <span class="math inline">\(n \in \mathbb N\)</span>. By the uniform boundedness principle (<a href="#r-9-4">Theorem 9.4</a>), we get <span class="math inline">\(K \geq 0\)</span> such that <span class="math inline">\(\|T_n\| \leq K\)</span> for all <span class="math inline">\(n\)</span>. Then, by continuity of the norm, <span class="math display">\[\|T(x)\| = \lim_n \|T_n(x)\| \leq K \|x\|\]</span> for all <span class="math inline">\(x \in X\)</span>, and so <span class="math inline">\(\|T\| \leq K\)</span>. <span class="math inline">\(\square\)</span></p>
 </div>
 </div>
 </div>
@@ -2288,6 +2348,9 @@ Figure&nbsp;9.1: The closed graph condition, drawn schematically in <span class=
       </a>          
   </div>
   <div class="nav-page nav-page-next">
+      <a href="./lecture-10.html" class="pagination-link" aria-label="Zorn's Lemma and the Hahn–Banach Theorem">
+        <span class="nav-page-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Zorn’s Lemma and the Hahn–Banach Theorem</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
   </div>
 </nav>
 </div> <!-- /content -->

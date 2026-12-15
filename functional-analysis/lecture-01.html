@@ -37,7 +37,7 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
 <link href="./lecture-02.html" rel="next">
-<link href="./index.html" rel="prev">
+<link href="./lecture-00.html" rel="prev">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
@@ -1501,6 +1501,12 @@ window.Quarto = {
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="./lecture-00.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preliminaries</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="./lecture-01.html" class="sidebar-item-text sidebar-link active">
  <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Norms</span></span></a>
   </div>
@@ -1553,6 +1559,30 @@ window.Quarto = {
  <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">The Closed Graph Theorem and Banach–Steinhaus</span></span></a>
   </div>
 </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./lecture-10.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Zorn’s Lemma and the Hahn–Banach Theorem</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./lecture-11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">11&nbsp; Reflexive Spaces</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./lecture-12.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">12&nbsp; Pairings and Weak Topologies</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./lecture-13.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">13&nbsp; Banach–Alaoglu</span></a>
+  </div>
+</li>
     </ul>
     </div>
 </nav>
@@ -1569,7 +1599,6 @@ window.Quarto = {
   <li><a href="#semi-norms-and-the-quotient-norm" id="toc-semi-norms-and-the-quotient-norm" class="nav-link" data-scroll-target="#semi-norms-and-the-quotient-norm">Semi-norms and the quotient norm</a></li>
   <li><a href="#lp-spaces" id="toc-lp-spaces" class="nav-link" data-scroll-target="#lp-spaces"><span class="math inline">\(L^p\)</span> spaces</a></li>
   <li><a href="#strict-sub-additivity" id="toc-strict-sub-additivity" class="nav-link" data-scroll-target="#strict-sub-additivity">Strict sub-additivity</a></li>
-  <li><a href="#bolzanoweierstrass" id="toc-bolzanoweierstrass" class="nav-link" data-scroll-target="#bolzanoweierstrass">Bolzano–Weierstrass</a></li>
   <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
   </ul>
 </nav>
@@ -1741,101 +1770,26 @@ Figure&nbsp;1.2: The unit balls of <span class="math inline">\(\|\cdot\|_1\)</sp
 </div>
 </div>
 </div>
-<p>What does <em>continuous with respect to the topology induced by <span class="math inline">\(d\)</span></em> really mean? We first recall what a topology is.</p>
-<div id="r-1-6" class="definition-box callout callout-style-default callout-note no-icon callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span><strong>Definition 1.6</strong> (Topological space).
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>A <em>topological space</em> is a pair <span class="math inline">\((X, \mathcal O)\)</span>, where <span class="math inline">\(\mathcal O \subseteq \mathcal P(X)\)</span> is a <em>topology</em> on <span class="math inline">\(X\)</span>, meaning</p>
-<ol type="1">
-<li><span class="math inline">\(\emptyset, X \in \mathcal O\)</span>;</li>
-<li><span class="math inline">\(O, O' \in \mathcal O \Rightarrow O \cap O' \in \mathcal O\)</span> (closed under finite intersections);</li>
-<li><span class="math inline">\(\{O_i\}_{i \in I} \subseteq \mathcal O \Rightarrow \bigcup_{i \in I} O_i \in \mathcal O\)</span> (closed under arbitrary unions).</li>
-</ol>
-<p>The elements of <span class="math inline">\(\mathcal O\)</span> are called <em>open sets</em>.</p>
-</div>
-</div>
-<p>Given a metric <span class="math inline">\(d\)</span> on a set <span class="math inline">\(X\)</span>, we induce a topology as follows.</p>
-<div id="r-1-7" class="definition-box callout callout-style-default callout-note no-icon callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span><strong>Definition 1.7</strong> (Metric topology).
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Given a metric space <span class="math inline">\((X, d)\)</span>, the <em>topology induced by <span class="math inline">\(d\)</span></em> is <span class="math display">\[\mathcal O_d = \{ U \subseteq X \mid \forall x \in U\ \exists \varepsilon &gt; 0 : B_\varepsilon(x) \subseteq U \},\]</span> where <span class="math inline">\(B_\varepsilon(x) = \{ y \in X \mid d(x, y) &lt; \varepsilon \}\)</span> is the open ball of radius <span class="math inline">\(\varepsilon\)</span> centred at <span class="math inline">\(x\)</span>.</p>
-<div class="proof-box callout callout-style-default callout-note no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Proof that <span class="math inline">\(\mathcal O_d\)</span> is a topology
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-9" class="callout-9-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<p><strong><span class="math inline">\(\emptyset\)</span> and <span class="math inline">\(X\)</span>.</strong> The condition is vacuous for <span class="math inline">\(\emptyset\)</span>, and every ball <span class="math inline">\(B_\varepsilon(x)\)</span> lies in <span class="math inline">\(X\)</span>.</p>
-<p><strong>Finite intersections.</strong> Let <span class="math inline">\(U, U' \in \mathcal O_d\)</span> and <span class="math inline">\(x \in U \cap U'\)</span>. There are <span class="math inline">\(\varepsilon, \varepsilon' &gt; 0\)</span> with <span class="math inline">\(B_\varepsilon(x) \subseteq U\)</span> and <span class="math inline">\(B_{\varepsilon'}(x) \subseteq U'\)</span>. With <span class="math inline">\(\delta = \min(\varepsilon, \varepsilon')\)</span> we get <span class="math inline">\(B_\delta(x) \subseteq U \cap U'\)</span>, so <span class="math inline">\(U \cap U' \in \mathcal O_d\)</span>.</p>
-<p><strong>Arbitrary unions.</strong> Let <span class="math inline">\(\{U_i\}_{i \in I} \subseteq \mathcal O_d\)</span> and <span class="math inline">\(x \in \bigcup_i U_i\)</span>. Then <span class="math inline">\(x \in U_j\)</span> for some <span class="math inline">\(j\)</span>, and some ball <span class="math inline">\(B_\varepsilon(x) \subseteq U_j \subseteq \bigcup_i U_i\)</span>. Hence <span class="math inline">\(\bigcup_i U_i \in \mathcal O_d\)</span>. <span class="math inline">\(\square\)</span></p>
-</div>
-</div>
-</div>
-</div>
-</div>
-<p>So a set is open when every one of its points has a small ball around it that stays inside the set (<a href="#fig-l01-open-set" class="quarto-xref">Figure&nbsp;<span>1.3</span></a>). A normed vector space always has an associated metric, and hence always an induced topology.</p>
-<div id="fig-l01-open-set" class="quarto-float quarto-figure quarto-figure-center anchored">
-<figure class="quarto-float quarto-float-fig figure">
-<div aria-describedby="fig-l01-open-set-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div class="themed-figure" style="max-width: 380px; margin: 0 auto;"><img src="images/l01-open-set-light.svg" class="light-content figure-img" alt="An open set U with a ball of radius epsilon around a point x contained in U, and a smaller ball around a point y close to the edge."><img src="images/l01-open-set-dark.svg" class="dark-content figure-img" alt="An open set U with a ball of radius epsilon around a point x contained in U, and a smaller ball around a point y close to the edge."></div>
-</div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-l01-open-set-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;1.3: An open set <span class="math inline">\(U\)</span>: every point has a ball around it inside <span class="math inline">\(U\)</span>. Points near the edge, like <span class="math inline">\(y\)</span>, need a smaller radius.
-</figcaption>
-</figure>
-</div>
-<div id="r-1-8" class="definition-box callout callout-style-default callout-note no-icon callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span><strong>Definition 1.8</strong> (Continuous map).
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>A map <span class="math inline">\(f : X \to Y\)</span> between topological spaces <span class="math inline">\((X, \mathcal O_X)\)</span> and <span class="math inline">\((Y, \mathcal O_Y)\)</span> is <em>continuous</em> if preimages of open sets are open: <span class="math display">\[U \in \mathcal O_Y \implies f^{-1}(U) \in \mathcal O_X.\]</span></p>
-</div>
-</div>
-<p>This is the same idea as for measurable functions (<a href="../integration-theory/lecture-05.html#r-5-2">IT Definition 5.2</a>) in integration theory, where preimages of measurable sets are required to be measurable. There the structure on the sets is a <span class="math inline">\(\sigma\)</span>-algebra; here it is a topology instead.</p>
+<p>The topology induced by the metric <span class="math inline">\(d(v, w) = \|v - w\|\)</span> (<a href="./lecture-00.html#r-0-6">Definition 0.6</a>) is called the <em>norm topology</em>, also called the <em>strong topology</em>.</p>
+<p>What does <em>continuous with respect to the topology induced by <span class="math inline">\(d\)</span></em> really mean? We use the notions of a topological space (<a href="./lecture-00.html#r-0-5">Definition 0.5</a>), the topology induced by a metric (<a href="./lecture-00.html#r-0-6">Definition 0.6</a>) and a continuous map (<a href="./lecture-00.html#r-0-7">Definition 0.7</a>) from the Preliminaries. A normed vector space always has an associated metric, and hence always an induced topology.</p>
 <p>In Lemma 1.4 we have <span class="math inline">\(f = \|\cdot\| : V \to \mathbb R\)</span>, where <span class="math inline">\(V\)</span> carries the topology <span class="math inline">\(\mathcal O_d\)</span> induced by <span class="math inline">\(d(v, w) = \|v - w\|\)</span>, and <span class="math inline">\(\mathbb R\)</span> carries the standard topology <span class="math inline">\(\mathcal O_{\text{std}}\)</span> induced by the absolute value <span class="math inline">\(|\cdot|\)</span>. The second part of the lemma asserts that <span class="math display">\[\forall\, U \in \mathcal O_{\text{std}}: \quad \|\cdot\|^{-1}(U) \in \mathcal O_d.\]</span></p>
 </section>
 <section id="equivalence-of-norms" class="level2">
 <h2 class="anchored" data-anchor-id="equivalence-of-norms">Equivalence of norms</h2>
 <p>Different norms may in principle produce different topologies. The strictest way to compare two norms would be to demand <span class="math inline">\(\|v\| = \|v\|'\)</span> for all <span class="math inline">\(v \in V\)</span>. We relax this and instead compare norms through the topologies they induce.</p>
-<div id="r-1-9" class="lemma-box callout callout-style-default callout-important no-icon callout-titled">
+<div id="r-1-6" class="lemma-box callout callout-style-default callout-important no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Important</span><strong>Lemma 1.9</strong> (Equivalence of norms). <a href="#ref-1">[1, Lem. 2.5]</a>
+<span class="screen-reader-only">Important</span><strong>Lemma 1.6</strong> (Equivalence of norms). <a href="#ref-1">[1, Lem. 2.5]</a>
 </div>
 </div>
 <div class="callout-body-container callout-body">
 <p>Two norms <span class="math inline">\(\|\cdot\|\)</span> and <span class="math inline">\(\|\cdot\|'\)</span> on <span class="math inline">\(V\)</span> give the same topology exactly when they agree up to a constant factor: there is a <span class="math inline">\(c \geq 1\)</span> with <span class="math display">\[\frac1c \|v\|' \leq \|v\| \leq c \|v\|' \qquad \text{for every } v \in V.\]</span> Such norms are called <em>equivalent</em>.</p>
 <div class="proof-box callout callout-style-default callout-note no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-12-contents" aria-controls="callout-12" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
@@ -1844,7 +1798,7 @@ Figure&nbsp;1.3: An open set <span class="math inline">\(U\)</span>: every point
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-12" class="callout-12-contents callout-collapse collapse">
+<div id="callout-8" class="callout-8-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p><em>If the norms are equivalent, they give the same topology.</em> The two norms give the same topology if every set that is open for one norm is also open for the other, and vice versa. Suppose <span class="math inline">\(\frac1c \|v\|' \leq \|v\| \leq c \|v\|'\)</span> for all <span class="math inline">\(v\)</span>. If <span class="math inline">\(\|y - x\|' &lt; r/c\)</span>, then <span class="math inline">\(\|y - x\| \leq c \|y - x\|' &lt; r\)</span>, so every ball <span class="math inline">\(B_r(x)\)</span> for <span class="math inline">\(\|\cdot\|\)</span> contains the ball <span class="math inline">\(B'_{r/c}(x)\)</span> for <span class="math inline">\(\|\cdot\|'\)</span>.</p>
 <p>Now let <span class="math inline">\(U\)</span> be open for <span class="math inline">\(\|\cdot\|\)</span>, and let <span class="math inline">\(x \in U\)</span>. Since <span class="math inline">\(U\)</span> is open for <span class="math inline">\(\|\cdot\|\)</span>, there is <span class="math inline">\(r &gt; 0\)</span> with <span class="math inline">\(B_r(x) \subseteq U\)</span>, and so <span class="math display">\[B'_{r/c}(x) \subseteq B_r(x) \subseteq U.\]</span> Thus every point of <span class="math inline">\(U\)</span> has a ball for <span class="math inline">\(\|\cdot\|'\)</span> around it inside <span class="math inline">\(U\)</span>, that is, <span class="math inline">\(U\)</span> is open for <span class="math inline">\(\|\cdot\|'\)</span>. The reverse follows in the same way, using <span class="math inline">\(\|v\|' \leq c \|v\|\)</span>: every set that is open for <span class="math inline">\(\|\cdot\|'\)</span> is open for <span class="math inline">\(\|\cdot\|\)</span>.</p>
@@ -1855,7 +1809,7 @@ Figure&nbsp;1.3: An open set <span class="math inline">\(U\)</span>: every point
 <div class="themed-figure" style="max-width: 640px; margin: 0 auto;"><img src="images/l01-equiv-balls-light.svg" class="light-content figure-img" alt="Left: a small square ball for the second norm inside the round unit ball of the first. Middle: a small round ball inside the square unit ball of the second norm. Right: with the smaller radius, both small balls fit inside both unit balls."><img src="images/l01-equiv-balls-dark.svg" class="dark-content figure-img" alt="Left: a small square ball for the second norm inside the round unit ball of the first. Middle: a small round ball inside the square unit ball of the second norm. Right: with the smaller radius, both small balls fit inside both unit balls."></div>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-l01-equiv-balls-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;1.4: The first step of the proof, with <span class="math inline">\(\|\cdot\|\)</span> the Euclidean norm (blue, round balls) and <span class="math inline">\(\|\cdot\|' = \|\cdot\|_\infty\)</span> the supremum norm (gold, square balls). All three panels are drawn to the same scale, with the other unit ball dashed for reference. Left: <span class="math inline">\(B'_{\varepsilon_1} \subseteq B_1\)</span>. Middle: <span class="math inline">\(B_{\varepsilon_2} \subseteq B'_1\)</span>. Right: shrinking a ball keeps it inside, so with the smaller radius <span class="math inline">\(\varepsilon = \min\{\varepsilon_1, \varepsilon_2\}\)</span> both inclusions hold at once, <span class="math inline">\(B'_\varepsilon \subseteq B_1\)</span> and <span class="math inline">\(B_\varepsilon \subseteq B'_1\)</span>.
+Figure&nbsp;1.3: The first step of the proof, with <span class="math inline">\(\|\cdot\|\)</span> the Euclidean norm (blue, round balls) and <span class="math inline">\(\|\cdot\|' = \|\cdot\|_\infty\)</span> the supremum norm (gold, square balls). All three panels are drawn to the same scale, with the other unit ball dashed for reference. Left: <span class="math inline">\(B'_{\varepsilon_1} \subseteq B_1\)</span>. Middle: <span class="math inline">\(B_{\varepsilon_2} \subseteq B'_1\)</span>. Right: shrinking a ball keeps it inside, so with the smaller radius <span class="math inline">\(\varepsilon = \min\{\varepsilon_1, \varepsilon_2\}\)</span> both inclusions hold at once, <span class="math inline">\(B'_\varepsilon \subseteq B_1\)</span> and <span class="math inline">\(B_\varepsilon \subseteq B'_1\)</span>.
 </figcaption>
 </figure>
 </div>
@@ -1866,13 +1820,13 @@ Figure&nbsp;1.4: The first step of the proof, with <span class="math inline">\(\
 </div>
 </div>
 </div>
-<div id="r-1-10" class="example-box callout callout-style-default callout-caution no-icon callout-titled">
+<div id="r-1-7" class="example-box callout callout-style-default callout-caution no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Caution</span><strong>Example 1.10</strong> (Equivalent norms on <span class="math inline">\(\mathbb R^d\)</span>).
+<span class="screen-reader-only">Caution</span><strong>Example 1.7</strong> (Equivalent norms on <span class="math inline">\(\mathbb R^d\)</span>).
 </div>
 </div>
 <div class="callout-body-container callout-body">
@@ -1884,19 +1838,19 @@ Figure&nbsp;1.4: The first step of the proof, with <span class="math inline">\(\
 </div>
 </div>
 <p>Geometrically, equivalence means that a scaled copy of each unit ball fits inside the other; in <a href="#fig-l01-unit-balls" class="quarto-xref">Figure&nbsp;<span>1.2</span></a> the square fits in the disc after shrinking by <span class="math inline">\(\sqrt 2\)</span>, and the disc fits in the square as it is. Every ball for one norm therefore contains a ball for the other around the same point, so both norms have the same open sets.</p>
-<div id="r-1-11" class="proposition-box callout callout-style-default callout-important no-icon callout-titled">
+<div id="r-1-8" class="proposition-box callout callout-style-default callout-important no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Important</span><strong>Proposition 1.11</strong> (Equivalence in finite dimensions). <a href="#ref-1">[1, Prop. 2.6]</a>
+<span class="screen-reader-only">Important</span><strong>Proposition 1.8</strong> (Equivalence in finite dimensions). <a href="#ref-1">[1, Prop. 2.6]</a>
 </div>
 </div>
 <div class="callout-body-container callout-body">
 <p>For every <span class="math inline">\(d \geq 1\)</span>, all norms on <span class="math inline">\(\mathbb R^d\)</span> are equivalent to each other.</p>
 <div class="proof-box callout callout-style-default callout-note no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-15-contents" aria-controls="callout-15" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-11-contents" aria-controls="callout-11" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
@@ -1905,29 +1859,87 @@ Figure&nbsp;1.4: The first step of the proof, with <span class="math inline">\(\
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-15" class="callout-15-contents callout-collapse collapse">
+<div id="callout-11" class="callout-11-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>Since equivalence of norms is transitive, it suffices to show that any norm <span class="math inline">\(\|\cdot\|'\)</span> on <span class="math inline">\(\mathbb R^d\)</span> is equivalent to <span class="math inline">\(\|\cdot\|_2\)</span>. Let <span class="math inline">\(e_1, \ldots, e_d\)</span> be the standard basis and <span class="math inline">\(M = \max\{\|e_1\|', \ldots, \|e_d\|'\}\)</span>.</p>
 <p><em>Upper bound.</em> For <span class="math inline">\(v = \sum_{j=1}^d v_j e_j\)</span>, <span class="math display">\[\|v\|' \leq \sum_{j=1}^d |v_j|\, \|e_j\|' \leq M \|v\|_1 \leq M \sqrt d\, \|v\|_2,\]</span> where <span class="math inline">\(\|v\|_1 = \sum_j |v_j| \cdot 1 \leq \sqrt d\, \|v\|_2\)</span> by the Cauchy–Schwarz inequality in <span class="math inline">\(\mathbb R^d\)</span>.</p>
-<p><em>Lower bound.</em> The unit sphere <span class="math inline">\(S_2 = \{v \in \mathbb R^d : \|v\|_2 = 1\}\)</span> is closed and bounded, hence compact by the Heine–Borel theorem (see <a href="#r-1-24">Theorem 1.24</a>). The map <span class="math inline">\(\|\cdot\|' : (\mathbb R^d, \|\cdot\|_2) \to \mathbb R\)</span> is continuous, since by <a href="#r-1-4">Lemma 1.4</a> and the upper bound <span class="math display">\[\bigl|\|v\|' - \|w\|'\bigr| \leq \|v - w\|' \leq M \sqrt d\, \|v - w\|_2.\]</span> Hence it attains its infimum on <span class="math inline">\(S_2\)</span>: there is <span class="math inline">\(v_0 \in S_2\)</span> with <span class="math display">\[m := \inf_{v \in S_2} \|v\|' = \|v_0\|' &gt; 0,\]</span> where <span class="math inline">\(m &gt; 0\)</span> since <span class="math inline">\(v_0 \neq 0\)</span>. For <span class="math inline">\(v \neq 0\)</span>, we have <span class="math inline">\(v / \|v\|_2 \in S_2\)</span>, and so <span class="math display">\[\frac{\|v\|'}{\|v\|_2} = \Bigl\|\frac{v}{\|v\|_2}\Bigr\|' \geq m.\]</span> Thus <span class="math inline">\(\|v\|_2 \leq \frac1m \|v\|'\)</span>, also for <span class="math inline">\(v = 0\)</span>. So <span class="math inline">\(c = \max\{1, M\sqrt d, \frac1m\}\)</span> works. <span class="math inline">\(\square\)</span></p>
+<p><em>Lower bound.</em> The unit sphere <span class="math inline">\(S_2 = \{v \in \mathbb R^d : \|v\|_2 = 1\}\)</span> is closed and bounded, hence compact by the Heine–Borel theorem (see <a href="./lecture-00.html#r-0-11">Theorem 0.11</a>). The map <span class="math inline">\(\|\cdot\|' : (\mathbb R^d, \|\cdot\|_2) \to \mathbb R\)</span> is continuous, since by <a href="#r-1-4">Lemma 1.4</a> and the upper bound <span class="math display">\[\bigl|\|v\|' - \|w\|'\bigr| \leq \|v - w\|' \leq M \sqrt d\, \|v - w\|_2.\]</span> Hence it attains its infimum on <span class="math inline">\(S_2\)</span>: there is <span class="math inline">\(v_0 \in S_2\)</span> with <span class="math display">\[m := \inf_{v \in S_2} \|v\|' = \|v_0\|' &gt; 0,\]</span> where <span class="math inline">\(m &gt; 0\)</span> since <span class="math inline">\(v_0 \neq 0\)</span>. For <span class="math inline">\(v \neq 0\)</span>, we have <span class="math inline">\(v / \|v\|_2 \in S_2\)</span>, and so <span class="math display">\[\frac{\|v\|'}{\|v\|_2} = \Bigl\|\frac{v}{\|v\|_2}\Bigr\|' \geq m.\]</span> Thus <span class="math inline">\(\|v\|_2 \leq \frac1m \|v\|'\)</span>, also for <span class="math inline">\(v = 0\)</span>. So <span class="math inline">\(c = \max\{1, M\sqrt d, \frac1m\}\)</span> works. <span class="math inline">\(\square\)</span></p>
 </div>
 </div>
 </div>
 </div>
 </div>
-<p>The same holds on <span class="math inline">\(\mathbb C^d\)</span>, since <span class="math inline">\(\mathbb C^d \cong \mathbb R^{2d}\)</span> as real vector spaces, via <span class="math display">\[(z_1, \ldots, z_d) \mapsto (\operatorname{Re} z_1, \operatorname{Im} z_1, \ldots, \operatorname{Re} z_d, \operatorname{Im} z_d).\]</span> A norm on <span class="math inline">\(\mathbb C^d\)</span> is in particular a norm on this real vector space, because homogeneity <span class="math inline">\(\|\lambda v\| = |\lambda|\, \|v\|\)</span> for all complex <span class="math inline">\(\lambda\)</span> includes all real <span class="math inline">\(\lambda\)</span>. So any two norms on <span class="math inline">\(\mathbb C^d\)</span> are norms on <span class="math inline">\(\mathbb R^{2d}\)</span>, and hence equivalent by Proposition 1.11.</p>
-<p>Since every finite-dimensional real (complex) vector space of dimension <span class="math inline">\(n\)</span> is isomorphic to <span class="math inline">\(\mathbb R^n\)</span> (<span class="math inline">\(\mathbb C^n\)</span>), see <a href="#r-1-12">Theorem 1.12</a>, any two norms on a finite-dimensional space induce the same topology. On infinite-dimensional spaces, different norms generally produce different topologies.</p>
-<div id="r-1-12" class="theorem-box callout callout-style-default callout-important no-icon callout-titled">
+<p>The same holds on <span class="math inline">\(\mathbb C^d\)</span>, since <span class="math inline">\(\mathbb C^d \cong \mathbb R^{2d}\)</span> as real vector spaces, via <span class="math display">\[(z_1, \ldots, z_d) \mapsto (\operatorname{Re} z_1, \operatorname{Im} z_1, \ldots, \operatorname{Re} z_d, \operatorname{Im} z_d).\]</span> A norm on <span class="math inline">\(\mathbb C^d\)</span> is in particular a norm on this real vector space, because homogeneity <span class="math inline">\(\|\lambda v\| = |\lambda|\, \|v\|\)</span> for all complex <span class="math inline">\(\lambda\)</span> includes all real <span class="math inline">\(\lambda\)</span>. So any two norms on <span class="math inline">\(\mathbb C^d\)</span> are norms on <span class="math inline">\(\mathbb R^{2d}\)</span>, and hence equivalent by Proposition 1.8.</p>
+<p>Since every finite-dimensional real (complex) vector space of dimension <span class="math inline">\(n\)</span> is isomorphic to <span class="math inline">\(\mathbb R^n\)</span> (<span class="math inline">\(\mathbb C^n\)</span>), see <a href="./lecture-00.html#r-0-3">Theorem 0.3</a>, any two norms on a finite-dimensional space induce the same topology. On infinite-dimensional spaces, different norms generally produce different topologies.</p>
+</section>
+<section id="semi-norms-and-the-quotient-norm" class="level2 page-columns page-full">
+<h2 class="anchored" data-anchor-id="semi-norms-and-the-quotient-norm">Semi-norms and the quotient norm</h2>
+<div id="r-1-9" class="definition-box callout callout-style-default callout-note no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Important</span><strong>Theorem 1.12</strong> (Finite-dimensional vector spaces are isomorphic to <span class="math inline">\(\mathbb R^n\)</span>).
+<span class="screen-reader-only">Note</span><strong>Definition 1.9</strong> (Semi-norm). <a href="#ref-1">[1, Def. 2.11]</a>
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Let <span class="math inline">\(V\)</span> be a finite-dimensional vector space over <span class="math inline">\(\mathbb R\)</span> with <span class="math inline">\(\dim V = n\)</span>. Then <span class="math inline">\(V \cong \mathbb R^n\)</span>.</p>
+<p>A <em>semi-norm</em> (or <em>pseudo-norm</em>) on a vector space <span class="math inline">\(V\)</span> is a function <span class="math inline">\(\|\cdot\| : V \to \mathbb R_{\geq 0}\)</span> that is homogeneous and satisfies the triangle inequality, but may vanish on non-zero vectors.</p>
+</div>
+</div>
+<p>Unlike a norm, a semi-norm does not demand <span class="math inline">\(\|v\| = 0 \Rightarrow v = 0\)</span>. Non-zero vectors can have zero semi-norm, and so two <em>distinct</em> points can have zero distance from each other.</p>
+<div id="r-1-10" class="remark-box callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span><strong>Remark 1.10</strong> (The topology induced by a semi-norm). <a href="#ref-1">[1, §2.1.2]</a>
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Defining <span class="math inline">\(d(v, w) = \|v - w\|\)</span> as in Lemma 1.4 now gives a <em>pseudo-metric</em>, which can assign distance zero to distinct points, and <a href="./lecture-00.html#r-0-6">Definition 0.6</a> still turns it into a topology on <span class="math inline">\(V\)</span>. This topology need not be Hausdorff (<a href="./lecture-00.html#r-0-8">Definition 0.8</a>).</p>
+</div>
+</div>
+<p>For a semi-norm, the induced topology is Hausdorff precisely when the semi-norm is a norm. Indeed, a vector <span class="math inline">\(v \neq 0\)</span> with <span class="math inline">\(\|v\| = 0\)</span> lies in every ball <span class="math inline">\(B_\varepsilon(0)\)</span>, so <span class="math inline">\(v\)</span> and <span class="math inline">\(0\)</span> cannot be separated.</p>
+<div id="r-1-11" class="example-box callout callout-style-default callout-caution no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Caution</span><strong>Example 1.11</strong> (Promoting the <span class="math inline">\(L^1\)</span> semi-norm to a norm). <a href="#ref-1">[1, Ex. 2.12]</a>
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>For a measure space <span class="math inline">\((X, \mathcal B, \mu)\)</span>, let <span class="math inline">\(L^1_\mu(X)\)</span> be the space of measurable functions <span class="math inline">\(f : X \to \mathbb R\)</span> that are integrable with respect to <span class="math inline">\(\mu\)</span> (see <a href="../integration-theory/lecture-06.html">IT Lecture 6</a>). Here the elements are actual functions, not equivalence classes. The integral <span class="math display">\[\|f\|_1 = \int_X |f| \, d\mu\]</span> is a semi-norm on this space, but in general not a norm, since <span class="math inline">\(\|f\|_1 = 0\)</span> only forces <span class="math inline">\(f = 0\)</span> <span class="math inline">\(\mu\)</span>-a.e. Identifying functions that agree <span class="math inline">\(\mu\)</span>-a.e., via <span class="math inline">\(f \sim g \Leftrightarrow f = g\)</span> <span class="math inline">\(\mu\)</span>-a.e., turns it into a norm. This is the quotient construction of <a href="#r-1-13">Lemma 1.13</a> with <span class="math inline">\(W = V_0\)</span>, the functions that vanish a.e.</p>
+</div>
+</div>
+<div id="r-1-12" class="lemma-box callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span><strong>Lemma 1.12</strong> (Kernel of a semi-norm). <a href="#ref-1">[1, Lem. 2.14]</a>
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>For a semi-norm on <span class="math inline">\(V\)</span>, the vectors of zero semi-norm, <span class="math inline">\(V_0 = \{v \in V \mid \|v\| = 0\}\)</span>, form a linear subspace, and this subspace is closed in the topology the semi-norm induces.</p>
+</div>
+</div>
+<p><span class="math inline">\(V_0\)</span> is a linear subspace (as is easily verified), and it is closed since it is the preimage of the closed set <span class="math inline">\(\{0\}\)</span><a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a> under the continuous map <span class="math inline">\(v \mapsto \|v\|\)</span> (see Lemma 1.4).</p>
+<div class="no-row-height column-margin column-container"><div id="fn1"><p><sup>1</sup>&nbsp;Closed in the standard topology <span class="math inline">\(\mathcal O_{\text{std}}\)</span> on <span class="math inline">\(\mathbb R\)</span>, which we assume unless otherwise stated: its complement <span class="math inline">\((-\infty, 0) \cup (0, \infty)\)</span> is open. This depends on the topology; in the discrete topology, where every subset is open, every set is also closed.</p></div></div><div id="r-1-13" class="lemma-box callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span><strong>Lemma 1.13</strong> (Quotient norm). <a href="#ref-1">[1, Lem. 2.15]</a>
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Let <span class="math inline">\(\|\cdot\|\)</span> be a semi-norm on <span class="math inline">\(V\)</span> and <span class="math inline">\(W \subseteq V\)</span> a closed subspace. On the quotient space <span class="math inline">\(V/W = \{v + W \mid v \in V\}\)</span>, <span class="math display">\[\|v + W\|_{V/W} = \inf_{w \in W} \|v + w\|\]</span> is a norm. When <span class="math inline">\(W = V_0\)</span> is the kernel of the semi-norm (closed by Lemma 1.12), this norm is simply <span class="math inline">\(\|v + V_0\|_{V/V_0} = \|v\|\)</span>.</p>
 <div class="proof-box callout callout-style-default callout-note no-icon callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-17-contents" aria-controls="callout-17" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -1940,134 +1952,6 @@ Figure&nbsp;1.4: The first step of the proof, with <span class="math inline">\(\
 </div>
 <div id="callout-17" class="callout-17-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Since <span class="math inline">\(\dim V = n\)</span>, there exists a basis <span class="math inline">\(\{e_1, \ldots, e_n\}\)</span> of <span class="math inline">\(V\)</span>. Define <span class="math display">\[T : \mathbb R^n \to V, \qquad T(\alpha_1, \ldots, \alpha_n) = \sum_{k=1}^n \alpha_k e_k.\]</span></p>
-<p><strong>Linearity.</strong> For <span class="math inline">\(x = (\alpha_1, \ldots, \alpha_n)\)</span>, <span class="math inline">\(y = (\beta_1, \ldots, \beta_n) \in \mathbb R^n\)</span> and <span class="math inline">\(\lambda \in \mathbb R\)</span>, <span class="math display">\[T(x + \lambda y) = \sum_{k=1}^n (\alpha_k + \lambda \beta_k) e_k = T(x) + \lambda T(y).\]</span></p>
-<p><strong>Surjectivity.</strong> Since <span class="math inline">\(\{e_1, \ldots, e_n\}\)</span> spans <span class="math inline">\(V\)</span>, every <span class="math inline">\(v \in V\)</span> can be written <span class="math inline">\(v = \sum_k \alpha_k e_k = T(\alpha_1, \ldots, \alpha_n)\)</span>.</p>
-<p><strong>Injectivity.</strong> For a linear map, <span class="math inline">\(T(x) = T(y) \Rightarrow x = y\)</span> amounts to <span class="math inline">\(T(x) = 0 \Rightarrow x = 0\)</span>. If <span class="math inline">\(T(x) = \sum_k \alpha_k e_k = 0\)</span>, linear independence of the basis gives <span class="math inline">\(\alpha_k = 0\)</span> for all <span class="math inline">\(k\)</span>, so <span class="math inline">\(\ker T = \{0\}\)</span>.</p>
-<p>Hence <span class="math inline">\(T\)</span> is a bijective linear map, i.e.&nbsp;a linear isomorphism, and <span class="math inline">\(V \cong \mathbb R^n\)</span>. <span class="math inline">\(\square\)</span></p>
-</div>
-</div>
-</div>
-</div>
-</div>
-</section>
-<section id="semi-norms-and-the-quotient-norm" class="level2 page-columns page-full">
-<h2 class="anchored" data-anchor-id="semi-norms-and-the-quotient-norm">Semi-norms and the quotient norm</h2>
-<div id="r-1-13" class="definition-box callout callout-style-default callout-note no-icon callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span><strong>Definition 1.13</strong> (Semi-norm). <a href="#ref-1">[1, Def. 2.11]</a>
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>A <em>semi-norm</em> (or <em>pseudo-norm</em>) on a vector space <span class="math inline">\(V\)</span> is a function <span class="math inline">\(\|\cdot\| : V \to \mathbb R_{\geq 0}\)</span> that is homogeneous and satisfies the triangle inequality, but may vanish on non-zero vectors.</p>
-</div>
-</div>
-<p>Unlike a norm, a semi-norm does not demand <span class="math inline">\(\|v\| = 0 \Rightarrow v = 0\)</span>. Non-zero vectors can have zero semi-norm, and so two <em>distinct</em> points can have zero distance from each other.</p>
-<div id="r-1-14" class="remark-box callout callout-style-default callout-tip no-icon callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span><strong>Remark 1.14</strong> (The topology induced by a semi-norm). <a href="#ref-1">[1, §2.1.2]</a>
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Defining <span class="math inline">\(d(v, w) = \|v - w\|\)</span> as in Lemma 1.4 now gives a <em>pseudo-metric</em>, which can assign distance zero to distinct points, and Definition 1.7 still turns it into a topology on <span class="math inline">\(V\)</span>. This topology need not be Hausdorff (Definition 1.15 below).</p>
-</div>
-</div>
-<div id="r-1-15" class="definition-box callout callout-style-default callout-note no-icon callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span><strong>Definition 1.15</strong> (Hausdorff space).
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>A topological space <span class="math inline">\((X, \mathcal O)\)</span> is <em>Hausdorff</em> if for all <span class="math inline">\(x \neq y\)</span> in <span class="math inline">\(X\)</span> there exist open sets <span class="math inline">\(U_x, U_y \in \mathcal O\)</span> with <span class="math inline">\(x \in U_x\)</span>, <span class="math inline">\(y \in U_y\)</span> and <span class="math inline">\(U_x \cap U_y = \emptyset\)</span>.</p>
-</div>
-</div>
-<p>In other words, any two distinct points can be separated by neighbourhoods that do not intersect (<a href="#fig-l01-hausdorff" class="quarto-xref">Figure&nbsp;<span>1.5</span></a>). The standard topology on <span class="math inline">\(\mathbb R\)</span> is Hausdorff.</p>
-<div id="r-1-16" class="example-box callout callout-style-default callout-caution no-icon callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Caution</span><strong>Example 1.16</strong> (A non-Hausdorff space).
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Let <span class="math inline">\(X = \mathbb R\)</span> and <span class="math display">\[\mathcal O = \{\emptyset, \mathbb R\} \cup \{(a, \infty) \mid a \in \mathbb R\}.\]</span> This is a topology, but it is not Hausdorff: for <span class="math inline">\(x &lt; y\)</span>, every open set containing <span class="math inline">\(x\)</span> is of the form <span class="math inline">\((a, \infty)\)</span> with <span class="math inline">\(a &lt; x\)</span> (or <span class="math inline">\(\mathbb R\)</span>), and so also contains <span class="math inline">\(y\)</span>.</p>
-</div>
-</div>
-<div id="fig-l01-hausdorff" class="quarto-float quarto-figure quarto-figure-center anchored">
-<figure class="quarto-float quarto-float-fig figure">
-<div aria-describedby="fig-l01-hausdorff-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div class="themed-figure" style="max-width: 560px; margin: 0 auto;"><img src="images/l01-hausdorff-light.svg" class="light-content figure-img" alt="Left: two points with disjoint neighbourhoods. Right: on the real line with the rays (a, infinity) as open sets, every open set containing x also contains the larger point y."><img src="images/l01-hausdorff-dark.svg" class="dark-content figure-img" alt="Left: two points with disjoint neighbourhoods. Right: on the real line with the rays (a, infinity) as open sets, every open set containing x also contains the larger point y."></div>
-</div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-l01-hausdorff-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;1.5: Left: in a Hausdorff space, <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span> have disjoint neighbourhoods. Right: in Example 1.16, every open set <span class="math inline">\((a, \infty)\)</span> containing <span class="math inline">\(x\)</span> also contains every <span class="math inline">\(y &gt; x\)</span>.
-</figcaption>
-</figure>
-</div>
-<p>For a semi-norm, the induced topology is Hausdorff precisely when the semi-norm is a norm. Indeed, a vector <span class="math inline">\(v \neq 0\)</span> with <span class="math inline">\(\|v\| = 0\)</span> lies in every ball <span class="math inline">\(B_\varepsilon(0)\)</span>, so <span class="math inline">\(v\)</span> and <span class="math inline">\(0\)</span> cannot be separated.</p>
-<div id="r-1-17" class="example-box callout callout-style-default callout-caution no-icon callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Caution</span><strong>Example 1.17</strong> (Promoting the <span class="math inline">\(L^1\)</span> semi-norm to a norm). <a href="#ref-1">[1, Ex. 2.12]</a>
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>For a measure space <span class="math inline">\((X, \mathcal B, \mu)\)</span>, let <span class="math inline">\(L^1_\mu(X)\)</span> be the space of measurable functions <span class="math inline">\(f : X \to \mathbb R\)</span> that are integrable with respect to <span class="math inline">\(\mu\)</span> (see <a href="../integration-theory/lecture-06.html">IT Lecture 6</a>). Here the elements are actual functions, not equivalence classes. The integral <span class="math display">\[\|f\|_1 = \int_X |f| \, d\mu\]</span> is a semi-norm on this space, but in general not a norm, since <span class="math inline">\(\|f\|_1 = 0\)</span> only forces <span class="math inline">\(f = 0\)</span> <span class="math inline">\(\mu\)</span>-a.e. Identifying functions that agree <span class="math inline">\(\mu\)</span>-a.e., via <span class="math inline">\(f \sim g \Leftrightarrow f = g\)</span> <span class="math inline">\(\mu\)</span>-a.e., turns it into a norm. This is the quotient construction of <a href="#r-1-19">Lemma 1.19</a> with <span class="math inline">\(W = V_0\)</span>, the functions that vanish a.e.</p>
-</div>
-</div>
-<div id="r-1-18" class="lemma-box callout callout-style-default callout-important no-icon callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Important</span><strong>Lemma 1.18</strong> (Kernel of a semi-norm). <a href="#ref-1">[1, Lem. 2.14]</a>
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>For a semi-norm on <span class="math inline">\(V\)</span>, the vectors of zero semi-norm, <span class="math inline">\(V_0 = \{v \in V \mid \|v\| = 0\}\)</span>, form a linear subspace, and this subspace is closed in the topology the semi-norm induces.</p>
-</div>
-</div>
-<p><span class="math inline">\(V_0\)</span> is a linear subspace (as is easily verified), and it is closed since it is the preimage of the closed set <span class="math inline">\(\{0\}\)</span><a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a> under the continuous map <span class="math inline">\(v \mapsto \|v\|\)</span> (see Lemma 1.4).</p>
-<div class="no-row-height column-margin column-container"><div id="fn1"><p><sup>1</sup>&nbsp;Closed in the standard topology <span class="math inline">\(\mathcal O_{\text{std}}\)</span> on <span class="math inline">\(\mathbb R\)</span>, which we assume unless otherwise stated: its complement <span class="math inline">\((-\infty, 0) \cup (0, \infty)\)</span> is open. This depends on the topology; in the discrete topology, where every subset is open, every set is also closed.</p></div></div><div id="r-1-19" class="lemma-box callout callout-style-default callout-important no-icon callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Important</span><strong>Lemma 1.19</strong> (Quotient norm). <a href="#ref-1">[1, Lem. 2.15]</a>
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Let <span class="math inline">\(\|\cdot\|\)</span> be a semi-norm on <span class="math inline">\(V\)</span> and <span class="math inline">\(W \subseteq V\)</span> a closed subspace. On the quotient space <span class="math inline">\(V/W = \{v + W \mid v \in V\}\)</span>, <span class="math display">\[\|v + W\|_{V/W} = \inf_{w \in W} \|v + w\|\]</span> is a norm. When <span class="math inline">\(W = V_0\)</span> is the kernel of the semi-norm (closed by Lemma 1.18), this norm is simply <span class="math inline">\(\|v + V_0\|_{V/V_0} = \|v\|\)</span>.</p>
-<div class="proof-box callout callout-style-default callout-note no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-25-contents" aria-controls="callout-25" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Proof
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-25" class="callout-25-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
 <p><em>Well-defined.</em> If <span class="math inline">\(v + W = v' + W\)</span>, then <span class="math inline">\(\{v + w : w \in W\} = \{v' + w : w \in W\}\)</span>, so both infima are taken over the same set.</p>
 <p><em>Homogeneity.</em> For <span class="math inline">\(\lambda \neq 0\)</span>, as <span class="math inline">\(w\)</span> runs through <span class="math inline">\(W\)</span>, so does <span class="math inline">\(w / \lambda\)</span>, and so <span class="math display">\[\begin{aligned} \|\lambda v + W\|_{V/W} &amp;= \inf_{w \in W} \|\lambda v + w\| = \inf_{w \in W} |\lambda|\, \|v + w/\lambda\| \\ &amp;= |\lambda|\, \|v + W\|_{V/W}. \end{aligned}\]</span> For <span class="math inline">\(\lambda = 0\)</span>, both sides are <span class="math inline">\(0\)</span>.</p>
 <p><em>Triangle inequality.</em> For <span class="math inline">\(v_1, v_2 \in V\)</span> and <span class="math inline">\(w_1, w_2 \in W\)</span>, <span class="math display">\[\begin{aligned} \|v_1 + v_2 + W\|_{V/W} &amp;\leq \|(v_1 + w_1) + (v_2 + w_2)\| \\ &amp;\leq \|v_1 + w_1\| + \|v_2 + w_2\|, \end{aligned}\]</span> and taking the infimum over <span class="math inline">\(w_1\)</span> and <span class="math inline">\(w_2\)</span> gives <span class="math inline">\(\|v_1 + v_2 + W\|_{V/W} \leq \|v_1 + W\|_{V/W} + \|v_2 + W\|_{V/W}\)</span>.</p>
@@ -2077,7 +1961,7 @@ Figure&nbsp;1.5: Left: in a Hausdorff space, <span class="math inline">\(x\)</sp
 </div>
 </div>
 </div>
-<p>The quotient norm finds the smallest norm among all representatives of the coset <span class="math inline">\(v + W\)</span>. Geometrically, it is the size of the smallest ball around <span class="math inline">\(0\)</span> that touches the coset (<a href="#fig-viz-quotient" class="quarto-xref">Figure&nbsp;<span>1.6</span></a>). For <span class="math inline">\(W = V_0\)</span>, every representative has the same semi-norm, since <span class="math inline">\(\|v\| - \|w\| \leq \|v + w\| \leq \|v\| + \|w\|\)</span> with <span class="math inline">\(\|w\| = 0\)</span>.</p>
+<p>The quotient norm finds the smallest norm among all representatives of the coset <span class="math inline">\(v + W\)</span>. Geometrically, it is the size of the smallest ball around <span class="math inline">\(0\)</span> that touches the coset (<a href="#fig-viz-quotient" class="quarto-xref">Figure&nbsp;<span>1.4</span></a>). For <span class="math inline">\(W = V_0\)</span>, every representative has the same semi-norm, since <span class="math inline">\(\|v\| - \|w\| \leq \|v + w\| \leq \|v\| + \|w\|\)</span> with <span class="math inline">\(\|w\| = 0\)</span>.</p>
 <div id="fig-viz-quotient" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-viz-quotient-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -2222,40 +2106,40 @@ Figure&nbsp;1.5: Left: in a Hausdorff space, <span class="math inline">\(x\)</sp
 </script>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-viz-quotient-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;1.6: The quotient norm in <span class="math inline">\(V = \mathbb R^2\)</span>. Left: a subspace <span class="math inline">\(W\)</span> and the coset <span class="math inline">\(v + W\)</span>; the shaded ball is the smallest one around <span class="math inline">\(0\)</span> that touches the coset, at <span class="math inline">\(v + w^*\)</span>. Right: the norm along the coset, whose infimum is <span class="math inline">\(\|v + W\|\)</span>. With the semi-norm <span class="math inline">\(\|(x, y)\| = |y|\)</span>, the kernel <span class="math inline">\(V_0\)</span> is the <span class="math inline">\(x\)</span>-axis and the norm is constant along the coset.
+Figure&nbsp;1.4: The quotient norm in <span class="math inline">\(V = \mathbb R^2\)</span>. Left: a subspace <span class="math inline">\(W\)</span> and the coset <span class="math inline">\(v + W\)</span>; the shaded ball is the smallest one around <span class="math inline">\(0\)</span> that touches the coset, at <span class="math inline">\(v + w^*\)</span>. Right: the norm along the coset, whose infimum is <span class="math inline">\(\|v + W\|\)</span>. With the semi-norm <span class="math inline">\(\|(x, y)\| = |y|\)</span>, the kernel <span class="math inline">\(V_0\)</span> is the <span class="math inline">\(x\)</span>-axis and the norm is constant along the coset.
 </figcaption>
 </figure>
 </div>
 </section>
 <section id="lp-spaces" class="level2 page-columns page-full">
 <h2 class="anchored" data-anchor-id="lp-spaces"><span class="math inline">\(L^p\)</span> spaces</h2>
-<p>The construction of <a href="#r-1-17">Example 1.17</a> works for every exponent <span class="math inline">\(p \in [1, \infty)\)</span>.</p>
-<div id="r-1-20" class="definition-box callout callout-style-default callout-note no-icon callout-titled">
+<p>The construction of <a href="#r-1-11">Example 1.11</a> works for every exponent <span class="math inline">\(p \in [1, \infty)\)</span>.</p>
+<div id="r-1-14" class="definition-box callout callout-style-default callout-note no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span><strong>Definition 1.20</strong> (<span class="math inline">\(L^p\)</span> space). <a href="#ref-2">[2, Def. 9.1.1]</a>
+<span class="screen-reader-only">Note</span><strong>Definition 1.14</strong> (<span class="math inline">\(L^p\)</span> space). <a href="#ref-2">[2, Def. 9.1.1]</a>
 </div>
 </div>
 <div class="callout-body-container callout-body">
 <p>Let <span class="math inline">\((X, \mathcal A, \mu)\)</span> be a measure space and <span class="math inline">\(p \in [1, \infty)\)</span>. The space <span class="math inline">\(L^p(X, \mathcal A, \mu)\)</span> is <span class="math display">\[L^p(X, \mathcal A, \mu) = \Bigl\{[f] : f \text{ is } \mathcal A\text{-measurable and } \int_X |f|^p \, d\mu &lt; \infty\Bigr\},\]</span> where <span class="math inline">\([f]\)</span> is the equivalence class of <span class="math inline">\(f\)</span> under equality <span class="math inline">\(\mu\)</span>-almost everywhere. It is normed by <span class="math inline">\(\|[f]\|_p = \bigl(\int_X |f|^p \, d\mu\bigr)^{1/p}\)</span>.</p>
 </div>
 </div>
-<div id="r-1-21" class="proposition-box callout callout-style-default callout-important no-icon callout-titled">
+<div id="r-1-15" class="proposition-box callout callout-style-default callout-important no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Important</span><strong>Proposition 1.21</strong> (<span class="math inline">\(L^p\)</span> is a vector space).
+<span class="screen-reader-only">Important</span><strong>Proposition 1.15</strong> (<span class="math inline">\(L^p\)</span> is a vector space).
 </div>
 </div>
 <div class="callout-body-container callout-body">
 <p><span class="math inline">\(L^p(X, \mathcal A, \mu)\)</span> is a vector space under pointwise addition and scalar multiplication.</p>
 <div class="proof-box callout callout-style-default callout-note no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-28-contents" aria-controls="callout-28" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-20-contents" aria-controls="callout-20" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
@@ -2264,7 +2148,7 @@ Figure&nbsp;1.6: The quotient norm in <span class="math inline">\(V = \mathbb R^
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-28" class="callout-28-contents callout-collapse collapse">
+<div id="callout-20" class="callout-20-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>The measurable functions already form a vector space, so it suffices to show that <span class="math inline">\(L^p\)</span> is closed under both operations; the vector space axioms are then inherited from the pointwise operations.</p>
 <p><em>Scalar multiplication.</em> For a scalar <span class="math inline">\(\lambda\)</span> and <span class="math inline">\(f \in L^p\)</span>, <span class="math inline">\(\int_X |\lambda f|^p \, d\mu = |\lambda|^p \int_X |f|^p \, d\mu &lt; \infty\)</span>.</p>
@@ -2275,29 +2159,42 @@ Figure&nbsp;1.6: The quotient norm in <span class="math inline">\(V = \mathbb R^
 </div>
 </div>
 <p>It is customary to call the elements of <span class="math inline">\(L^p\)</span> functions, although they are equivalence classes. This is no stranger than the rational numbers, which are also equivalence classes. Start with pairs <span class="math inline">\((a, b) \in \mathbb Z \times (\mathbb Z \setminus \{0\})\)</span>, thought of as fractions <span class="math inline">\(a/b\)</span>, and declare <span class="math inline">\((a, b) \sim (c, d)\)</span> if and only if <span class="math inline">\(ad = bc\)</span>; one checks that this is an equivalence relation. Then <span class="math display">\[\mathbb Q = \bigl(\mathbb Z \times (\mathbb Z \setminus \{0\})\bigr)/\sim,\]</span> and we write <span class="math inline">\(\tfrac12\)</span> for the class <span class="math inline">\([(1, 2)] = [(2, 4)] = \cdots\)</span> without thinking of it as a set of pairs.<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a> In the same way, we write <span class="math inline">\(f\)</span> for <span class="math inline">\([f]\)</span> and think of it as a function, keeping in mind that it is only determined up to a null set: <span class="math inline">\(f(x)\)</span> at a single point has no meaning, while <span class="math inline">\(\int_X f \, d\mu\)</span> does.</p>
-<div class="no-row-height column-margin column-container"><div id="fn2"><p><sup>2</sup>&nbsp;The real numbers are built from <span class="math inline">\(\mathbb Q\)</span> by the same kind of construction: <span class="math inline">\(\mathbb R\)</span> is the <em>completion</em> of <span class="math inline">\(\mathbb Q\)</span>, which fills in the missing limit points. One takes all Cauchy sequences in <span class="math inline">\(\mathbb Q\)</span> and identifies <span class="math inline">\((x_n) \sim (y_n)\)</span> when <span class="math inline">\(|x_n - y_n| \to 0\)</span>, so that, for example, all rational sequences converging to <span class="math inline">\(\sqrt 2\)</span> become a single number. The same construction, with equivalence classes of Cauchy sequences in a normed space <span class="math inline">\(V\)</span>, gives the Banach space of <a href="./lecture-02.html#r-2-15">Theorem 2.15</a> (existence of a completion). The full construction is carefully outlined in <a href="#ref-3">[3]</a>.</p></div></div></section>
-<section id="strict-sub-additivity" class="level2">
-<h2 class="anchored" data-anchor-id="strict-sub-additivity">Strict sub-additivity</h2>
-<div id="r-1-22" class="definition-box callout callout-style-default callout-note no-icon callout-titled">
+<div class="no-row-height column-margin column-container"><div id="fn2"><p><sup>2</sup>&nbsp;The real numbers are built from <span class="math inline">\(\mathbb Q\)</span> by the same kind of construction: <span class="math inline">\(\mathbb R\)</span> is the <em>completion</em> of <span class="math inline">\(\mathbb Q\)</span>, which fills in the missing limit points. One takes all Cauchy sequences in <span class="math inline">\(\mathbb Q\)</span> and identifies <span class="math inline">\((x_n) \sim (y_n)\)</span> when <span class="math inline">\(|x_n - y_n| \to 0\)</span>, so that, for example, all rational sequences converging to <span class="math inline">\(\sqrt 2\)</span> become a single number. The same construction, with equivalence classes of Cauchy sequences in a normed space <span class="math inline">\(V\)</span>, gives the Banach space of <a href="./lecture-02.html#r-2-15">Theorem 2.15</a> (existence of a completion). The full construction is carefully outlined in <a href="#ref-3">[3]</a>.</p></div></div><div id="r-1-16" class="example-box callout callout-style-default callout-caution no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span><strong>Definition 1.22</strong> (Strictly sub-additive norm). <a href="#ref-1">[1, Def. 2.17]</a>
+<span class="screen-reader-only">Caution</span><strong>Example 1.16</strong> (<span class="math inline">\(\ell^p\)</span> spaces).
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Take <span class="math inline">\(X = \mathbb N\)</span>, <span class="math inline">\(\mathcal A = \mathcal P(\mathbb N)\)</span> and the counting measure <span class="math inline">\(\mu(A) = \#A\)</span>. Then <span class="math inline">\(\int_{\mathbb N} |f|^p \, d\mu = \sum_n |f(n)|^p\)</span>, and the only null set is <span class="math inline">\(\emptyset\)</span>, so every equivalence class contains a single function, that is, a sequence <span class="math inline">\(x = (x_n)_{n \geq 1}\)</span>. For <span class="math inline">\(p \in [1, \infty)\)</span>, <span class="math display">\[\ell^p := L^p(\mathbb N, \mathcal P(\mathbb N), \mu) = \Bigl\{x : \sum_{n=1}^\infty |x_n|^p &lt; \infty\Bigr\}, \qquad \|x\|_p = \Bigl(\sum_{n=1}^\infty |x_n|^p\Bigr)^{1/p}.\]</span> Likewise, <span class="math inline">\(\ell^\infty := L^\infty_\mu(\mathbb N)\)</span> (<a href="./lecture-02.html#r-2-8">Example 2.8</a>) is the space of bounded sequences with <span class="math inline">\(\|x\|_\infty = \sup_n |x_n|\)</span>, and <span class="math inline">\(c_0 := \{x \in \ell^\infty : x_n \to 0\}\)</span> is the subspace of sequences converging to <span class="math inline">\(0\)</span>, with the same norm.</p>
+</div>
+</div>
+</section>
+<section id="strict-sub-additivity" class="level2">
+<h2 class="anchored" data-anchor-id="strict-sub-additivity">Strict sub-additivity</h2>
+<div id="r-1-17" class="definition-box callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span><strong>Definition 1.17</strong> (Strictly sub-additive norm). <a href="#ref-1">[1, Def. 2.17]</a>
 </div>
 </div>
 <div class="callout-body-container callout-body">
 <p>A norm on <span class="math inline">\(V\)</span> is <em>strictly sub-additive</em> if equality in the triangle inequality only occurs for vectors pointing in the same direction: <span class="math display">\[\|v + w\| &lt; \|v\| + \|w\|\]</span> for all <span class="math inline">\(v, w \in V\)</span>, except when <span class="math inline">\(v\)</span> and <span class="math inline">\(w\)</span> are both non-negative real multiples of <span class="math inline">\(v + w\)</span>.</p>
 </div>
 </div>
-<div id="r-1-23" class="example-box callout callout-style-default callout-caution no-icon callout-titled">
+<div id="r-1-18" class="example-box callout callout-style-default callout-caution no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Caution</span><strong>Example 1.23</strong> (Strictly sub-additive norms on <span class="math inline">\(\mathbb R^n\)</span>).
+<span class="screen-reader-only">Caution</span><strong>Example 1.18</strong> (Strictly sub-additive norms on <span class="math inline">\(\mathbb R^n\)</span>).
 </div>
 </div>
 <div class="callout-body-container callout-body">
@@ -2315,28 +2212,10 @@ Figure&nbsp;1.6: The quotient norm in <span class="math inline">\(V = \mathbb R^
 <div class="themed-figure" style="max-width: 520px; margin: 0 auto;"><img src="images/l01-subadditive-light.svg" class="light-content figure-img" alt="The same vectors v, w and v + w measured in the 2-norm, where the diagonal is shorter than the two legs, and in the 1-norm, where they have equal length."><img src="images/l01-subadditive-dark.svg" class="dark-content figure-img" alt="The same vectors v, w and v + w measured in the 2-norm, where the diagonal is shorter than the two legs, and in the 1-norm, where they have equal length."></div>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-l01-subadditive-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;1.7: The vectors <span class="math inline">\(v = (1, 0)\)</span> and <span class="math inline">\(w = (0, 1)\)</span>. In <span class="math inline">\(\|\cdot\|_2\)</span> the diagonal is strictly shorter than the two legs; in <span class="math inline">\(\|\cdot\|_1\)</span> it has the same length, as does any staircase path between the endpoints.
+Figure&nbsp;1.5: The vectors <span class="math inline">\(v = (1, 0)\)</span> and <span class="math inline">\(w = (0, 1)\)</span>. In <span class="math inline">\(\|\cdot\|_2\)</span> the diagonal is strictly shorter than the two legs; in <span class="math inline">\(\|\cdot\|_1\)</span> it has the same length, as does any staircase path between the endpoints.
 </figcaption>
 </figure>
 </div>
-</section>
-<section id="bolzanoweierstrass" class="level2">
-<h2 class="anchored" data-anchor-id="bolzanoweierstrass">Bolzano–Weierstrass</h2>
-<p>We will use the following fact from analysis repeatedly.</p>
-<div id="r-1-24" class="theorem-box callout callout-style-default callout-important no-icon callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Important</span><strong>Theorem 1.24</strong> (Bolzano–Weierstrass).
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Every bounded sequence in <span class="math inline">\(\mathbb R^d\)</span> has a convergent subsequence.</p>
-</div>
-</div>
-<p>Since a limit of points in a closed set stays in the set, Theorem 1.24 gives the <em>Heine–Borel theorem</em>: closed and bounded subsets of <span class="math inline">\(\mathbb R^d\)</span> are (sequentially) compact.</p>
 </section>
 <section id="references" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="references">References</h2>
@@ -2877,8 +2756,8 @@ Figure&nbsp;1.7: The vectors <span class="math inline">\(v = (1, 0)\)</span> and
   </script>
 <nav class="page-navigation" aria-label="Page">
   <div class="nav-page nav-page-previous">
-      <a href="./index.html" class="pagination-link" aria-label="Preface">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Preface</span>
+      <a href="./lecture-00.html" class="pagination-link" aria-label="Preliminaries">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Preliminaries</span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">

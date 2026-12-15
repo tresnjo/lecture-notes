@@ -1271,7 +1271,7 @@ window.Quarto = {
 
 </head>
 
-<body class="nav-sidebar docked nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+<body class="nav-sidebar docked nav-fixed slimcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -1501,6 +1501,12 @@ window.Quarto = {
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="./lecture-00.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preliminaries</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="./lecture-01.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Norms</span></span></a>
   </div>
@@ -1553,6 +1559,30 @@ window.Quarto = {
  <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">The Closed Graph Theorem and Banach–Steinhaus</span></span></a>
   </div>
 </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./lecture-10.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Zorn’s Lemma and the Hahn–Banach Theorem</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./lecture-11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">11&nbsp; Reflexive Spaces</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./lecture-12.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">12&nbsp; Pairings and Weak Topologies</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./lecture-13.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">13&nbsp; Banach–Alaoglu</span></a>
+  </div>
+</li>
     </ul>
     </div>
 </nav>
@@ -1572,7 +1602,7 @@ window.Quarto = {
 </nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content" tabindex="-1">
+<main class="content page-columns page-full" id="quarto-document-content" tabindex="-1">
 
 
 <header id="title-block-header" class="quarto-title-block default">
@@ -1633,7 +1663,7 @@ window.Quarto = {
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Let <span class="math inline">\((X, \mathcal B, \mu)\)</span> be a measure space and <span class="math inline">\(p \in [1, \infty)\)</span>. Then <span class="math inline">\(L^p_\mu(X) = L^p(X, \mathcal B, \mu)\)</span> of <a href="./lecture-01.html#r-1-20">Definition 1.20</a>, with the norm <span class="math inline">\(\|\cdot\|_p\)</span>, is a Banach space. In particular, <span class="math inline">\(L^2_\mu(X)\)</span> is a Hilbert space (<a href="./lecture-05.html#r-5-10">Example 5.10</a>).</p>
+<p>Let <span class="math inline">\((X, \mathcal B, \mu)\)</span> be a measure space and <span class="math inline">\(p \in [1, \infty)\)</span>. Then <span class="math inline">\(L^p_\mu(X) = L^p(X, \mathcal B, \mu)\)</span> of <a href="./lecture-01.html#r-1-14">Definition 1.14</a>, with the norm <span class="math inline">\(\|\cdot\|_p\)</span>, is a Banach space. In particular, <span class="math inline">\(L^2_\mu(X)\)</span> is a Hilbert space (<a href="./lecture-05.html#r-5-10">Example 5.10</a>).</p>
 </div>
 </div>
 </section>
@@ -1779,7 +1809,7 @@ window.Quarto = {
 </div>
 </div>
 </section>
-<section id="uniform-convexity" class="level2">
+<section id="uniform-convexity" class="level2 page-columns page-full">
 <h2 class="anchored" data-anchor-id="uniform-convexity">Uniform convexity</h2>
 <div id="r-6-9" class="definition-box callout callout-style-default callout-note no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -1806,7 +1836,7 @@ Figure&nbsp;6.1: Two points <span class="math inline">\(x, y\)</span> on the uni
 </figure>
 </div>
 <p>It is important that we distinguish this from the concept of convexity introduced in <a href="./lecture-01.html#r-1-1">Definition 1.1</a>. That definition holds for naked vector spaces, and is a property of a subset of the vector space. Uniform convexity is instead a property of the norm of the vector space. Since they are statements on different objects, there is no direct way of comparing the two.</p>
-<div id="r-6-10" class="lemma-box callout callout-style-default callout-important no-icon callout-titled">
+<div id="r-6-10" class="lemma-box callout callout-style-default callout-important no-icon callout-titled page-columns page-full">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
@@ -1815,7 +1845,7 @@ Figure&nbsp;6.1: Two points <span class="math inline">\(x, y\)</span> on the uni
 <span class="screen-reader-only">Important</span><strong>Lemma 6.10</strong> (Hilbert spaces are uniformly convex). <a href="#ref-1">[1, Lem. 3.12]</a>
 </div>
 </div>
-<div class="callout-body-container callout-body">
+<div class="callout-body-container callout-body page-columns page-full">
 <p>A Hilbert space <span class="math inline">\((\mathcal H, \langle \cdot, \cdot \rangle)\)</span> is uniformly convex.</p>
 <div class="proof-box callout callout-style-default callout-note no-icon callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-13-contents" aria-controls="callout-13" aria-expanded="false" aria-label="Toggle callout">
@@ -1829,11 +1859,11 @@ Figure&nbsp;6.1: Two points <span class="math inline">\(x, y\)</span> on the uni
 </div>
 <div id="callout-13" class="callout-13-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Let <span class="math inline">\(x, y \in \overline B_1\)</span>. By the parallelogram identity, <span class="math display">\[\Bigl\|\frac{x + y}{2}\Bigr\| = \Bigl(\frac12 \|x\|^2 + \frac12 \|y\|^2 - \frac14 \|x - y\|^2\Bigr)^{1/2} \leq \Bigl(1 - \frac14 \|x - y\|^2\Bigr)^{1/2} = 1 - \eta(\|x - y\|)\]</span> for <span class="math inline">\(\eta(r) = 1 - \bigl(1 - \tfrac14 r^2\bigr)^{1/2}\)</span>. <span class="math inline">\(\square\)</span></p>
+<p>Let <span class="math inline">\(x, y \in \overline B_1\)</span>. By the parallelogram identity, <span class="math display">\[\Bigl\|\frac{x + y}{2}\Bigr\| = \Bigl(\frac12 \|x\|^2 + \frac12 \|y\|^2 - \frac14 \|x - y\|^2\Bigr)^{1/2} \leq \Bigl(1 - \frac14 \|x - y\|^2\Bigr)^{1/2} = 1 - \eta(\|x - y\|)\]</span> for <span class="math inline">\(\eta(r) = 1 - \bigl(1 - \tfrac14 r^2\bigr)^{1/2}\)</span>.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a> <span class="math inline">\(\square\)</span></p>
 </div>
 </div>
 </div>
-</div>
+<div class="no-row-height column-margin column-container"><div id="fn1"><p><sup>1</sup>&nbsp;Note that we never used completeness, so in fact every inner product space is uniformly convex.</p></div></div></div>
 </div>
 <p>Note that the above is not an equivalence. We can thus equip a vector space with a uniformly convex norm without it being a Hilbert space.</p>
 <div id="r-6-11" class="example-box callout callout-style-default callout-caution no-icon callout-titled">
@@ -1926,7 +1956,7 @@ Figure&nbsp;6.4: The parabola <span class="math inline">\(P\)</span> and the poi
 <p>Two related facts <a href="#ref-1">[1, Sec. 3.2]</a>:</p>
 <ul>
 <li>If <span class="math inline">\(K\)</span> is a <em>compact</em> subset of any normed space <span class="math inline">\(V\)</span>, then for every <span class="math inline">\(v_0 \in V\)</span> a closest point <span class="math inline">\(w \in K\)</span> exists, since <span class="math inline">\(k \mapsto \|k - v_0\|\)</span> is continuous (<a href="./lecture-01.html#r-1-4">Lemma 1.4</a>) and so attains its infimum on <span class="math inline">\(K\)</span>. Uniqueness may fail, see <a href="#r-6-14">Example 6.14</a>.</li>
-<li>If <span class="math inline">\(K \subseteq V\)</span> is a <em>closed linear subspace</em> of a uniformly convex Banach space, Theorem 6.12 gives for every <span class="math inline">\(v_0 \in V\)</span> a unique closest point <span class="math inline">\(w \in K\)</span>, and since <span class="math inline">\(-K = K\)</span>, <span class="math display">\[\|w - v_0\| = \inf_{k \in K} \|v_0 - k\| = \inf_{k \in K} \|v_0 + k\| = \|v_0 + K\|_{V/K},\]</span> the quotient norm of <a href="./lecture-01.html#r-1-19">Lemma 1.19</a>. We think of <span class="math inline">\(w\)</span> as the <em>projection</em> of <span class="math inline">\(v_0\)</span> onto <span class="math inline">\(K\)</span>. <a href="lecture-01.html#fig-viz-quotient" class="quarto-xref">Figure&nbsp;<span>1.6</span></a> shows this quantity <span class="math inline">\(\|v + W\|_{V/W}\)</span>, the distance from <span class="math inline">\(v\)</span> to <span class="math inline">\(W\)</span>, in <span class="math inline">\(\mathbb R^2\)</span>.</li>
+<li>If <span class="math inline">\(K \subseteq V\)</span> is a <em>closed linear subspace</em> of a uniformly convex Banach space, Theorem 6.12 gives for every <span class="math inline">\(v_0 \in V\)</span> a unique closest point <span class="math inline">\(w \in K\)</span>, and since <span class="math inline">\(-K = K\)</span>, <span class="math display">\[\|w - v_0\| = \inf_{k \in K} \|v_0 - k\| = \inf_{k \in K} \|v_0 + k\| = \|v_0 + K\|_{V/K},\]</span> the quotient norm of <a href="./lecture-01.html#r-1-13">Lemma 1.13</a>. We think of <span class="math inline">\(w\)</span> as the <em>projection</em> of <span class="math inline">\(v_0\)</span> onto <span class="math inline">\(K\)</span>. <a href="lecture-01.html#fig-viz-quotient" class="quarto-xref">Figure&nbsp;<span>1.4</span></a> shows this quantity <span class="math inline">\(\|v + W\|_{V/W}\)</span>, the distance from <span class="math inline">\(v\)</span> to <span class="math inline">\(W\)</span>, in <span class="math inline">\(\mathbb R^2\)</span>.</li>
 </ul>
 <div id="r-6-13" class="example-box callout callout-style-default callout-caution no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -1977,7 +2007,7 @@ Figure&nbsp;6.4: The parabola <span class="math inline">\(P\)</span> and the poi
 <li><em>Failure for <span class="math inline">\(\|\cdot\|_\infty\)</span>.</em> Take <span class="math inline">\(K = \overline B_1\)</span> and <span class="math inline">\(x_0 = (0, 2)^\top\)</span>. Every <span class="math inline">\(y = (t, 1)\)</span> with <span class="math inline">\(t \in [-1, 1]\)</span> satisfies <span class="math inline">\(\|y - x_0\|_\infty = 1\)</span>: again infinitely many closest points.</li>
 </ol>
 <p>Both failures stem from <span class="math inline">\(\|\cdot\|_1\)</span> and <span class="math inline">\(\|\cdot\|_\infty\)</span> not being uniformly convex (<a href="#fig-l06-nonunique" class="quarto-xref">Figure&nbsp;<span>6.5</span></a>).</p>
-<p>You can try this for yourself in <a href="lecture-01.html#fig-viz-quotient" class="quarto-xref">Figure&nbsp;<span>1.6</span></a>. There, the coset <span class="math inline">\(v + W\)</span> is a closed convex set, and the shaded ball shows its closest point to <span class="math inline">\(0\)</span>. With <span class="math inline">\(\|\cdot\|_1\)</span> or <span class="math inline">\(\|\cdot\|_\infty\)</span>, rotate <span class="math inline">\(W\)</span> until the coset is parallel to an edge of the ball: the ball then touches the coset along a whole segment, so the closest point is not unique. With <span class="math inline">\(\|\cdot\|_2\)</span>, the ball always touches the coset at a single point.</p>
+<p>You can try this for yourself in <a href="lecture-01.html#fig-viz-quotient" class="quarto-xref">Figure&nbsp;<span>1.4</span></a>. There, the coset <span class="math inline">\(v + W\)</span> is a closed convex set, and the shaded ball shows its closest point to <span class="math inline">\(0\)</span>. With <span class="math inline">\(\|\cdot\|_1\)</span> or <span class="math inline">\(\|\cdot\|_\infty\)</span>, rotate <span class="math inline">\(W\)</span> until the coset is parallel to an edge of the ball: the ball then touches the coset along a whole segment, so the closest point is not unique. With <span class="math inline">\(\|\cdot\|_2\)</span>, the ball always touches the coset at a single point.</p>
 <div id="fig-l06-nonunique" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-l06-nonunique-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -2030,11 +2060,13 @@ Figure&nbsp;6.5: The unit ball <span class="math inline">\(K\)</span> (blue) and
 </div>
 <div id="callout-22" class="callout-22-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p><em><span class="math inline">\(Y^\perp\)</span> is a closed subspace.</em> For each <span class="math inline">\(y \in Y\)</span>, the map <span class="math inline">\(\varphi_y : \mathcal H \to \mathbb F\)</span>, <span class="math inline">\(h \mapsto \langle h, y \rangle\)</span>, is a bounded linear functional (<a href="./lecture-05.html#r-5-6">Proposition 5.6</a>), so <span class="math inline">\(\{y\}^\perp = \ker \varphi_y\)</span> is a closed subspace (<a href="./lecture-04.html#r-4-5">Example 4.5</a>). Then <span class="math inline">\(Y^\perp = \bigcap_{y \in Y} \{y\}^\perp\)</span> is a closed subspace as well.</p>
-<p><em>Uniqueness of the decomposition.</em> If <span class="math inline">\(h \in Y \cap Y^\perp\)</span>, then <span class="math inline">\(\langle h, h \rangle = 0\)</span> and so <span class="math inline">\(h = 0\)</span>. If <span class="math inline">\(h = y + z = y' + z'\)</span> with <span class="math inline">\(y, y' \in Y\)</span> and <span class="math inline">\(z, z' \in Y^\perp\)</span>, then <span class="math inline">\(y - y' = z' - z \in Y \cap Y^\perp = \{0\}\)</span>.</p>
-<p><em>Existence of the decomposition.</em> Let <span class="math inline">\(h \in \mathcal H\)</span>. Since <span class="math inline">\(\mathcal H\)</span> is uniformly convex (<a href="#r-6-10">Lemma 6.10</a>) and <span class="math inline">\(Y\)</span> is non-empty, closed and convex, <a href="#r-6-12">Theorem 6.12</a> gives a unique <span class="math inline">\(y_0 \in Y\)</span> with <span class="math display">\[\|h - y_0\| = \inf_{y \in Y} \|h - y\|.\]</span> Set <span class="math inline">\(z := h - y_0\)</span>. We show <span class="math inline">\(z \in Y^\perp\)</span>. Take any <span class="math inline">\(v \in Y\)</span> and consider <span class="math display">\[\begin{aligned} f(t) &amp;= \|h - (y_0 + tv)\|^2 = \|z - tv\|^2 \\ &amp;= \|z\|^2 - 2t \operatorname{Re} \langle z, v \rangle + t^2 \|v\|^2 \qquad (t \in \mathbb R). \end{aligned}\]</span> Since <span class="math inline">\(y_0 + tv \in Y\)</span> and <span class="math inline">\(y_0\)</span> is the closest point to <span class="math inline">\(h\)</span> in <span class="math inline">\(Y\)</span>, this quadratic polynomial has its minimum at <span class="math inline">\(t = 0\)</span>, so <span class="math display">\[0 = f'(0) = -2 \operatorname{Re} \langle z, v \rangle.\]</span> If <span class="math inline">\(\mathbb F = \mathbb R\)</span>, this gives <span class="math inline">\(\langle z, v \rangle = 0\)</span>. If <span class="math inline">\(\mathbb F = \mathbb C\)</span>, the same argument with <span class="math inline">\(iv\)</span> in place of <span class="math inline">\(v\)</span> gives <span class="math inline">\(\operatorname{Re} \langle z, iv \rangle = \operatorname{Im} \langle z, v \rangle = 0\)</span>, hence <span class="math inline">\(\langle z, v \rangle = 0\)</span>. So <span class="math inline">\(h = y_0 + z\)</span> with <span class="math inline">\(y_0 \in Y\)</span> and <span class="math inline">\(z \in Y^\perp\)</span>.</p>
+<p><em><span class="math inline">\(Y^\perp\)</span> is a closed subspace.</em> For each <span class="math inline">\(y \in Y\)</span>, the map <span class="math inline">\(\varphi_y : \mathcal H \to \mathbb F\)</span>, <span class="math inline">\(h \mapsto \langle h, y \rangle\)</span>, is a bounded linear functional (<a href="./lecture-05.html#r-5-6">Proposition 5.6</a>), so <span class="math inline">\(\{y\}^\perp = \ker \varphi_y\)</span> is a closed subspace (<a href="./lecture-04.html#r-4-5">Proposition 4.5</a>). Then <span class="math inline">\(Y^\perp = \bigcap_{y \in Y} \{y\}^\perp\)</span> is a closed subspace as well: it is closed since, by De Morgan, <span class="math inline">\(\bigl(\bigcap_{y \in Y} \{y\}^\perp\bigr)^c = \bigcup_{y \in Y} \bigl(\{y\}^\perp\bigr)^c\)</span> is a union of open sets, and it is a subspace since if <span class="math inline">\(h_1, h_2 \in Y^\perp\)</span>, then <span class="math inline">\(h_1, h_2\)</span> lie in every kernel <span class="math inline">\(\ker \varphi_y\)</span>, and so does <span class="math inline">\(\lambda_1 h_1 + \lambda_2 h_2\)</span> because each kernel is a subspace, so <span class="math inline">\(\lambda_1 h_1 + \lambda_2 h_2 \in Y^\perp\)</span>.</p>
+<p><em>Uniqueness of the decomposition.</em> If <span class="math inline">\(w \in Y \cap Y^\perp\)</span>, then <span class="math inline">\(\langle w, w \rangle = 0\)</span> and so <span class="math inline">\(w = 0\)</span>, that is, <span class="math inline">\(Y \cap Y^\perp = \{0\}\)</span>. If <span class="math inline">\(h = y + z = y' + z'\)</span> with <span class="math inline">\(y, y' \in Y\)</span> and <span class="math inline">\(z, z' \in Y^\perp\)</span>, then <span class="math inline">\(y - y' = z' - z \in Y \cap Y^\perp = \{0\}\)</span>. Thus <span class="math inline">\(y = y'\)</span> and <span class="math inline">\(z = z'\)</span>.</p>
+<p><em>Existence of the decomposition.</em> Let <span class="math inline">\(h \in \mathcal H\)</span>. Since <span class="math inline">\(\mathcal H\)</span> is uniformly convex (<a href="#r-6-10">Lemma 6.10</a>) and <span class="math inline">\(Y\)</span> is non-empty, closed and convex (as a linear subspace, <span class="math inline">\(Y\)</span> contains <span class="math inline">\(0\)</span> and is closed under scalar multiplication and addition, so in particular <span class="math inline">\(t y_1 + (1-t) y_2 \in Y\)</span> for <span class="math inline">\(y_1, y_2 \in Y\)</span> and <span class="math inline">\(t \in [0,1]\)</span>), <a href="#r-6-12">Theorem 6.12</a> gives a unique <span class="math inline">\(y_0 \in Y\)</span> with <span class="math display">\[\|h - y_0\| = \inf_{y \in Y} \|h - y\|.\]</span> Set <span class="math inline">\(z := h - y_0\)</span>. We show <span class="math inline">\(z \in Y^\perp\)</span>. Take any <span class="math inline">\(v \in Y\)</span> and consider <span class="math display">\[\begin{aligned} f(t) &amp;= \|h - (y_0 + tv)\|^2 = \|z - tv\|^2 \\ &amp;= \|z\|^2 - 2t \operatorname{Re} \langle z, v \rangle + t^2 \|v\|^2 \qquad (t \in \mathbb R). \end{aligned}\]</span> Since <span class="math inline">\(y_0 + tv \in Y\)</span> and <span class="math inline">\(y_0\)</span> is the closest point to <span class="math inline">\(h\)</span> in <span class="math inline">\(Y\)</span>, this quadratic polynomial has its minimum at <span class="math inline">\(t = 0\)</span>, so <span class="math display">\[0 = f'(0) = -2 \operatorname{Re} \langle z, v \rangle.\]</span> If <span class="math inline">\(\mathbb F = \mathbb R\)</span>, this gives <span class="math inline">\(\langle z, v \rangle = 0\)</span>. If <span class="math inline">\(\mathbb F = \mathbb C\)</span>, <span class="math inline">\(\operatorname{Re} \langle z, v \rangle = 0\)</span> alone is not enough (as in the converse of Pythagoras, <a href="./lecture-05.html#r-5-3">Example 5.3</a>, with <span class="math inline">\(x = 1\)</span>, <span class="math inline">\(y = i\)</span>), but the same argument with <span class="math inline">\(iv\)</span> in place of <span class="math inline">\(v\)</span> gives <span class="math inline">\(\operatorname{Re} \langle z, iv \rangle = \operatorname{Im} \langle z, v \rangle = 0\)</span>, hence <span class="math inline">\(\langle z, v \rangle = 0\)</span>. So <span class="math inline">\(h = y_0 + z\)</span> with <span class="math inline">\(y_0 \in Y\)</span> and <span class="math inline">\(z \in Y^\perp\)</span>.</p>
 <p><em>Pythagoras.</em> If <span class="math inline">\(h = y + z\)</span> with <span class="math inline">\(y \in Y\)</span> and <span class="math inline">\(z \in Y^\perp\)</span>, then <span class="math display">\[\|h\|^2 = \langle y, y \rangle + \underbrace{\langle y, z \rangle}_{0} + \underbrace{\langle z, y \rangle}_{0} + \langle z, z \rangle = \|y\|^2 + \|z\|^2.\]</span></p>
-<p><em><span class="math inline">\(Y = Y^{\perp\perp}\)</span>.</em> Clearly <span class="math inline">\(Y \subseteq Y^{\perp\perp}\)</span>. Let <span class="math inline">\(h \in Y^{\perp\perp}\)</span>, and write <span class="math inline">\(h = y + z\)</span> with <span class="math inline">\(y \in Y\)</span> and <span class="math inline">\(z \in Y^\perp\)</span>. We want to show <span class="math inline">\(z = 0\)</span>. Since <span class="math inline">\(h \in Y^{\perp\perp}\)</span> and <span class="math inline">\(z \in Y^\perp\)</span>, <span class="math display">\[0 = \langle h, z \rangle = \langle y + z, z \rangle = \underbrace{\langle y, z \rangle}_{0} + \langle z, z \rangle,\]</span> and so <span class="math inline">\(z = 0\)</span>, that is, <span class="math inline">\(h = y \in Y\)</span>. <span class="math inline">\(\square\)</span></p>
+<p><em><span class="math inline">\(Y = Y^{\perp\perp}\)</span>.</em> We show both inclusions <span class="math inline">\(Y \subseteq Y^{\perp\perp}\)</span> and <span class="math inline">\(Y^{\perp\perp} \subseteq Y\)</span>.</p>
+<p>(<span class="math inline">\(\subseteq\)</span>) Let <span class="math inline">\(y \in Y\)</span>. For every <span class="math inline">\(z \in Y^\perp\)</span> we have <span class="math inline">\(\langle y, z \rangle = \overline{\langle z, y \rangle} = 0\)</span>, since <span class="math inline">\(z\)</span> is orthogonal to every element of <span class="math inline">\(Y\)</span>. So <span class="math inline">\(y\)</span> is orthogonal to every element of <span class="math inline">\(Y^\perp\)</span>, that is, <span class="math inline">\(y \in (Y^\perp)^\perp = Y^{\perp\perp}\)</span>.</p>
+<p>(<span class="math inline">\(\supseteq\)</span>) Let <span class="math inline">\(h \in Y^{\perp\perp}\)</span>. Since <span class="math inline">\(Y^{\perp\perp} \subseteq \mathcal H\)</span>, the decomposition shown above exists for <span class="math inline">\(h\)</span>, so we can write <span class="math inline">\(h = y + z\)</span> with <span class="math inline">\(y \in Y\)</span> and <span class="math inline">\(z \in Y^\perp\)</span>. We want to show <span class="math inline">\(z = 0\)</span>. Since <span class="math inline">\(h \in Y^{\perp\perp}\)</span> and <span class="math inline">\(z \in Y^\perp\)</span>, <span class="math display">\[0 = \langle h, z \rangle = \langle y + z, z \rangle = \underbrace{\langle y, z \rangle}_{0} + \langle z, z \rangle,\]</span> and so <span class="math inline">\(z = 0\)</span>, that is, <span class="math inline">\(h = y \in Y\)</span>. <span class="math inline">\(\square\)</span></p>
 </div>
 </div>
 </div>
@@ -2080,6 +2112,7 @@ Figure&nbsp;6.5: The unit ball <span class="math inline">\(K\)</span> (blue) and
 
 
 </section>
+
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">

@@ -1501,6 +1501,12 @@ window.Quarto = {
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="./lecture-00.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preliminaries</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="./lecture-01.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Norms</span></span></a>
   </div>
@@ -1553,6 +1559,30 @@ window.Quarto = {
  <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">The Closed Graph Theorem and Banach–Steinhaus</span></span></a>
   </div>
 </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./lecture-10.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Zorn’s Lemma and the Hahn–Banach Theorem</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./lecture-11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">11&nbsp; Reflexive Spaces</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./lecture-12.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">12&nbsp; Pairings and Weak Topologies</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./lecture-13.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">13&nbsp; Banach–Alaoglu</span></a>
+  </div>
+</li>
     </ul>
     </div>
 </nav>
@@ -1596,7 +1626,7 @@ window.Quarto = {
 
 <section id="inequivalent-complete-norms" class="level2">
 <h2 class="anchored" data-anchor-id="inequivalent-complete-norms">Inequivalent complete norms</h2>
-<p>In finite dimensions all norms are equivalent (<a href="./lecture-01.html#r-1-11">Proposition 1.11</a>). In infinite dimensions this fails badly: a vector space can carry two norms that are <em>both</em> complete, yet not equivalent in the sense of <a href="./lecture-01.html#r-1-9">Lemma 1.9</a>.</p>
+<p>In finite dimensions all norms are equivalent (<a href="./lecture-01.html#r-1-8">Proposition 1.8</a>). In infinite dimensions this fails badly: a vector space can carry two norms that are <em>both</em> complete, yet not equivalent in the sense of <a href="./lecture-01.html#r-1-6">Lemma 1.6</a>.</p>
 <div id="r-3-1" class="example-box callout callout-style-default callout-caution no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -1769,8 +1799,8 @@ Figure&nbsp;3.1: Interactive: the proof of <a href="#r-3-3">Lemma 3.3</a> for a 
 </div>
 <div class="callout-body-container callout-body">
 <ul>
-<li><span class="math inline">\(([0,1], |\cdot|)\)</span> is compact by Heine–Borel (<a href="./lecture-01.html#r-1-24">Theorem 1.24</a>), and the rationals <span class="math inline">\(\mathbb Q \cap [0,1]\)</span> are a countable dense subset.</li>
-<li><span class="math inline">\((C([0,1]), \|\cdot\|_\infty)\)</span> is <em>not</em> compact (its unit ball is not even compact, by <a href="./lecture-02.html#r-2-22">Proposition 2.22</a>), but it is still separable: the polynomials with rational coefficients are countable, and they are dense by the <a href="./lecture-02.html#r-2-18">Weierstrass approximation theorem</a>.</li>
+<li><span class="math inline">\(([0,1], |\cdot|)\)</span> is compact by Heine–Borel (<a href="./lecture-00.html#r-0-11">Theorem 0.11</a>), and the rationals <span class="math inline">\(\mathbb Q \cap [0,1]\)</span> are a countable dense subset.</li>
+<li><span class="math inline">\((C([0,1]), \|\cdot\|_\infty)\)</span> is <em>not</em> compact (its unit ball is not even compact, by <a href="./lecture-02.html#r-2-23">Proposition 2.23</a>), but it is still separable: the polynomials with rational coefficients are countable, and they are dense by the <a href="./lecture-02.html#r-2-20">Weierstrass approximation theorem</a>.</li>
 </ul>
 </div>
 </div>
@@ -1778,7 +1808,7 @@ Figure&nbsp;3.1: Interactive: the proof of <a href="#r-3-3">Lemma 3.3</a> for a 
 </section>
 <section id="the-arzelàascoli-theorem" class="level2">
 <h2 class="anchored" data-anchor-id="the-arzelàascoli-theorem">The Arzelà–Ascoli theorem</h2>
-<p>Which subsets of <span class="math inline">\(C(X)\)</span> are compact? By <a href="./lecture-02.html#r-2-22">Proposition 2.22</a>, closed and bounded is not enough. The answer needs one more condition, uniform control over how fast the functions vary.</p>
+<p>Which subsets of <span class="math inline">\(C(X)\)</span> are compact? By <a href="./lecture-02.html#r-2-23">Proposition 2.23</a>, closed and bounded is not enough. The answer needs one more condition, uniform control over how fast the functions vary.</p>
 <p>We write <span class="math inline">\(\overline A\)</span> for the <em>closure</em> of a set <span class="math inline">\(A\)</span>, the smallest closed set containing <span class="math inline">\(A\)</span>, and call <span class="math inline">\(A\)</span> <em>relatively compact</em> if <span class="math inline">\(\overline A\)</span> is compact.</p>
 <div id="r-3-5" class="theorem-box callout callout-style-default callout-important no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -1818,7 +1848,7 @@ Figure&nbsp;3.1: Interactive: the proof of <a href="#r-3-3">Lemma 3.3</a> for a 
 </ul>
 <p>(Then <span class="math inline">\(\overline F\)</span> is sequentially compact, hence compact.)</p>
 <p>So let <span class="math inline">\((f_n)_n\)</span> be a sequence in <span class="math inline">\(F\)</span>. By <a href="#r-3-3">Lemma 3.3</a>, <span class="math inline">\(X\)</span> is separable. Let <span class="math inline">\(D \subseteq X\)</span> be a countable dense subset, and enumerate it as <span class="math inline">\(D = \{x_1, x_2, \ldots\}\)</span>.</p>
-<p>For each <span class="math inline">\(x \in X\)</span>, the sequence <span class="math inline">\((f_n(x))_n\)</span> is bounded, since <span class="math inline">\(F\)</span> is bounded by assumption: <span class="math inline">\(|f_n(x)| \leq \|f_n\|_\infty \leq C\)</span>. Therefore it contains a convergent subsequence, by Bolzano–Weierstrass (<a href="./lecture-01.html#r-1-24">Theorem 1.24</a>). The same bound <span class="math inline">\(C\)</span> holds for every subsequence, since its functions all lie in <span class="math inline">\(F\)</span>, so Bolzano–Weierstrass can be applied again at each step below. We choose subsequences <span class="math display">\[(f_n)_n \supseteq (f^{(1)}_n)_n \supseteq (f^{(2)}_n)_n \supseteq \cdots\]</span> as follows: choose a subsequence <span class="math inline">\((f^{(1)}_n)_n\)</span> of <span class="math inline">\((f_n)_n\)</span> such that <span class="math inline">\((f^{(1)}_n(x_1))_n\)</span> converges. Then choose a subsequence <span class="math inline">\((f^{(2)}_n)_n\)</span> of <span class="math inline">\((f^{(1)}_n)_n\)</span> such that <span class="math inline">\((f^{(2)}_n(x_2))_n\)</span> converges. Since <span class="math inline">\((f^{(2)}_n)_n\)</span> is a subsequence of <span class="math inline">\((f^{(1)}_n)_n\)</span>, it still converges at <span class="math inline">\(x_1\)</span>: a subsequence of a convergent sequence converges to the same limit. And so on. Then consider the <em>diagonal subsequence</em> <span class="math inline">\((g_n)_n\)</span> with <span class="math display">\[g_n := f^{(n)}_n.\]</span> Each row is a subsequence of the row above it and converges at one more point, and the diagonal takes the <span class="math inline">\(n\)</span>-th entry of the <span class="math inline">\(n\)</span>-th row (<a href="#fig-l03-diagonal" class="quarto-xref">Figure&nbsp;<span>3.2</span></a>).</p>
+<p>For each <span class="math inline">\(x \in X\)</span>, the sequence <span class="math inline">\((f_n(x))_n\)</span> is bounded, since <span class="math inline">\(F\)</span> is bounded by assumption: <span class="math inline">\(|f_n(x)| \leq \|f_n\|_\infty \leq C\)</span>. Therefore it contains a convergent subsequence, by Bolzano–Weierstrass (<a href="./lecture-00.html#r-0-11">Theorem 0.11</a>). The same bound <span class="math inline">\(C\)</span> holds for every subsequence, since its functions all lie in <span class="math inline">\(F\)</span>, so Bolzano–Weierstrass can be applied again at each step below. We choose subsequences <span class="math display">\[(f_n)_n \supseteq (f^{(1)}_n)_n \supseteq (f^{(2)}_n)_n \supseteq \cdots\]</span> as follows: choose a subsequence <span class="math inline">\((f^{(1)}_n)_n\)</span> of <span class="math inline">\((f_n)_n\)</span> such that <span class="math inline">\((f^{(1)}_n(x_1))_n\)</span> converges. Then choose a subsequence <span class="math inline">\((f^{(2)}_n)_n\)</span> of <span class="math inline">\((f^{(1)}_n)_n\)</span> such that <span class="math inline">\((f^{(2)}_n(x_2))_n\)</span> converges. Since <span class="math inline">\((f^{(2)}_n)_n\)</span> is a subsequence of <span class="math inline">\((f^{(1)}_n)_n\)</span>, it still converges at <span class="math inline">\(x_1\)</span>: a subsequence of a convergent sequence converges to the same limit. And so on. Then consider the <em>diagonal subsequence</em> <span class="math inline">\((g_n)_n\)</span> with <span class="math display">\[g_n := f^{(n)}_n.\]</span> Each row is a subsequence of the row above it and converges at one more point, and the diagonal takes the <span class="math inline">\(n\)</span>-th entry of the <span class="math inline">\(n\)</span>-th row (<a href="#fig-l03-diagonal" class="quarto-xref">Figure&nbsp;<span>3.2</span></a>).</p>
 <div id="fig-l03-diagonal" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-l03-diagonal-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1980,7 +2010,7 @@ Figure&nbsp;3.4: The functions <span class="math inline">\(x^n\)</span> are boun
 <div class="callout-body-container callout-body">
 <p>Let <span class="math inline">\((f_n) \subseteq C([0,1])\)</span> with <span class="math inline">\(\|f_n\|_\infty \leq 1\)</span>, each <span class="math inline">\(f_n\)</span> differentiable, and suppose there is <span class="math inline">\(c &gt; 0\)</span> with <span class="math inline">\(\|f_n'\|_\infty &lt; c\)</span> for all <span class="math inline">\(n\)</span>. We check the hypotheses of Arzelà–Ascoli for <span class="math inline">\(F = \{f_n : n \in \mathbb N\}\)</span>.</p>
 <ol type="1">
-<li><em>The domain.</em> <span class="math inline">\([0,1]\)</span> with <span class="math inline">\(|\cdot|\)</span> is a compact metric space: by Bolzano–Weierstrass (<a href="./lecture-01.html#r-1-24">Theorem 1.24</a>), every sequence in it has a convergent subsequence.</li>
+<li><em>The domain.</em> <span class="math inline">\([0,1]\)</span> with <span class="math inline">\(|\cdot|\)</span> is a compact metric space: by Bolzano–Weierstrass (<a href="./lecture-00.html#r-0-11">Theorem 0.11</a>), every sequence in it has a convergent subsequence.</li>
 <li><em>Boundedness.</em> <span class="math inline">\(|f_n(x)| \leq \|f_n\|_\infty \leq 1\)</span> for all <span class="math inline">\(x\)</span> and <span class="math inline">\(n\)</span>.</li>
 <li><em>Equicontinuity.</em> By the mean value theorem, for <span class="math inline">\(x, y \in [0,1]\)</span> there is <span class="math inline">\(\xi\)</span> between them with <span class="math display">\[|f_n(x) - f_n(y)| = |f_n'(\xi)|\, |x - y| \leq c\, |x - y|,\]</span> for every <span class="math inline">\(n\)</span> at once. Given <span class="math inline">\(\varepsilon &gt; 0\)</span>, <span class="math inline">\(\delta = \varepsilon / c\)</span> works for all <span class="math inline">\(f_n\)</span>.</li>
 <li><em>Conclusion.</em> By Arzelà–Ascoli, <span class="math inline">\(\overline F\)</span> is compact. Since compactness and sequential compactness agree in metric spaces, <span class="math inline">\((f_n)\)</span> has a uniformly convergent subsequence <span class="math inline">\(f_{n_k} \to f \in C([0,1])\)</span>.</li>
@@ -1990,7 +2020,7 @@ Figure&nbsp;3.4: The functions <span class="math inline">\(x^n\)</span> are boun
 </section>
 <section id="the-stoneweierstrass-theorem" class="level2 page-columns page-full">
 <h2 class="anchored" data-anchor-id="the-stoneweierstrass-theorem">The Stone–Weierstrass theorem</h2>
-<p>The Weierstrass approximation theorem (<a href="./lecture-02.html#r-2-19">Theorem 2.19</a>) says that polynomials are dense in <span class="math inline">\(C([a,b])\)</span>. Its far-reaching generalisation replaces polynomials by any algebra of functions that can tell points apart.</p>
+<p>The Weierstrass approximation theorem (<a href="./lecture-02.html#r-2-20">Theorem 2.20</a>) says that polynomials are dense in <span class="math inline">\(C([a,b])\)</span>. Its far-reaching generalisation replaces polynomials by any algebra of functions that can tell points apart.</p>
 <div id="r-3-8" class="definition-box callout callout-style-default callout-note no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">

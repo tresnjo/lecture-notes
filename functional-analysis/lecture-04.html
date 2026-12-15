@@ -1271,7 +1271,7 @@ window.Quarto = {
 
 </head>
 
-<body class="nav-sidebar docked nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+<body class="nav-sidebar docked nav-fixed slimcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -1501,6 +1501,12 @@ window.Quarto = {
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="./lecture-00.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preliminaries</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="./lecture-01.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Norms</span></span></a>
   </div>
@@ -1553,6 +1559,30 @@ window.Quarto = {
  <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">The Closed Graph Theorem and Banach–Steinhaus</span></span></a>
   </div>
 </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./lecture-10.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Zorn’s Lemma and the Hahn–Banach Theorem</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./lecture-11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">11&nbsp; Reflexive Spaces</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./lecture-12.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">12&nbsp; Pairings and Weak Topologies</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./lecture-13.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">13&nbsp; Banach–Alaoglu</span></a>
+  </div>
+</li>
     </ul>
     </div>
 </nav>
@@ -1571,7 +1601,7 @@ window.Quarto = {
 </nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content" tabindex="-1">
+<main class="content page-columns page-full" id="quarto-document-content" tabindex="-1">
 
 
 <header id="title-block-header" class="quarto-title-block default">
@@ -1670,10 +1700,10 @@ window.Quarto = {
 </div>
 </div>
 </section>
-<section id="continuity-and-boundedness" class="level2">
+<section id="continuity-and-boundedness" class="level2 page-columns page-full">
 <h2 class="anchored" data-anchor-id="continuity-and-boundedness">Continuity and boundedness</h2>
-<p>For linear maps, boundedness is the same as continuity (<a href="./lecture-01.html#r-1-8">Definition 1.8</a>), and continuity at a single point already suffices.</p>
-<div id="r-4-4" class="lemma-box callout callout-style-default callout-important no-icon callout-titled">
+<p>For linear maps, boundedness is the same as continuity (<a href="./lecture-00.html#r-0-7">Definition 0.7</a>), and continuity at a single point already suffices.</p>
+<div id="r-4-4" class="lemma-box callout callout-style-default callout-important no-icon callout-titled page-columns page-full">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
@@ -1682,7 +1712,7 @@ window.Quarto = {
 <span class="screen-reader-only">Important</span><strong>Lemma 4.4</strong> (Continuity and boundedness). <a href="#ref-1">[1, Lem. 2.52]</a>
 </div>
 </div>
-<div class="callout-body-container callout-body">
+<div class="callout-body-container callout-body page-columns page-full">
 <p>Let <span class="math inline">\(L : V \to W\)</span> be a linear map between normed spaces. The following are equivalent:</p>
 <ol type="1">
 <li><span class="math inline">\(L\)</span> is continuous at <span class="math inline">\(0\)</span>;</li>
@@ -1702,26 +1732,42 @@ window.Quarto = {
 <div id="callout-6" class="callout-6-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p><em>(1) <span class="math inline">\(\Rightarrow\)</span> (2).</em> Let <span class="math inline">\(x_n \to x\)</span> in <span class="math inline">\(V\)</span>. Then <span class="math inline">\(x_n - x \to 0\)</span>, so by assumption <span class="math inline">\(L(x_n - x) \to L(0) = 0\)</span>. By linearity <span class="math inline">\(L(x_n - x) = L(x_n) - L(x)\)</span>, so <span class="math inline">\(L(x_n) \to L(x)\)</span>.</p>
-<p><em>(2) <span class="math inline">\(\Rightarrow\)</span> (3).</em> Since <span class="math inline">\(L\)</span> is continuous, the preimage <span class="math inline">\(L^{-1}(B^W_1)\)</span> of the open unit ball of <span class="math inline">\(W\)</span> is open in <span class="math inline">\(V\)</span>, and it contains <span class="math inline">\(0\)</span> since <span class="math inline">\(L(0) = 0\)</span>. We work with a ball around <span class="math inline">\(0\)</span> because boundedness, <span class="math inline">\(\|L(x)\| \leq C\|x\|\)</span>, compares <span class="math inline">\(L(x)\)</span> with the distance from <span class="math inline">\(x\)</span> to <span class="math inline">\(0\)</span>, and by linearity a bound on a small ball around <span class="math inline">\(0\)</span> rescales to all of <span class="math inline">\(V\)</span>. So there is <span class="math inline">\(\delta &gt; 0\)</span> with <span class="math inline">\(B^V_\delta \subseteq L^{-1}(B^W_1)\)</span>, that is, <span class="math display">\[\|x\|_V &lt; \delta \implies \|L(x)\|_W &lt; 1.\]</span> We show <span class="math inline">\(\|L(x)\|_W \leq \frac2\delta \|x\|_V\)</span> for all <span class="math inline">\(x \in V\)</span>. This is clear for <span class="math inline">\(x = 0\)</span>. For <span class="math inline">\(x \neq 0\)</span>, let <span class="math inline">\(y = \frac\delta2 \frac{x}{\|x\|}\)</span>. Then <span class="math inline">\(\|y\| = \frac\delta2 &lt; \delta\)</span>, so <span class="math inline">\(\|L(y)\|_W &lt; 1\)</span>, and by linearity <span class="math display">\[\frac\delta2\, \frac{1}{\|x\|_V}\, \|L(x)\|_W = \|L(y)\|_W &lt; 1.\]</span> Hence <span class="math inline">\(\|L(x)\| \leq \frac2\delta \|x\|\)</span>, and <span class="math inline">\(L\)</span> is bounded with <span class="math inline">\(\|L\| \leq \frac2\delta\)</span>.</p>
+<p><em>(2) <span class="math inline">\(\Rightarrow\)</span> (3).</em> Since <span class="math inline">\(L\)</span> is continuous, the preimage <span class="math inline">\(L^{-1}(B^W_1)\)</span> of the open unit ball of <span class="math inline">\(W\)</span> is open in <span class="math inline">\(V\)</span>, and it contains <span class="math inline">\(0\)</span> since <span class="math inline">\(L(0) = 0\)</span>. We work with a ball around <span class="math inline">\(0\)</span> because boundedness, <span class="math inline">\(\|L(x)\| \leq C\|x\|\)</span>, compares <span class="math inline">\(L(x)\)</span> with the distance from <span class="math inline">\(x\)</span> to <span class="math inline">\(0\)</span>, and by linearity a bound on a small ball around <span class="math inline">\(0\)</span> rescales to all of <span class="math inline">\(V\)</span>.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a> So there is <span class="math inline">\(\delta &gt; 0\)</span> with <span class="math inline">\(B^V_\delta \subseteq L^{-1}(B^W_1)\)</span>, that is, <span class="math display">\[\|x\|_V &lt; \delta \implies \|L(x)\|_W &lt; 1.\]</span> We show <span class="math inline">\(\|L(x)\|_W \leq \frac2\delta \|x\|_V\)</span> for all <span class="math inline">\(x \in V\)</span>. This is clear for <span class="math inline">\(x = 0\)</span>. For <span class="math inline">\(x \neq 0\)</span>, let <span class="math inline">\(y = \frac\delta2 \frac{x}{\|x\|}\)</span>. Then <span class="math inline">\(\|y\| = \frac\delta2 &lt; \delta\)</span>, so <span class="math inline">\(\|L(y)\|_W &lt; 1\)</span>, and by linearity <span class="math display">\[\frac\delta2\, \frac{1}{\|x\|_V}\, \|L(x)\|_W = \|L(y)\|_W &lt; 1.\]</span> Hence <span class="math inline">\(\|L(x)\| \leq \frac2\delta \|x\|\)</span>, and <span class="math inline">\(L\)</span> is bounded with <span class="math inline">\(\|L\| \leq \frac2\delta\)</span>.</p>
 <p><em>(3) <span class="math inline">\(\Rightarrow\)</span> (1).</em> There is <span class="math inline">\(C \geq 0\)</span> with <span class="math inline">\(\|L(x)\| \leq C\|x\|\)</span> for all <span class="math inline">\(x\)</span>. If <span class="math inline">\(x_n \to 0\)</span>, then <span class="math inline">\(\|L(x_n)\| \leq C\|x_n\| \to 0\)</span>, so <span class="math inline">\(L(x_n) \to 0 = L(0)\)</span>. <span class="math inline">\(\square\)</span></p>
 </div>
 </div>
 </div>
+<div class="no-row-height column-margin column-container"><div id="fn1"><p><sup>1</sup>&nbsp;One could equally start from a ball around an arbitrary <span class="math inline">\(x_0 \in V\)</span>: the preimage <span class="math inline">\(L^{-1}\bigl(B^W_1(L(x_0))\bigr)\)</span> is open and contains <span class="math inline">\(x_0\)</span>, so there is <span class="math inline">\(\delta &gt; 0\)</span> with <span class="math inline">\(\|x - x_0\| &lt; \delta \Rightarrow \|L(x) - L(x_0)\| &lt; 1\)</span>. Writing <span class="math inline">\(x = x_0 + h\)</span>, linearity gives <span class="math inline">\(L(x) - L(x_0) = L(h)\)</span>, so this reads <span class="math inline">\(\|h\| &lt; \delta \Rightarrow \|L(h)\| &lt; 1\)</span>, the same statement as for the ball around <span class="math inline">\(0\)</span>. For a linear map, the behaviour around every point is the same as around <span class="math inline">\(0\)</span>, shifted by <span class="math inline">\(L(x_0)\)</span>; this is also why continuity at <span class="math inline">\(0\)</span> gives continuity everywhere in (1) <span class="math inline">\(\Rightarrow\)</span> (2). For a non-linear map this fails.</p></div></div></div>
 </div>
-</div>
-<div id="r-4-5" class="example-box callout callout-style-default callout-caution no-icon callout-titled">
+<div id="r-4-5" class="proposition-box callout callout-style-default callout-important no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Caution</span><strong>Example 4.5</strong> (The kernel of a bounded operator).
+<span class="screen-reader-only">Important</span><strong>Proposition 4.5</strong> (The kernel of a bounded operator).
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Let <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> be normed spaces and <span class="math inline">\(T : X \to Y\)</span> a bounded linear operator. Then <span class="math inline">\(\ker T\)</span> is a closed subspace of <span class="math inline">\(X\)</span>. Had <span class="math inline">\(X\)</span> been a Banach space, <span class="math inline">\(\ker T\)</span> would also be a Banach space, as a closed subspace of a Banach space (<a href="./lecture-02.html#r-2-6">Proposition 2.6</a>).</p>
+<p>Let <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> be normed spaces and <span class="math inline">\(T : X \to Y\)</span> a bounded linear operator. Then <span class="math inline">\(\ker T\)</span> is a closed subspace of <span class="math inline">\(X\)</span>. Had <span class="math inline">\(X\)</span> been a Banach space, <span class="math inline">\(\ker T\)</span> would also be a Banach space.</p>
+<div class="proof-box callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Proof
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-8" class="callout-8-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
 <p><em>Linear subspace.</em> If <span class="math inline">\(Tx = Ty = 0\)</span>, then <span class="math inline">\(T(ax + by) = aTx + bTy = 0\)</span>.</p>
 <p><em>Closed.</em> Let <span class="math inline">\((x_n) \subseteq \ker T\)</span> with <span class="math inline">\(x_n \to x\)</span> in <span class="math inline">\(X\)</span>. Since <span class="math inline">\(T\)</span> is continuous by <a href="#r-4-4">Lemma 4.4</a>, <span class="math display">\[Tx = T\Bigl(\lim_{n \to \infty} x_n\Bigr) = \lim_{n \to \infty} Tx_n = \lim_{n \to \infty} 0 = 0,\]</span> so <span class="math inline">\(x \in \ker T\)</span>. The key step, pulling the limit through <span class="math inline">\(T\)</span>, is exactly where continuity is used.</p>
+<p><em>Banach.</em> If <span class="math inline">\(X\)</span> is a Banach space, then <span class="math inline">\(\ker T\)</span> is a Banach space, as a closed subspace of a Banach space (<a href="./lecture-02.html#r-2-6">Proposition 2.6</a>).</p>
+</div>
+</div>
+</div>
 </div>
 </div>
 </section>
@@ -1753,26 +1799,13 @@ window.Quarto = {
 <p>In linear algebra the dual space is defined as all linear maps from the vector space to the underlying field, without any boundedness condition. Since a vector space does not necessarily come equipped with a norm, one cannot talk about boundedness in general. Here we can, since we are dealing with normed vector spaces, and the dual space therefore consists of the maps that are not only linear but also bounded. This is also convenient, since bounded linear maps are continuous by <a href="#r-4-4">Lemma 4.4</a>.</p>
 </div>
 </div>
-<div id="r-4-8" class="example-box callout callout-style-default callout-caution no-icon callout-titled">
+<div id="r-4-8" class="lemma-box callout callout-style-default callout-important no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Caution</span><strong>Example 4.8</strong> (The dual of <span class="math inline">\(L^p\)</span>). <a href="#ref-2">[2, Thm. 9.3.1]</a>
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>For <span class="math inline">\(p \in [1, \infty)\)</span> and <span class="math inline">\(1/p + 1/q = 1\)</span>, the dual space of <span class="math inline">\(L^p_\mu\)</span> (<a href="./lecture-01.html#r-1-20">Definition 1.20</a>) is isomorphic to <span class="math inline">\(L^q_\mu\)</span> (for <span class="math inline">\(\sigma\)</span>-finite <span class="math inline">\(\mu\)</span> when <span class="math inline">\(p = 1\)</span>). The exponents <span class="math inline">\(p\)</span> and <span class="math inline">\(q\)</span> are called <em>Hölder conjugate</em>, after Hölder’s inequality (<a href="../integration-theory/lecture-07.html#r-7-7">IT Theorem 7.7</a>). For <span class="math inline">\(p = 2\)</span> we get <span class="math inline">\(q = 2\)</span>: the space <span class="math inline">\(L^2_\mu\)</span> is its own dual, and is therefore called <em>self-dual</em>.</p>
-</div>
-</div>
-<div id="r-4-9" class="lemma-box callout callout-style-default callout-important no-icon callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Important</span><strong>Lemma 4.9</strong> (<span class="math inline">\(B(V, W)\)</span> is Banach when <span class="math inline">\(W\)</span> is). <a href="#ref-1">[1, Lem. 2.54]</a>
+<span class="screen-reader-only">Important</span><strong>Lemma 4.8</strong> (<span class="math inline">\(B(V, W)\)</span> is Banach when <span class="math inline">\(W\)</span> is). <a href="#ref-1">[1, Lem. 2.54]</a>
 </div>
 </div>
 <div class="callout-body-container callout-body">
@@ -1789,20 +1822,20 @@ window.Quarto = {
 </div>
 <div id="callout-12" class="callout-12-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Assume <span class="math inline">\(W\)</span> is complete, and let <span class="math inline">\((T_n)_n\)</span> be Cauchy in <span class="math inline">\(B(V, W)\)</span>. For <span class="math inline">\(x \in V\)</span>, the sequence <span class="math inline">\((T_n(x))_n\)</span> is Cauchy, since <span class="math display">\[\|T_m(x) - T_n(x)\| \leq \|T_m - T_n\| \cdot \|x\|.\]</span> Define <span class="math inline">\(T : V \to W\)</span> by <span class="math inline">\(T(x) := \lim_n T_n(x)\)</span>. <span class="math inline">\(T\)</span> is linear: letting <span class="math inline">\(n \to \infty\)</span> in <span class="math inline">\(T_n(\alpha x + y) = \alpha T_n(x) + T_n(y)\)</span> gives <span class="math display">\[T(\alpha x + y) = \alpha T(x) + T(y),\]</span> by uniqueness of limits in <span class="math inline">\(W\)</span>. <span class="math inline">\(T\)</span> is bounded, since there is <span class="math inline">\(C \geq 0\)</span> with <span class="math inline">\(\|T_n\| \leq C\)</span> for all <span class="math inline">\(n\)</span>, and then <span class="math display">\[\|T(x)\| = \lim_n \|T_n(x)\| \leq C \|x\|.\]</span> Thus <span class="math inline">\(T \in B(V, W)\)</span>. To show <span class="math inline">\(T_n \to T\)</span>: given <span class="math inline">\(\varepsilon &gt; 0\)</span>, find <span class="math inline">\(N\)</span> such that <span class="math inline">\(\|T_m - T_n\| &lt; \varepsilon\)</span> for <span class="math inline">\(m, n \geq N\)</span>. Fixing <span class="math inline">\(m\)</span> and letting <span class="math inline">\(n \to \infty\)</span> gives <span class="math inline">\(\|T_m(x) - T(x)\| \leq \varepsilon \|x\|\)</span>, so <span class="math inline">\(\|T_m - T\| \leq \varepsilon\)</span>. <span class="math inline">\(\square\)</span></p>
+<p>Assume <span class="math inline">\(W\)</span> is complete, and let <span class="math inline">\((T_n)_n\)</span> be Cauchy in <span class="math inline">\(B(V, W)\)</span>. For <span class="math inline">\(x \in V\)</span>, the sequence <span class="math inline">\((T_n(x))_n\)</span> is Cauchy, since <span class="math display">\[\|T_m(x) - T_n(x)\| \leq \|T_m - T_n\| \cdot \|x\|.\]</span> Define <span class="math inline">\(T : V \to W\)</span> by <span class="math inline">\(T(x) := \lim_n T_n(x)\)</span>. <span class="math inline">\(T\)</span> is linear: letting <span class="math inline">\(n \to \infty\)</span> in <span class="math inline">\(T_n(\alpha x + y) = \alpha T_n(x) + T_n(y)\)</span> gives <span class="math display">\[T(\alpha x + y) = \alpha T(x) + T(y),\]</span> by uniqueness of limits in <span class="math inline">\(W\)</span>. <span class="math inline">\(T\)</span> is bounded: since <span class="math inline">\((T_n)_n\)</span> is Cauchy, there is <span class="math inline">\(N\)</span> with <span class="math inline">\(\|T_n - T_N\| &lt; 1\)</span> for <span class="math inline">\(n \geq N\)</span>, so <span class="math inline">\(\|T_n\| \leq \|T_N\| + 1\)</span> for those <span class="math inline">\(n\)</span>, and with <span class="math inline">\(C := \max\{\|T_1\|, \ldots, \|T_{N-1}\|, \|T_N\| + 1\}\)</span> we get <span class="math inline">\(\|T_n\| \leq C\)</span> for all <span class="math inline">\(n\)</span>. Then <span class="math display">\[\|T(x)\| = \lim_n \|T_n(x)\| \leq C \|x\|.\]</span> Thus <span class="math inline">\(T \in B(V, W)\)</span>. To show <span class="math inline">\(T_n \to T\)</span>: given <span class="math inline">\(\varepsilon &gt; 0\)</span>, find <span class="math inline">\(N\)</span> such that <span class="math inline">\(\|T_m - T_n\| &lt; \varepsilon\)</span> for <span class="math inline">\(m, n \geq N\)</span>. Then <span class="math inline">\(\|T_m(x) - T_n(x)\| \leq \varepsilon \|x\|\)</span> for all <span class="math inline">\(x\)</span>. Fixing <span class="math inline">\(m\)</span> and letting <span class="math inline">\(n \to \infty\)</span> is allowed since <span class="math inline">\(T_n(x) \to T(x)\)</span> in <span class="math inline">\(W\)</span>, so <span class="math inline">\(\|T_m(x) - T_n(x)\| \to \|T_m(x) - T(x)\|\)</span> by continuity of the norm, and the bound survives the limit: <span class="math inline">\(\|T_m(x) - T(x)\| \leq \varepsilon \|x\|\)</span> for all <span class="math inline">\(x\)</span>. Hence <span class="math inline">\(\|T_m - T\| \leq \varepsilon\)</span>. <span class="math inline">\(\square\)</span></p>
 </div>
 </div>
 </div>
 </div>
 </div>
 <p>The dual space is therefore complete even when <span class="math inline">\(V\)</span> itself is not.</p>
-<div id="r-4-10" class="example-box callout callout-style-default callout-caution no-icon callout-titled">
+<div id="r-4-9" class="example-box callout callout-style-default callout-caution no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Caution</span><strong>Example 4.10</strong> (The operator norm of <span class="math inline">\(x + y\)</span> under three norms).
+<span class="screen-reader-only">Caution</span><strong>Example 4.9</strong> (The operator norm of <span class="math inline">\(x + y\)</span> under three norms).
 </div>
 </div>
 <div class="callout-body-container callout-body">
@@ -1814,13 +1847,13 @@ window.Quarto = {
 </ul>
 </div>
 </div>
-<div id="r-4-11" class="example-box callout callout-style-default callout-caution no-icon callout-titled">
+<div id="r-4-10" class="example-box callout callout-style-default callout-caution no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Caution</span><strong>Example 4.11</strong> (Differentiation is not bounded).
+<span class="screen-reader-only">Caution</span><strong>Example 4.10</strong> (Differentiation is not bounded).
 </div>
 </div>
 <div class="callout-body-container callout-body">
@@ -1832,11 +1865,11 @@ window.Quarto = {
 <h2 class="unnumbered anchored" data-anchor-id="references">References</h2>
 <ol type="1">
 <li><span id="ref-1"></span>M. Einsiedler and T. Ward, <em>Functional Analysis, Spectral Theory, and Applications</em>, Graduate Texts in Mathematics 276, Springer, Cham, 2017. Chapter 2. <a href="https://www.springer.com/978-3-319-58539-0">springer.com</a></li>
-<li><span id="ref-2"></span>Lecture notes on <span class="math inline">\(L^p\)</span> spaces, Louisiana State University, Chapter 9. <a href="https://www.math.lsu.edu/~rich/L_p.pdf">math.lsu.edu</a></li>
 </ol>
 
 
 </section>
+
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">

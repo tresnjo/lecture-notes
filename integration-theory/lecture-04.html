@@ -1809,19 +1809,32 @@ Figure&nbsp;4.1: Interactive: the first steps of the Cantor set construction.
 </figcaption>
 </figure>
 </div>
-<div id="r-4-5" class="proposition-box callout callout-style-default callout-important no-icon callout-titled">
+<div id="r-4-5" class="definition-box callout callout-style-default callout-note no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Important</span><strong>Proposition 4.5</strong> (Properties of the Cantor set).
+<span class="screen-reader-only">Note</span><strong>Definition 4.5</strong> (Isolated point).
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>The Cantor set is a nonempty compact set with Lebesgue measure of 0 and has no isolated points. It is also the set of points in <span class="math inline">\([0,1]\)</span> whose ternary expansion only contains 0â€™s and 2â€™s.</p>
+<p>Let <span class="math inline">\((X, d)\)</span> be a metric space and <span class="math inline">\(A \subseteq X\)</span>. A point <span class="math inline">\(x \in A\)</span> is an <em>isolated point</em> of <span class="math inline">\(A\)</span> if there is <span class="math inline">\(\varepsilon &gt; 0\)</span> such that <span class="math display">\[B(x, \varepsilon) \cap A = \{x\},\]</span> that is, no other point of <span class="math inline">\(A\)</span> lies within distance <span class="math inline">\(\varepsilon\)</span> of <span class="math inline">\(x\)</span>. In <span class="math inline">\(\mathbb R\)</span>, <span class="math inline">\(B(x, \varepsilon) = (x - \varepsilon, x + \varepsilon)\)</span>.</p>
+</div>
+</div>
+<div id="r-4-6" class="proposition-box callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span><strong>Proposition 4.6</strong> (Properties of the Cantor set).
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>The Cantor set is a nonempty compact set with Lebesgue measure of 0 and has no isolated points (<a href="#r-4-5">Definition 4.5</a>). It is also the set of points in <span class="math inline">\([0,1]\)</span> whose ternary expansion only contains 0â€™s and 2â€™s.</p>
 <div class="proof-box callout callout-style-default callout-note no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
@@ -1830,7 +1843,7 @@ Figure&nbsp;4.1: Interactive: the first steps of the Cantor set construction.
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-6" class="callout-6-contents callout-collapse collapse">
+<div id="callout-7" class="callout-7-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <ol type="1">
 <li>Since it is closed, it must be nonempty compact set by elementary topology.</li>
@@ -1842,7 +1855,7 @@ Figure&nbsp;4.1: Interactive: the first steps of the Cantor set construction.
 </div>
 </div>
 </div>
-<p>Any closed set in R without isolated points is uncountable, and thus the Cantor set is uncountable by <a href="./lecture-04.html#r-4-5">Proposition 4.5</a>.</p>
+<p>Any closed set in R without isolated points (<a href="#r-4-5">Definition 4.5</a>) is uncountable, and thus the Cantor set is uncountable by <a href="./lecture-04.html#r-4-6">Proposition 4.6</a>.</p>
 <div id="fig-viz-devilsstaircase-1" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-viz-devilsstaircase-1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1975,32 +1988,32 @@ Figure&nbsp;4.2: Interactive: the approximations to the Cantor function (devilâ€
 </div>
 <section id="the-cantor-function" class="level3">
 <h3 class="anchored" data-anchor-id="the-cantor-function">The Cantor function</h3>
-<div id="r-4-6" class="theorem-box callout callout-style-default callout-important no-icon callout-titled">
+<div id="r-4-7" class="theorem-box callout callout-style-default callout-important no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Important</span><strong>Theorem 4.6</strong> (Cantor Ternary Function).
+<span class="screen-reader-only">Important</span><strong>Theorem 4.7</strong> (Cantor Ternary Function).
 </div>
 </div>
 <div class="callout-body-container callout-body">
 <p>The sequence <span class="math inline">\((f_n)\)</span> converges uniformly to a (necessarily continuous) limit function <span class="math inline">\(F_C\)</span>, which we call the <strong>Cantor ternary function</strong>.</p>
 </div>
 </div>
-<div id="r-4-7" class="corollary-box callout callout-style-default callout-important no-icon callout-titled">
+<div id="r-4-8" class="corollary-box callout callout-style-default callout-important no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Important</span><strong>Corollary 4.7</strong> (Properties of the Cantor Ternary Function).
+<span class="screen-reader-only">Important</span><strong>Corollary 4.8</strong> (Properties of the Cantor Ternary Function).
 </div>
 </div>
 <div class="callout-body-container callout-body">
 <p><strong>(a)</strong> <span class="math inline">\(F_C\)</span> is a weakly increasing function on <span class="math inline">\([0,1]\)</span> with <span class="math inline">\(F_C(0) = 0\)</span> and <span class="math inline">\(F_C(1) = 1\)</span> <strong>(b)</strong> <span class="math inline">\(F_C\)</span> is continuous. <strong>(c)</strong> <span class="math inline">\(F_C' = 0\)</span> (Lebesgue)-a.e. on <span class="math inline">\([0,1]\)</span>.</p>
 <div class="proof-box callout callout-style-default callout-note no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-10-contents" aria-controls="callout-10" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
@@ -2009,9 +2022,9 @@ Figure&nbsp;4.2: Interactive: the approximations to the Cantor function (devilâ€
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-9" class="callout-9-contents callout-collapse collapse">
+<div id="callout-10" class="callout-10-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Since each <span class="math inline">\(f_n\)</span> is 0 at 0 and 1 and weakly increasing, the same is true for the limit <span class="math inline">\(F_C\)</span>. It is continuous by <a href="./lecture-04.html#r-4-6">Theorem 4.6</a>. Take <span class="math inline">\(x\notin \mathfrak C\)</span>, then there is an <span class="math inline">\(n\)</span> such that <span class="math inline">\(x \notin \mathfrak C_n\)</span> since <span class="math inline">\(\mathfrak C = \bigcap_n \mathfrak C_n\)</span>, in which case <span class="math inline">\(f_n\)</span> is constant in an interval around <span class="math inline">\(x\)</span> (since it corresponds to a point that was removed in the construction of the Cantor set, and those intervals where assigned to be constant). Since <span class="math inline">\(f_n\)</span> is constant on that interval, it follows that <span class="math inline">\(f_m\)</span> is also constant on that interval for all <span class="math inline">\(m\geq n\)</span>, and this is it certainly true for <span class="math inline">\(F_c\)</span> and hence <span class="math inline">\(F_C'(x) = 0\)</span>. Since <span class="math inline">\(x \notin \mathfrak C\)</span> implies <span class="math inline">\(F'_c(x) = 0\)</span> we have that <span class="math inline">\(m\{x\in[0,1]:F'_c(x) \neq 0\}=m(\mathfrak C) = 0\)</span> since <span class="math inline">\(\mathfrak C\)</span> has Lebesgue measure 0, but this is just the definition of the property <span class="math inline">\(F'_c(x) = 0\)</span> being true Lebesgue-a.e., thus (c) follows.</p>
+<p>Since each <span class="math inline">\(f_n\)</span> is 0 at 0 and 1 and weakly increasing, the same is true for the limit <span class="math inline">\(F_C\)</span>. It is continuous by <a href="./lecture-04.html#r-4-7">Theorem 4.7</a>. Take <span class="math inline">\(x\notin \mathfrak C\)</span>, then there is an <span class="math inline">\(n\)</span> such that <span class="math inline">\(x \notin \mathfrak C_n\)</span> since <span class="math inline">\(\mathfrak C = \bigcap_n \mathfrak C_n\)</span>, in which case <span class="math inline">\(f_n\)</span> is constant in an interval around <span class="math inline">\(x\)</span> (since it corresponds to a point that was removed in the construction of the Cantor set, and those intervals where assigned to be constant). Since <span class="math inline">\(f_n\)</span> is constant on that interval, it follows that <span class="math inline">\(f_m\)</span> is also constant on that interval for all <span class="math inline">\(m\geq n\)</span>, and this is it certainly true for <span class="math inline">\(F_c\)</span> and hence <span class="math inline">\(F_C'(x) = 0\)</span>. Since <span class="math inline">\(x \notin \mathfrak C\)</span> implies <span class="math inline">\(F'_c(x) = 0\)</span> we have that <span class="math inline">\(m\{x\in[0,1]:F'_c(x) \neq 0\}=m(\mathfrak C) = 0\)</span> since <span class="math inline">\(\mathfrak C\)</span> has Lebesgue measure 0, but this is just the definition of the property <span class="math inline">\(F'_c(x) = 0\)</span> being true Lebesgue-a.e., thus (c) follows.</p>
 <p>We may now define the Cantor Ternary measure denoted by <span class="math inline">\(\mu_C\)</span> as follows <span class="math display">\[\mu_C([0,x])\equiv F_c(x)\]</span>using <a href="./lecture-04.html#r-4-4">Proposition 4.4</a> since <span class="math inline">\(F_C\)</span> is continuous, weakly increasing and non-negative. <span class="math inline">\(\square\)</span></p>
 </div>
 </div>
@@ -2021,13 +2034,13 @@ Figure&nbsp;4.2: Interactive: the approximations to the Cantor function (devilâ€
 </section>
 <section id="the-cantor-measure" class="level3">
 <h3 class="anchored" data-anchor-id="the-cantor-measure">The Cantor measure</h3>
-<div id="r-4-8" class="theorem-box callout callout-style-default callout-important no-icon callout-titled">
+<div id="r-4-9" class="theorem-box callout callout-style-default callout-important no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Important</span><strong>Theorem 4.8</strong> (Properties of the Cantor ternary measure).
+<span class="screen-reader-only">Important</span><strong>Theorem 4.9</strong> (Properties of the Cantor ternary measure).
 </div>
 </div>
 <div class="callout-body-container callout-body">
@@ -2041,13 +2054,13 @@ Figure&nbsp;4.2: Interactive: the approximations to the Cantor function (devilâ€
 <section id="the-borelcantelli-lemma" class="level2 page-columns page-full">
 <h2 class="anchored" data-anchor-id="the-borelcantelli-lemma">The Borelâ€“Cantelli lemma</h2>
 <p>This lemma is useful, especially in probability theory.</p>
-<div id="r-4-9" class="definition-box callout callout-style-default callout-note no-icon callout-titled">
+<div id="r-4-10" class="definition-box callout callout-style-default callout-note no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span><strong>Definition 4.9</strong> (<span class="math inline">\(\limsup\)</span> and <span class="math inline">\(\liminf\)</span> of Sets).
+<span class="screen-reader-only">Note</span><strong>Definition 4.10</strong> (<span class="math inline">\(\limsup\)</span> and <span class="math inline">\(\liminf\)</span> of Sets).
 </div>
 </div>
 <div class="callout-body-container callout-body">
@@ -2074,19 +2087,19 @@ Figure&nbsp;4.2: Interactive: the approximations to the Cantor function (devilâ€
 </div>
 </div>
 <p>Let <span class="math inline">\(T_n \equiv \bigcup_{k=n}^\infty E_k\)</span>, then if <span class="math inline">\(x\in \lim \sup E_i\)</span>, it must follow that <span class="math inline">\(x\in T_n\)</span> for all <span class="math inline">\(n\)</span>. This in turn implies that <span class="math inline">\(x\)</span> appears in some <span class="math inline">\(E_k\)</span> with <span class="math inline">\(k\geq 1\)</span>. some <span class="math inline">\(E_k\)</span> with <span class="math inline">\(k\geq 2\)</span> etcâ€¦ In other words, <span class="math inline">\(x\)</span> could be in every odd one, or it could be in <span class="math inline">\(1_1, E_{10}, E_{100}\)</span> etcâ€¦, that is still infinitely often. It is thus all the points <span class="math inline">\(x\)</span> that appear in infinitely many of the <span class="math inline">\(E_n\)</span>â€™s.</p>
-<div id="r-4-10" class="lemma-box callout callout-style-default callout-important no-icon callout-titled">
+<div id="r-4-11" class="lemma-box callout callout-style-default callout-important no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Important</span><strong>Lemma 4.10</strong> (First Borelâ€“Cantelli Lemma).
+<span class="screen-reader-only">Important</span><strong>Lemma 4.11</strong> (First Borelâ€“Cantelli Lemma).
 </div>
 </div>
 <div class="callout-body-container callout-body">
 <p>Let <span class="math inline">\(E_1, E_2, \ldots\)</span> be a sequence of measurable sets in the measure space <span class="math inline">\((X, \mathcal{M}, m)\)</span>. If: <span class="math display">\[\sum_i m(E_i) &lt; \infty\]</span> then <span class="math inline">\(m(\limsup E_i) = 0\)</span>.</p>
 <div class="proof-box callout callout-style-default callout-note no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-14-contents" aria-controls="callout-14" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-15-contents" aria-controls="callout-15" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
@@ -2095,7 +2108,7 @@ Figure&nbsp;4.2: Interactive: the approximations to the Cantor function (devilâ€
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-14" class="callout-14-contents callout-collapse collapse">
+<div id="callout-15" class="callout-15-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>For each <span class="math inline">\(n\)</span>, by subadditivity: <span class="math display">\[m(\limsup E_i) \leq m\!\left(\bigcup_{k=n}^\infty E_k\right) \leq \sum_{k=n}^\infty m(E_k)\]</span> The first inequality follows from monotonicity using the fact that <span class="math inline">\(\limsup E_i \subseteq \bigcup_{k\geq n} E_k\)</span> for some fixed <span class="math inline">\(n\)</span> as it lies in the intersection. Since <span class="math inline">\(\sum_i m(E_i) &lt; \infty\)</span>, the tail <span class="math inline">\(\sum_{k=n}^\infty m(E_k) \to 0\)</span> as <span class="math inline">\(n \to \infty\)</span>. Hence <span class="math inline">\(m(\limsup E_i) = 0\)</span>. <span class="math inline">\(\square\)</span></p>
 </div>
